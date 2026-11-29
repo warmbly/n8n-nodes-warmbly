@@ -50,6 +50,12 @@ import { placementTestOperations, placementTestFields } from './placementTest';
 import { templateOperations, templateFields } from './template';
 import { salesforceOperations, salesforceFields } from './salesforce';
 import { segmentOperations, segmentFields } from './segment';
+import { socialOperations, socialFields } from './social';
+import { socialAccountOperations, socialAccountFields } from './socialAccount';
+import { socialConnectionOperations, socialConnectionFields } from './socialConnection';
+import { socialConversationOperations, socialConversationFields } from './socialConversation';
+import { socialSearchOperations, socialSearchFields } from './socialSearch';
+import { socialSavedSearchOperations, socialSavedSearchFields } from './socialSavedSearch';
 import { storeOperations, storeFields } from './store';
 import { storeDnsRecordOperations, storeDnsRecordFields } from './storeDnsRecord';
 import { storeDomainOperations, storeDomainFields } from './storeDomain';
@@ -271,6 +277,30 @@ export const resourceProperty: INodeProperties = {
 			value: 'segment',
 		},
 		{
+			name: 'Social',
+			value: 'social',
+		},
+		{
+			name: 'Social Account',
+			value: 'socialAccount',
+		},
+		{
+			name: 'Social Connection',
+			value: 'socialConnection',
+		},
+		{
+			name: 'Social Conversation',
+			value: 'socialConversation',
+		},
+		{
+			name: 'Social Lead Search',
+			value: 'socialSearch',
+		},
+		{
+			name: 'Social Saved Search',
+			value: 'socialSavedSearch',
+		},
+		{
 			name: 'Store',
 			value: 'store',
 		},
@@ -373,6 +403,12 @@ export const operationProperties: INodeProperties[] = [
 	...templateOperations,
 	...salesforceOperations,
 	...segmentOperations,
+	...socialOperations,
+	...socialAccountOperations,
+	...socialConnectionOperations,
+	...socialConversationOperations,
+	...socialSearchOperations,
+	...socialSavedSearchOperations,
 	...storeOperations,
 	...storeDnsRecordOperations,
 	...storeDomainOperations,
@@ -438,6 +474,12 @@ export const fieldProperties: INodeProperties[] = [
 	...templateFields,
 	...salesforceFields,
 	...segmentFields,
+	...socialFields,
+	...socialAccountFields,
+	...socialConnectionFields,
+	...socialConversationFields,
+	...socialSearchFields,
+	...socialSavedSearchFields,
 	...storeFields,
 	...storeDnsRecordFields,
 	...storeDomainFields,

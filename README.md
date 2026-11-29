@@ -40,12 +40,13 @@ HTTP plumbing.
 
 It ships two nodes:
 
-- **Warmbly** is an action node covering **520 operations across 62 resources**:
+- **Warmbly** is an action node covering **562 operations across 68 resources**:
   campaigns and sequences, mailboxes and warmup, the unibox, contacts, segments
   and suppressions, hosted forms, the lead finder, CRM, analytics, the
   deliverability advisor, inbox placement, client reports, the domain and
-  mailbox store, lead sync, meetings, integrations, automations, webhooks,
-  OAuth applications and the agent tool registry.
+  mailbox store, the social accounts add-on (LinkedIn, Instagram, WhatsApp,
+  Telegram and Facebook), lead sync, meetings, integrations, automations,
+  webhooks, OAuth applications and the agent tool registry.
 - **Warmbly Trigger** is a webhook trigger that starts a workflow the moment a
   Warmbly event fires (a reply lands, a meeting is booked, a mailbox is
   quarantined, a deal moves stage), with the delivery signature verified for you.
@@ -130,7 +131,7 @@ calls never reach your logic.
 ## Operations
 
 <details>
-<summary><strong>All 520 operations, by resource</strong></summary>
+<summary><strong>All 562 operations, by resource</strong></summary>
 
 | Resource | # | Operations |
 |----------|---|------------|
@@ -142,7 +143,7 @@ calls never reach your logic.
 | **Apollo** | 12 | Create Import Source, Delete Import Source, Get Enrichment, Get Enrichments, Get Import Sources, Get Lists, Get Overview, Preview Import, Replace Key, Run Import Source, Start Enrichment, Update Import Source |
 | **Audit Log** | 1 | Get Many |
 | **Automation** | 8 | Create, Delete, Get, Get Many, Get Runs, Test, Update, Update Layout |
-| **Campaign** | 34 | Copy to Workspaces, Create, Delete, Delete Attachment, Duplicate, Estimate, Generate AI Variable, Generate Edit, Generate Writing, Get, Get A/B Analysis, Get Advanced Settings, Get Attachments, Get Forms, Get Lead Timezones, Get Logs, Get Many, Get Overview, Get Segments, Get Send Plan, Get Senders, Get Warmup Placement, Preview Template, Replace Segments, Replace Senders, Run Preflight, Send Test Email, Start, Stop, Update, Update Advanced Settings, Update Step Layout, Upload Attachment, Verify Tracking Domain |
+| **Campaign** | 36 | Copy to Workspaces, Create, Delete, Delete Attachment, Duplicate, Estimate, Generate AI Variable, Generate Edit, Generate Writing, Get, Get A/B Analysis, Get Advanced Settings, Get Attachments, Get Forms, Get Lead Timezones, Get Logs, Get Many, Get Overview, Get Segments, Get Send Plan, Get Senders, Get Social Accounts, Get Warmup Placement, Preview Template, Replace Segments, Replace Senders, Replace Social Accounts, Run Preflight, Send Test Email, Start, Stop, Update, Update Advanced Settings, Update Step Layout, Upload Attachment, Verify Tracking Domain |
 | **Campaign A/B Variant** | 4 | Create, Delete, Get Many, Update |
 | **Campaign Folder** | 4 | Create, Delete, Move, Update |
 | **Campaign Lead** | 10 | Delete Email, Get CC, Get Emails, Get Hold, Pause, Resume, Set CC, Set Email, Suggest CC, Write Email With AI |
@@ -184,6 +185,12 @@ calls never reach your logic.
 | **Reply Template** | 11 | Analyze, Copy to Workspaces, Create, Delete, Duplicate, Get, Get Many, Render, Reorder, Score Content, Update |
 | **Salesforce** | 16 | Create Import Source, Delete Import Source, Get Activity, Get Campaigns, Get Import Sources, Get List Views, Get Metadata, Get Overview, Get Settings, Get Users, Preview Import, Retry Activity, Run Import Source, Sync Now, Update Import Source, Update Settings |
 | **Segment** | 11 | Add to Campaign, Create, Delete, Get, Get Fields, Get Many, Get Overrides, Look Up Members, Preview, Set Members, Update |
+| **Social** | 10 | Complete Link, Delete Voice Note, Get Channels, Get Connect Quote, Get Contact Activity, Get Profile, Get Status, Start Link, Unlink, Upload Voice Note |
+| **Social Account** | 7 | Get, Get Many, Pause, Remove, Resume, Resync, Update |
+| **Social Connection** | 7 | Answer Checkpoint, Cancel, Choose Verification Method, Get, Resend Code, Sign In, Start |
+| **Social Conversation** | 5 | Get, Get Many, Get Messages, Mark as Read, Send Message |
+| **Social Lead Search** | 7 | Build Query With AI, Get Catalog, Get Filter Suggestions, Get Import, Import Leads, Parse URL, Search |
+| **Social Saved Search** | 4 | Create, Delete, Get Many, Update |
 | **Store** | 5 | Create Quote, Get Photo, Get Status, Set Registrant, Upload Photo |
 | **Store DNS Record** | 4 | Check, Create, Delete, Update |
 | **Store Domain** | 11 | Check Connection, Connect, Get, Get Many, Regenerate Connection, Remove, Renew, Search, Start Microsoft Consent, Transfer Out, Update |

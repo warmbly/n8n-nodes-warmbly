@@ -6820,6 +6820,676 @@
 			"default": "",
 			"description": "The store order",
 			"required": true
+		},
+		"campaign.getSocialAccounts.top.id": {
+			"displayName": "Campaign ID",
+			"type": "string",
+			"default": "",
+			"required": true
+		},
+		"campaign.replaceSocialAccounts.top.id": {
+			"displayName": "Campaign ID",
+			"type": "string",
+			"default": "",
+			"required": true
+		},
+		"campaign.replaceSocialAccounts.top.account_ids": {
+			"displayName": "Account IDs",
+			"type": "string",
+			"default": "",
+			"description": "The full new set of social accounts the campaign sends from. Comma-separated list.",
+			"required": true
+		},
+		"social.getConnectQuote.filters.account_id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "Price a reconnect of this account instead of a new one. A reconnect is free."
+		},
+		"social.completeLink.top.session": {
+			"displayName": "Session",
+			"type": "string",
+			"default": "",
+			"description": "The link_session value the GraphKit approval page returned with",
+			"required": true
+		},
+		"social.uploadVoiceNote.top.duration_seconds": {
+			"displayName": "Duration (Seconds)",
+			"type": "number",
+			"default": 1,
+			"description": "The recording's length, 1 to 300 seconds, and no longer than the channel allows. The recording is the file in the input binary field (at most 16 MiB).",
+			"required": true,
+			"typeOptions": {
+				"minValue": 1,
+				"maxValue": 300
+			}
+		},
+		"social.deleteVoiceNote.top.audio_id": {
+			"displayName": "Voice Note ID",
+			"type": "string",
+			"default": "",
+			"description": "The uploaded recording",
+			"required": true
+		},
+		"social.getContactActivity.top.contact_id": {
+			"displayName": "Contact ID",
+			"type": "string",
+			"default": "",
+			"description": "The contact",
+			"required": true
+		},
+		"social.getProfile.top.identifier": {
+			"displayName": "Identifier",
+			"type": "string",
+			"default": "",
+			"description": "The profile to look up, such as a LinkedIn public ID or profile URL, or a phone number or username on other channels",
+			"required": true
+		},
+		"social.getProfile.filters.account_id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "Look the profile up from this social account, which decides the channel"
+		},
+		"social.getProfile.filters.recipient": {
+			"displayName": "Recipient",
+			"type": "string",
+			"default": "",
+			"description": "Same as Identifier, and used instead of it when set"
+		},
+		"socialAccount.get.top.id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The social account",
+			"required": true
+		},
+		"socialAccount.update.top.id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The social account",
+			"required": true
+		},
+		"socialAccount.pause.top.id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The social account",
+			"required": true
+		},
+		"socialAccount.resume.top.id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The social account",
+			"required": true
+		},
+		"socialAccount.resync.top.id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The social account",
+			"required": true
+		},
+		"socialAccount.delete.top.id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The social account",
+			"required": true
+		},
+		"socialAccount.update.updateFields.limits": {
+			"displayName": "Daily Limits",
+			"type": "json",
+			"default": "",
+			"description": "Daily limits keyed by action type, such as {\"invite\": 20, \"message\": 50}. A limit above its ceiling is refused."
+		},
+		"socialAccount.update.updateFields.weekly_limits": {
+			"displayName": "Weekly Limits",
+			"type": "json",
+			"default": "",
+			"description": "Weekly limits keyed by action type. A limit above its ceiling is refused."
+		},
+		"socialAccount.update.updateFields.working_hours": {
+			"displayName": "Working Hours",
+			"type": "json",
+			"default": "",
+			"description": "When the account acts, as JSON"
+		},
+		"socialAccount.update.updateFields.timezone": {
+			"displayName": "Timezone",
+			"type": "string",
+			"default": "",
+			"description": "IANA time zone the working hours are in, such as Europe/London"
+		},
+		"socialAccount.update.updateFields.warmup": {
+			"displayName": "Warmup",
+			"type": "json",
+			"default": "",
+			"description": "Ramp the limits up over time, as {\"enabled\": true, \"weeks\": 4, \"start_percent\": 25}"
+		},
+		"socialAccount.update.updateFields.withdraw_invites_after_days": {
+			"displayName": "Withdraw Invites After (Days)",
+			"type": "number",
+			"default": 0,
+			"description": "Withdraw connection invites still pending after this many days. LinkedIn only.",
+			"typeOptions": {
+				"minValue": 0
+			}
+		},
+		"socialConnection.create.top.acknowledged": {
+			"displayName": "Acknowledged",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether the terms of connecting an account were acknowledged. Must be true.",
+			"required": true
+		},
+		"socialConnection.create.additionalFields.channel": {
+			"displayName": "Channel",
+			"type": "options",
+			"default": "linkedin",
+			"description": "The network to connect. Required for a new account; a reconnect keeps the account's own.",
+			"options": [
+				{
+					"name": "Facebook",
+					"value": "facebook"
+				},
+				{
+					"name": "Instagram",
+					"value": "instagram"
+				},
+				{
+					"name": "LinkedIn",
+					"value": "linkedin"
+				},
+				{
+					"name": "Telegram",
+					"value": "telegram"
+				},
+				{
+					"name": "WhatsApp",
+					"value": "whatsapp"
+				}
+			]
+		},
+		"socialConnection.create.additionalFields.account_id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "Reconnect this account instead of connecting a new one. A reconnect is never charged."
+		},
+		"socialConnection.create.additionalFields.timezone": {
+			"displayName": "Timezone",
+			"type": "string",
+			"default": "",
+			"description": "IANA time zone for the account's working hours, such as Europe/London"
+		},
+		"socialConnection.create.additionalFields.accept": {
+			"displayName": "Accept Charge",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to accept the first month's charge. A new account Warmbly bills needs this."
+		},
+		"socialConnection.get.top.session": {
+			"displayName": "Session ID",
+			"type": "string",
+			"default": "",
+			"description": "The connection session",
+			"required": true
+		},
+		"socialConnection.signIn.top.session": {
+			"displayName": "Session ID",
+			"type": "string",
+			"default": "",
+			"description": "The connection session",
+			"required": true
+		},
+		"socialConnection.answer.top.session": {
+			"displayName": "Session ID",
+			"type": "string",
+			"default": "",
+			"description": "The connection session",
+			"required": true
+		},
+		"socialConnection.chooseMethod.top.session": {
+			"displayName": "Session ID",
+			"type": "string",
+			"default": "",
+			"description": "The connection session",
+			"required": true
+		},
+		"socialConnection.resend.top.session": {
+			"displayName": "Session ID",
+			"type": "string",
+			"default": "",
+			"description": "The connection session",
+			"required": true
+		},
+		"socialConnection.cancel.top.session": {
+			"displayName": "Session ID",
+			"type": "string",
+			"default": "",
+			"description": "The connection session",
+			"required": true
+		},
+		"socialConnection.signIn.top.method": {
+			"displayName": "Method",
+			"type": "options",
+			"default": "password",
+			"description": "How to sign in. Send only the fields the method uses. The channel's auth_methods list which it offers.",
+			"required": true,
+			"options": [
+				{
+					"name": "Cookie",
+					"value": "cookie"
+				},
+				{
+					"name": "Pairing Code",
+					"value": "pairing_code"
+				},
+				{
+					"name": "Password",
+					"value": "password"
+				},
+				{
+					"name": "QR Code",
+					"value": "qr"
+				}
+			]
+		},
+		"socialConnection.signIn.additionalFields.username": {
+			"displayName": "Username",
+			"type": "string",
+			"default": "",
+			"description": "For the password method"
+		},
+		"socialConnection.signIn.additionalFields.password": {
+			"displayName": "Password",
+			"type": "string",
+			"default": "",
+			"description": "For the password method",
+			"typeOptions": {
+				"password": true
+			}
+		},
+		"socialConnection.signIn.additionalFields.recruiter": {
+			"displayName": "Recruiter",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to sign in to LinkedIn Recruiter. LinkedIn password method only."
+		},
+		"socialConnection.signIn.additionalFields.cookies": {
+			"displayName": "Cookies",
+			"type": "json",
+			"default": "",
+			"description": "For the cookie method, as {\"<name>\": \"<value>\"} with the channel's cookie names"
+		},
+		"socialConnection.signIn.additionalFields.phone_number": {
+			"displayName": "Phone Number",
+			"type": "string",
+			"default": "",
+			"description": "For the pairing code method"
+		},
+		"socialConnection.signIn.additionalFields.two_factor_password": {
+			"displayName": "Two-Factor Password",
+			"type": "string",
+			"default": "",
+			"description": "Telegram's cloud password",
+			"typeOptions": {
+				"password": true
+			}
+		},
+		"socialConnection.signIn.additionalFields.country": {
+			"displayName": "Country",
+			"type": "string",
+			"default": "",
+			"description": "Two-letter country code the account signs in from, such as GB"
+		},
+		"socialConnection.answer.additionalFields.code": {
+			"displayName": "Code",
+			"type": "string",
+			"default": "",
+			"description": "The code the checkpoint sent"
+		},
+		"socialConnection.answer.additionalFields.choice": {
+			"displayName": "Choice",
+			"type": "string",
+			"default": "",
+			"description": "The ID of the checkpoint choice picked"
+		},
+		"socialConnection.answer.additionalFields.choices": {
+			"displayName": "Choices",
+			"type": "string",
+			"default": "",
+			"description": "The IDs of the checkpoint choices picked, when it takes several. Comma-separated list."
+		},
+		"socialConnection.answer.additionalFields.two_factor_password": {
+			"displayName": "Two-Factor Password",
+			"type": "string",
+			"default": "",
+			"description": "Telegram's cloud password, on a two_factor checkpoint delivered as cloud_password",
+			"typeOptions": {
+				"password": true
+			}
+		},
+		"socialConnection.answer.additionalFields.secret": {
+			"displayName": "Secret",
+			"type": "string",
+			"default": "",
+			"description": "The PIN or recovery code an encrypted_history checkpoint choice takes",
+			"typeOptions": {
+				"password": true
+			}
+		},
+		"socialConnection.chooseMethod.top.challenge": {
+			"displayName": "Challenge",
+			"type": "string",
+			"default": "",
+			"description": "The verification method to use, from the checkpoint's choices",
+			"required": true
+		},
+		"socialSearch.search.top.query": {
+			"displayName": "Query",
+			"type": "json",
+			"default": "",
+			"description": "The search query, as JSON, in the shape the catalog describes",
+			"required": true
+		},
+		"socialSearch.search.additionalFields.account_id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The LinkedIn account to search from"
+		},
+		"socialSearch.search.additionalFields.cursor": {
+			"displayName": "Cursor",
+			"type": "string",
+			"default": "",
+			"description": "The next_cursor of a previous page"
+		},
+		"socialSearch.search.additionalFields.limit": {
+			"displayName": "Limit",
+			"type": "number",
+			"default": 50,
+			"description": "Max number of results to return",
+			"typeOptions": {
+				"minValue": 1
+			}
+		},
+		"socialSearch.getFilterSuggestions.top.source": {
+			"displayName": "Source",
+			"type": "string",
+			"default": "",
+			"description": "The search source, from the catalog",
+			"required": true
+		},
+		"socialSearch.getFilterSuggestions.top.filter": {
+			"displayName": "Filter",
+			"type": "string",
+			"default": "",
+			"description": "The filter to suggest values for, from the catalog",
+			"required": true
+		},
+		"socialSearch.getFilterSuggestions.filters.q": {
+			"displayName": "Query",
+			"type": "string",
+			"default": "",
+			"description": "The text typed so far, up to 200 characters"
+		},
+		"socialSearch.getFilterSuggestions.filters.account_id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The LinkedIn account to look up from"
+		},
+		"socialSearch.parseUrl.top.url": {
+			"displayName": "URL",
+			"type": "string",
+			"default": "",
+			"description": "A LinkedIn or Sales Navigator search URL",
+			"required": true
+		},
+		"socialSearch.buildQuery.top.prompt": {
+			"displayName": "Prompt",
+			"type": "string",
+			"default": "",
+			"description": "Who to find, in plain words. Charged to the AI balance.",
+			"required": true
+		},
+		"socialSearch.buildQuery.additionalFields.source": {
+			"displayName": "Source",
+			"type": "string",
+			"default": "",
+			"description": "The search source to build for, from the catalog"
+		},
+		"socialSearch.buildQuery.additionalFields.current_query": {
+			"displayName": "Current Query",
+			"type": "json",
+			"default": "",
+			"description": "A query to refine instead of starting over"
+		},
+		"socialSearch.import.additionalFields.query": {
+			"displayName": "Query",
+			"type": "json",
+			"default": "",
+			"description": "The search to import from, as JSON"
+		},
+		"socialSearch.import.additionalFields.keys": {
+			"displayName": "Keys",
+			"type": "string",
+			"default": "",
+			"description": "The search results to import. Send these or Max. Comma-separated list."
+		},
+		"socialSearch.import.additionalFields.max": {
+			"displayName": "Max",
+			"type": "number",
+			"default": 0,
+			"description": "Import up to this many results from the top of the search (at most 500). Send this or Keys.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 500
+			}
+		},
+		"socialSearch.import.additionalFields.account_id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The LinkedIn account to search from"
+		},
+		"socialSearch.import.additionalFields.segment_ids": {
+			"displayName": "Segment IDs",
+			"type": "string",
+			"default": "",
+			"description": "Segments the imported contacts join. Comma-separated list."
+		},
+		"socialSearch.import.additionalFields.category_ids": {
+			"displayName": "Category IDs",
+			"type": "string",
+			"default": "",
+			"description": "Categories the imported contacts join. Comma-separated list."
+		},
+		"socialSearch.import.additionalFields.campaign_ids": {
+			"displayName": "Campaign IDs",
+			"type": "string",
+			"default": "",
+			"description": "Campaigns the imported contacts join. Comma-separated list."
+		},
+		"socialSearch.import.additionalFields.skip_existing": {
+			"displayName": "Skip Existing",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to leave people who are already contacts unchanged"
+		},
+		"socialSearch.import.additionalFields.find_emails": {
+			"displayName": "Find Emails",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to look up a work email for each person without one. Runs in the background and returns an import ID; an address is charged only when it verifies."
+		},
+		"socialSearch.getImport.top.id": {
+			"displayName": "Import ID",
+			"type": "string",
+			"default": "",
+			"description": "The background import",
+			"required": true
+		},
+		"socialSavedSearch.create.top.name": {
+			"displayName": "Name",
+			"type": "string",
+			"default": "",
+			"description": "The saved search name",
+			"required": true
+		},
+		"socialSavedSearch.create.top.query": {
+			"displayName": "Query",
+			"type": "json",
+			"default": "",
+			"description": "The search query, as JSON",
+			"required": true
+		},
+		"socialSavedSearch.update.top.id": {
+			"displayName": "Saved Search ID",
+			"type": "string",
+			"default": "",
+			"description": "The saved search",
+			"required": true
+		},
+		"socialSavedSearch.update.updateFields.name": {
+			"displayName": "Name",
+			"type": "string",
+			"default": "",
+			"description": "The saved search name"
+		},
+		"socialSavedSearch.update.updateFields.query": {
+			"displayName": "Query",
+			"type": "json",
+			"default": "",
+			"description": "The search query, as JSON"
+		},
+		"socialSavedSearch.delete.top.id": {
+			"displayName": "Saved Search ID",
+			"type": "string",
+			"default": "",
+			"description": "The saved search",
+			"required": true
+		},
+		"socialConversation.getAll.filters.channel": {
+			"displayName": "Channel",
+			"type": "options",
+			"default": "linkedin",
+			"description": "Only conversations on this channel",
+			"options": [
+				{
+					"name": "Facebook",
+					"value": "facebook"
+				},
+				{
+					"name": "Instagram",
+					"value": "instagram"
+				},
+				{
+					"name": "LinkedIn",
+					"value": "linkedin"
+				},
+				{
+					"name": "Telegram",
+					"value": "telegram"
+				},
+				{
+					"name": "WhatsApp",
+					"value": "whatsapp"
+				}
+			]
+		},
+		"socialConversation.getAll.filters.unread": {
+			"displayName": "Unread Only",
+			"type": "options",
+			"default": "true",
+			"description": "Whether to return only conversations with unread messages",
+			"options": [
+				{
+					"name": "Yes",
+					"value": "true"
+				},
+				{
+					"name": "No",
+					"value": "false"
+				}
+			]
+		},
+		"socialConversation.getAll.filters.account_id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "Only conversations on this social account"
+		},
+		"socialConversation.getAll.filters.contact_id": {
+			"displayName": "Contact ID",
+			"type": "string",
+			"default": "",
+			"description": "Only conversations with this contact"
+		},
+		"socialConversation.get.top.id": {
+			"displayName": "Conversation ID",
+			"type": "string",
+			"default": "",
+			"description": "The social conversation",
+			"required": true
+		},
+		"socialConversation.getMessages.top.id": {
+			"displayName": "Conversation ID",
+			"type": "string",
+			"default": "",
+			"description": "The social conversation",
+			"required": true
+		},
+		"socialConversation.sendMessage.top.id": {
+			"displayName": "Conversation ID",
+			"type": "string",
+			"default": "",
+			"description": "The social conversation",
+			"required": true
+		},
+		"socialConversation.markRead.top.id": {
+			"displayName": "Conversation ID",
+			"type": "string",
+			"default": "",
+			"description": "The social conversation",
+			"required": true
+		},
+		"socialConversation.sendMessage.top.body": {
+			"displayName": "Body",
+			"type": "string",
+			"default": "",
+			"description": "The reply text, up to the channel's message_max_chars. Send this or a voice note, not both.",
+			"typeOptions": {
+				"rows": 4
+			}
+		},
+		"socialConversation.sendMessage.additionalFields.voice": {
+			"displayName": "Voice Note",
+			"type": "json",
+			"default": "",
+			"description": "Send a voice note instead of text, on channels whose replies take one: {\"mode\": \"recording\", \"audio_id\": \"<uploaded voice note ID>\"} or {\"mode\": \"written\", \"script\": \"<text to speak>\"}"
+		},
+		"analytics.getDashboard.filters.campaign_ids": {
+			"displayName": "Campaign IDs",
+			"type": "string",
+			"default": "",
+			"description": "Narrow the campaign sections to these campaigns, together with Folder IDs. At most 100. Comma-separated list."
+		},
+		"analytics.getDashboard.filters.folder_ids": {
+			"displayName": "Folder IDs",
+			"type": "string",
+			"default": "",
+			"description": "Narrow the campaign sections to the campaigns in these folders, together with Campaign IDs. At most 100. Comma-separated list."
+		},
+		"contact.update.updateFields.social": {
+			"displayName": "Social Handles",
+			"type": "json",
+			"default": "",
+			"description": "Handles by channel, such as {\"linkedin\": {\"handle\": \"jane-doe\"}}. Null clears a channel; channels left out stay as they are."
 		}
 	},
 	"operations": {
@@ -8405,6 +9075,216 @@
 			"action": "Place a store order and charge the workspace",
 			"description": "Place a store order and charge the workspace",
 			"name": "Create"
+		},
+		"campaign.getSocialAccounts": {
+			"action": "Get the social accounts a campaign's social steps send from",
+			"description": "Get the social accounts a campaign's social steps send from",
+			"name": "Get Social Accounts"
+		},
+		"campaign.replaceSocialAccounts": {
+			"action": "Replace the social accounts a campaign's social steps send from",
+			"description": "Replace the social accounts a campaign's social steps send from",
+			"name": "Replace Social Accounts"
+		},
+		"social.getStatus": {
+			"action": "Get the social add-on status for the workspace",
+			"description": "Get the social add-on status for the workspace",
+			"name": "Get Status"
+		},
+		"social.getChannels": {
+			"action": "Get the social channels and what each one offers",
+			"description": "Get the social channels and what each one offers",
+			"name": "Get Channels"
+		},
+		"social.getConnectQuote": {
+			"action": "Get the price of connecting a social account",
+			"description": "Get the price of connecting a social account",
+			"name": "Get Connect Quote"
+		},
+		"social.startLink": {
+			"action": "Start linking a GraphKit workspace the customer administers",
+			"description": "Start linking a GraphKit workspace the customer administers",
+			"name": "Start Link"
+		},
+		"social.completeLink": {
+			"action": "Complete linking a GraphKit workspace",
+			"description": "Complete linking a GraphKit workspace",
+			"name": "Complete Link"
+		},
+		"social.unlink": {
+			"action": "Unlink the GraphKit workspace and remove its accounts from Warmbly",
+			"description": "Unlink the GraphKit workspace and remove its accounts from Warmbly",
+			"name": "Unlink"
+		},
+		"social.uploadVoiceNote": {
+			"action": "Upload a recording for a voice note step",
+			"description": "Upload a recording for a voice note step",
+			"name": "Upload Voice Note"
+		},
+		"social.deleteVoiceNote": {
+			"action": "Delete an uploaded voice note recording",
+			"description": "Delete an uploaded voice note recording",
+			"name": "Delete Voice Note"
+		},
+		"social.getContactActivity": {
+			"action": "Get a contact's social campaign steps and conversations",
+			"description": "Get a contact's social campaign steps and conversations",
+			"name": "Get Contact Activity"
+		},
+		"social.getProfile": {
+			"action": "Look up a profile on a social account's channel",
+			"description": "Look up a profile on a social account's channel",
+			"name": "Get Profile"
+		},
+		"socialAccount.getAll": {
+			"action": "Get many social accounts",
+			"description": "Get many social accounts",
+			"name": "Get Many"
+		},
+		"socialAccount.get": {
+			"action": "Get a social account",
+			"description": "Get a social account",
+			"name": "Get"
+		},
+		"socialAccount.update": {
+			"action": "Update a social account's limits, hours and warmup",
+			"description": "Update a social account's limits, hours and warmup",
+			"name": "Update"
+		},
+		"socialAccount.pause": {
+			"action": "Pause a social account",
+			"description": "Pause a social account",
+			"name": "Pause"
+		},
+		"socialAccount.resume": {
+			"action": "Resume a paused social account",
+			"description": "Resume a paused social account",
+			"name": "Resume"
+		},
+		"socialAccount.resync": {
+			"action": "Refresh a social account's profile and state",
+			"description": "Refresh a social account's profile and state",
+			"name": "Resync"
+		},
+		"socialAccount.delete": {
+			"action": "Remove a social account",
+			"description": "Remove a social account",
+			"name": "Remove"
+		},
+		"socialConnection.create": {
+			"action": "Start connecting or reconnecting a social account",
+			"description": "Start connecting or reconnecting a social account",
+			"name": "Start"
+		},
+		"socialConnection.get": {
+			"action": "Get a social connection session",
+			"description": "Get a social connection session",
+			"name": "Get"
+		},
+		"socialConnection.signIn": {
+			"action": "Send the account's sign-in to a connection session",
+			"description": "Send the account's sign-in to a connection session",
+			"name": "Sign In"
+		},
+		"socialConnection.answer": {
+			"action": "Answer a connection session's checkpoint",
+			"description": "Answer a connection session's checkpoint",
+			"name": "Answer Checkpoint"
+		},
+		"socialConnection.chooseMethod": {
+			"action": "Choose how a checkpoint delivers its code",
+			"description": "Choose how a checkpoint delivers its code",
+			"name": "Choose Verification Method"
+		},
+		"socialConnection.resend": {
+			"action": "Resend a checkpoint's code",
+			"description": "Resend a checkpoint's code",
+			"name": "Resend Code"
+		},
+		"socialConnection.cancel": {
+			"action": "Cancel a social connection session",
+			"description": "Cancel a social connection session",
+			"name": "Cancel"
+		},
+		"socialSearch.search": {
+			"action": "Search LinkedIn for leads",
+			"description": "Search LinkedIn for leads",
+			"name": "Search"
+		},
+		"socialSearch.getCatalog": {
+			"action": "Get the lead search sources, filters and caps",
+			"description": "Get the lead search sources, filters and caps",
+			"name": "Get Catalog"
+		},
+		"socialSearch.getFilterSuggestions": {
+			"action": "Get suggested values for a lead search filter",
+			"description": "Get suggested values for a lead search filter",
+			"name": "Get Filter Suggestions"
+		},
+		"socialSearch.parseUrl": {
+			"action": "Turn a LinkedIn search URL into a query",
+			"description": "Turn a LinkedIn search URL into a query",
+			"name": "Parse URL"
+		},
+		"socialSearch.buildQuery": {
+			"action": "Turn a description into a lead search query with AI",
+			"description": "Turn a description into a lead search query with AI",
+			"name": "Build Query With AI"
+		},
+		"socialSearch.import": {
+			"action": "Import lead search results into contacts",
+			"description": "Import lead search results into contacts",
+			"name": "Import Leads"
+		},
+		"socialSearch.getImport": {
+			"action": "Get a background lead search import",
+			"description": "Get a background lead search import",
+			"name": "Get Import"
+		},
+		"socialSavedSearch.getAll": {
+			"action": "Get many saved lead searches",
+			"description": "Get many saved lead searches",
+			"name": "Get Many"
+		},
+		"socialSavedSearch.create": {
+			"action": "Create a saved lead search",
+			"description": "Create a saved lead search",
+			"name": "Create"
+		},
+		"socialSavedSearch.update": {
+			"action": "Update a saved lead search",
+			"description": "Update a saved lead search",
+			"name": "Update"
+		},
+		"socialSavedSearch.delete": {
+			"action": "Delete a saved lead search",
+			"description": "Delete a saved lead search",
+			"name": "Delete"
+		},
+		"socialConversation.getAll": {
+			"action": "Get many social conversations",
+			"description": "Get many social conversations",
+			"name": "Get Many"
+		},
+		"socialConversation.get": {
+			"action": "Get a social conversation",
+			"description": "Get a social conversation",
+			"name": "Get"
+		},
+		"socialConversation.getMessages": {
+			"action": "Get a social conversation's messages",
+			"description": "Get a social conversation's messages",
+			"name": "Get Messages"
+		},
+		"socialConversation.sendMessage": {
+			"action": "Send a text reply in a social conversation",
+			"description": "Send a text reply in a social conversation",
+			"name": "Send Message"
+		},
+		"socialConversation.markRead": {
+			"action": "Mark a social conversation as read",
+			"description": "Mark a social conversation as read",
+			"name": "Mark as Read"
 		}
 	},
 	"resources": {
@@ -8717,6 +9597,36 @@
 			"defaultOperation": "getAll",
 			"displayName": "Store Order",
 			"noun": "store order"
+		},
+		"social": {
+			"defaultOperation": "getStatus",
+			"displayName": "Social",
+			"noun": "social add-on"
+		},
+		"socialAccount": {
+			"defaultOperation": "getAll",
+			"displayName": "Social Account",
+			"noun": "social account"
+		},
+		"socialConnection": {
+			"defaultOperation": "create",
+			"displayName": "Social Connection",
+			"noun": "social connection session"
+		},
+		"socialConversation": {
+			"defaultOperation": "getAll",
+			"displayName": "Social Conversation",
+			"noun": "social conversation"
+		},
+		"socialSavedSearch": {
+			"defaultOperation": "getAll",
+			"displayName": "Social Saved Search",
+			"noun": "saved lead search"
+		},
+		"socialSearch": {
+			"defaultOperation": "search",
+			"displayName": "Social Lead Search",
+			"noun": "lead search"
 		}
 	}
 }

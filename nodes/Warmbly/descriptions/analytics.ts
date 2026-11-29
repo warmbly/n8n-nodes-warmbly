@@ -384,6 +384,39 @@ export const analyticsFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'analytics',
+				],
+				operation: [
+					'getDashboard',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Campaign IDs',
+				name: 'campaign_ids',
+				type: 'string',
+				default: '',
+				description: 'Narrow the campaign sections to these campaigns, together with Folder IDs. At most 100. Comma-separated list.',
+			},
+			{
+				displayName: 'Folder IDs',
+				name: 'folder_ids',
+				type: 'string',
+				default: '',
+				description: 'Narrow the campaign sections to the campaigns in these folders, together with Campaign IDs. At most 100. Comma-separated list.',
+			},
+		],
+	},
+	{
 		displayName: 'Additional Fields',
 		name: 'additionalFields',
 		type: 'collection',

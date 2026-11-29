@@ -140,6 +140,12 @@ export const campaignOperations: INodeProperties[] = [
 				description: 'List campaign senders',
 			},
 			{
+				name: 'Get Social Accounts',
+				value: 'getSocialAccounts',
+				action: 'Get the social accounts a campaign\'s social steps send from',
+				description: 'Get the social accounts a campaign\'s social steps send from',
+			},
+			{
 				name: 'Get Warmup Placement',
 				value: 'getWarmupPlacement',
 				action: 'Get Warmup Placement campaign',
@@ -161,6 +167,12 @@ export const campaignOperations: INodeProperties[] = [
 				name: 'Replace Senders',
 				value: 'replaceSenders',
 				action: 'Replace senders',
+			},
+			{
+				name: 'Replace Social Accounts',
+				value: 'replaceSocialAccounts',
+				action: 'Replace the social accounts a campaign\'s social steps send from',
+				description: 'Replace the social accounts a campaign\'s social steps send from',
 			},
 			{
 				name: 'Run Preflight',
@@ -1406,6 +1418,23 @@ export const campaignFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'getSocialAccounts',
+				],
+			},
+		},
+	},
+	{
 		displayName: 'ID',
 		name: 'id',
 		type: 'string',
@@ -1600,6 +1629,67 @@ export const campaignFields: INodeProperties[] = [
 				],
 				operation: [
 					'replaceSenders',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'replaceSocialAccounts',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Account IDs',
+		name: 'account_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The full new set of social accounts the campaign sends from. Comma-separated list.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'replaceSocialAccounts',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Update Fields',
+		name: 'updateFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'replaceSocialAccounts',
 				],
 			},
 		},

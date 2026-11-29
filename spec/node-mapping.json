@@ -3118,5 +3118,257 @@
 		"operation": "setRegistrant",
 		"route": "PUT /store/registrant",
 		"handler": "PutStoreRegistrant"
+	},
+	"GET /campaigns/{}/social-accounts": {
+		"resource": "campaign",
+		"operation": "getSocialAccounts",
+		"route": "GET /campaigns/{}/social-accounts",
+		"handler": "GetCampaignSocialAccounts"
+	},
+	"PUT /campaigns/{}/social-accounts": {
+		"resource": "campaign",
+		"operation": "replaceSocialAccounts",
+		"route": "PUT /campaigns/{}/social-accounts",
+		"handler": "PutCampaignSocialAccounts"
+	},
+	"GET /social/status": {
+		"resource": "social",
+		"operation": "getStatus",
+		"route": "GET /social/status",
+		"handler": "GetSocialStatus"
+	},
+	"GET /social/channels": {
+		"resource": "social",
+		"operation": "getChannels",
+		"route": "GET /social/channels",
+		"handler": "GetSocialChannels"
+	},
+	"GET /social/connect-quote": {
+		"resource": "social",
+		"operation": "getConnectQuote",
+		"route": "GET /social/connect-quote",
+		"handler": "GetSocialConnectQuote"
+	},
+	"POST /social/link": {
+		"resource": "social",
+		"operation": "startLink",
+		"route": "POST /social/link",
+		"handler": "StartSocialLink"
+	},
+	"POST /social/link/{}/complete": {
+		"resource": "social",
+		"operation": "completeLink",
+		"route": "POST /social/link/{}/complete",
+		"handler": "CompleteSocialLink"
+	},
+	"DELETE /social/link": {
+		"resource": "social",
+		"operation": "unlink",
+		"route": "DELETE /social/link",
+		"handler": "UnlinkSocial"
+	},
+	"POST /social/audio": {
+		"resource": "social",
+		"operation": "uploadVoiceNote",
+		"route": "POST /social/audio",
+		"handler": "UploadSocialAudio"
+	},
+	"DELETE /social/audio/{}": {
+		"resource": "social",
+		"operation": "deleteVoiceNote",
+		"route": "DELETE /social/audio/{}",
+		"handler": "DeleteSocialAudio"
+	},
+	"GET /social/contacts/{}/activity": {
+		"resource": "social",
+		"operation": "getContactActivity",
+		"route": "GET /social/contacts/{}/activity",
+		"handler": "GetSocialContactActivity"
+	},
+	"GET /social/profiles": {
+		"resource": "social",
+		"operation": "getProfile",
+		"route": "GET /social/profiles",
+		"handler": "GetSocialProfile"
+	},
+	"GET /social/accounts": {
+		"resource": "socialAccount",
+		"operation": "getAll",
+		"route": "GET /social/accounts",
+		"handler": "ListSocialAccounts"
+	},
+	"GET /social/accounts/{}": {
+		"resource": "socialAccount",
+		"operation": "get",
+		"route": "GET /social/accounts/{}",
+		"handler": "GetSocialAccount"
+	},
+	"PATCH /social/accounts/{}": {
+		"resource": "socialAccount",
+		"operation": "update",
+		"route": "PATCH /social/accounts/{}",
+		"handler": "PatchSocialAccount"
+	},
+	"POST /social/accounts/{}/pause": {
+		"resource": "socialAccount",
+		"operation": "pause",
+		"route": "POST /social/accounts/{}/pause",
+		"handler": "SocialAccountAction"
+	},
+	"POST /social/accounts/{}/resume": {
+		"resource": "socialAccount",
+		"operation": "resume",
+		"route": "POST /social/accounts/{}/resume",
+		"handler": "SocialAccountAction"
+	},
+	"POST /social/accounts/{}/resync": {
+		"resource": "socialAccount",
+		"operation": "resync",
+		"route": "POST /social/accounts/{}/resync",
+		"handler": "SocialAccountAction"
+	},
+	"DELETE /social/accounts/{}": {
+		"resource": "socialAccount",
+		"operation": "delete",
+		"route": "DELETE /social/accounts/{}",
+		"handler": "RemoveSocialAccount"
+	},
+	"POST /social/connections": {
+		"resource": "socialConnection",
+		"operation": "create",
+		"route": "POST /social/connections",
+		"handler": "CreateSocialConnection"
+	},
+	"GET /social/connections/{}": {
+		"resource": "socialConnection",
+		"operation": "get",
+		"route": "GET /social/connections/{}",
+		"handler": "GetSocialConnection"
+	},
+	"POST /social/connections/{}/sign-in": {
+		"resource": "socialConnection",
+		"operation": "signIn",
+		"route": "POST /social/connections/{}/sign-in",
+		"handler": "SocialConnectionSignIn"
+	},
+	"POST /social/connections/{}/answer": {
+		"resource": "socialConnection",
+		"operation": "answer",
+		"route": "POST /social/connections/{}/answer",
+		"handler": "SocialConnectionAnswer"
+	},
+	"POST /social/connections/{}/method": {
+		"resource": "socialConnection",
+		"operation": "chooseMethod",
+		"route": "POST /social/connections/{}/method",
+		"handler": "SocialConnectionMethod"
+	},
+	"POST /social/connections/{}/resend": {
+		"resource": "socialConnection",
+		"operation": "resend",
+		"route": "POST /social/connections/{}/resend",
+		"handler": "SocialConnectionResend"
+	},
+	"DELETE /social/connections/{}": {
+		"resource": "socialConnection",
+		"operation": "cancel",
+		"route": "DELETE /social/connections/{}",
+		"handler": "CancelSocialConnection"
+	},
+	"POST /social/search": {
+		"resource": "socialSearch",
+		"operation": "search",
+		"route": "POST /social/search",
+		"handler": "SocialSearch"
+	},
+	"GET /social/search/catalog": {
+		"resource": "socialSearch",
+		"operation": "getCatalog",
+		"route": "GET /social/search/catalog",
+		"handler": "SocialSearchCatalog"
+	},
+	"GET /social/search/typeahead": {
+		"resource": "socialSearch",
+		"operation": "getFilterSuggestions",
+		"route": "GET /social/search/typeahead",
+		"handler": "SocialTypeahead"
+	},
+	"POST /social/search/parse-url": {
+		"resource": "socialSearch",
+		"operation": "parseUrl",
+		"route": "POST /social/search/parse-url",
+		"handler": "SocialParseURL"
+	},
+	"POST /social/search/ai": {
+		"resource": "socialSearch",
+		"operation": "buildQuery",
+		"route": "POST /social/search/ai",
+		"handler": "SocialSearchAI"
+	},
+	"POST /social/search/import": {
+		"resource": "socialSearch",
+		"operation": "import",
+		"route": "POST /social/search/import",
+		"handler": "SocialSearchImport"
+	},
+	"GET /social/imports/{}": {
+		"resource": "socialSearch",
+		"operation": "getImport",
+		"route": "GET /social/imports/{}",
+		"handler": "GetSocialImport"
+	},
+	"GET /social/saved-searches": {
+		"resource": "socialSavedSearch",
+		"operation": "getAll",
+		"route": "GET /social/saved-searches",
+		"handler": "ListSocialSavedSearches"
+	},
+	"POST /social/saved-searches": {
+		"resource": "socialSavedSearch",
+		"operation": "create",
+		"route": "POST /social/saved-searches",
+		"handler": "CreateSocialSavedSearch"
+	},
+	"PATCH /social/saved-searches/{}": {
+		"resource": "socialSavedSearch",
+		"operation": "update",
+		"route": "PATCH /social/saved-searches/{}",
+		"handler": "PatchSocialSavedSearch"
+	},
+	"DELETE /social/saved-searches/{}": {
+		"resource": "socialSavedSearch",
+		"operation": "delete",
+		"route": "DELETE /social/saved-searches/{}",
+		"handler": "DeleteSocialSavedSearch"
+	},
+	"GET /social/conversations": {
+		"resource": "socialConversation",
+		"operation": "getAll",
+		"route": "GET /social/conversations",
+		"handler": "ListSocialConversations"
+	},
+	"GET /social/conversations/{}": {
+		"resource": "socialConversation",
+		"operation": "get",
+		"route": "GET /social/conversations/{}",
+		"handler": "GetSocialConversation"
+	},
+	"GET /social/conversations/{}/messages": {
+		"resource": "socialConversation",
+		"operation": "getMessages",
+		"route": "GET /social/conversations/{}/messages",
+		"handler": "ListSocialMessages"
+	},
+	"POST /social/conversations/{}/messages": {
+		"resource": "socialConversation",
+		"operation": "sendMessage",
+		"route": "POST /social/conversations/{}/messages",
+		"handler": "SendSocialMessage"
+	},
+	"POST /social/conversations/{}/read": {
+		"resource": "socialConversation",
+		"operation": "markRead",
+		"route": "POST /social/conversations/{}/read",
+		"handler": "MarkSocialConversationRead"
 	}
 }

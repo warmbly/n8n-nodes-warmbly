@@ -1652,6 +1652,13 @@ export const contactFields: INodeProperties[] = [
 				description: 'Diff-style remove (ignored when categories is set). Comma-separated list.',
 			},
 			{
+				displayName: 'Social Handles',
+				name: 'social',
+				type: 'json',
+				default: '',
+				description: 'Handles by channel, such as {"linkedin": {"handle": "jane-doe"}}. Null clears a channel; channels left out stay as they are.',
+			},
+			{
 				displayName: 'Subscribed',
 				name: 'subscribed',
 				type: 'boolean',
