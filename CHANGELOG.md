@@ -3,9 +3,9 @@
 All notable changes to `n8n-nodes-warmbly` are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.3.0] - 2026-11-22
+## [0.3.0] - 2026-11-29
 
-Catches the node up with the Warmbly API: 215 new operations (305 → 520) and
+Catches the node up with the Warmbly API: 257 new operations (305 → 562) and
 three new trigger events.
 
 ### Breaking
@@ -18,6 +18,20 @@ three new trigger events.
 
 ### Added
 
+- **42 more operations (520 → 562) across 6 new resources** for the social
+  accounts add-on (LinkedIn, Instagram, WhatsApp, Telegram and Facebook):
+  Social (add-on status, channels, connect quote, linking a GraphKit
+  workspace, voice note uploads, a contact's social activity and profile
+  lookup), Social Account (list, get, update limits, hours and warmup, pause,
+  resume, resync and remove), Social Connection (start a connect or reconnect,
+  sign in, answer a checkpoint, choose a verification method, resend a code
+  and cancel), Social Lead Search (LinkedIn search, catalog, filter
+  suggestions, URL parsing, AI query building, import into contacts and
+  background import status), Social Saved Search and Social Conversation
+  (list, get, messages, send a reply and mark as read).
+- Campaign **Get Social Accounts** and **Replace Social Accounts**.
+- New parameters: **Social Handles** on contact Update, and **Campaign IDs**
+  and **Folder IDs** filters on analytics Get Dashboard.
 - **40 more operations (480 → 520) across 6 new resources**: Store (status,
   registrant, quotes and profile photos), Store Order, Store Domain (search,
   connect a domain registered elsewhere, renew, transfer out, Microsoft 365
