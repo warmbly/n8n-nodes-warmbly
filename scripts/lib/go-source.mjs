@@ -56,8 +56,12 @@ export function indexHandlers(dirs) {
 			const src = readFileSync(file, 'utf8');
 			const lines = src.split('\n');
 			const re = /^func \(h \*Handler\) (\w+)\(c \*gin\.Context[^)]*\)[^{]*\{(.*)$/;
+			// A handler factory takes route-time arguments and returns the
+			// handler (`h.SocialAccountAction("pause")`); its body holds the
+			// returned closure, which is what reads the request.
+			const factory = /^func \(h \*Handler\) (\w+)\([^)]*\) gin\.HandlerFunc \{(.*)$/;
 			for (let i = 0; i < lines.length; i++) {
-				const m = re.exec(lines[i]);
+				const m = re.exec(lines[i]) ?? factory.exec(lines[i]);
 				if (!m) continue;
 				const oneLiner = m[2].trim().endsWith('}');
 				handlers.set(m[1], {
@@ -120,10 +124,18 @@ function stripStringsAndComments(line) {
  */
 export function indexStructs(dirs) {
 	const structs = new Map();
+	// `type AccountPatch = graphkit.SocialAccountPatch` names another struct;
+	// resolved once every declaration is in.
+	const aliases = [];
 	for (const dir of dirs) {
 		for (const file of goFiles(dir)) {
 			const lines = readFileSync(file, 'utf8').split('\n');
 			for (let i = 0; i < lines.length; i++) {
+				const alias = /^type (\w+) = ((?:\w+\.)?\w+)$/.exec(lines[i]);
+				if (alias) {
+					aliases.push({ name: alias[1], target: alias[2], pkg: pkgOf(file) });
+					continue;
+				}
 				const m = /^type (\w+) struct \{$/.exec(lines[i]);
 				if (!m) continue;
 				const name = m[1];
@@ -162,11 +174,21 @@ export function indexStructs(dirs) {
 				}
 				// A later package can redeclare a name; first definition wins and
 				// the collision is visible to the caller.
-				if (!structs.has(name)) {
-					structs.set(name, { name, file, fields, pkg: pkgOf(file) });
-				}
+				const decl = { name, file, fields, pkg: pkgOf(file) };
+				if (!structs.has(name)) structs.set(name, decl);
+				// Two packages can each declare `Settings`; `pkg.Name` tells them apart.
+				const qualified = `${decl.pkg}.${name}`;
+				if (!structs.has(qualified)) structs.set(qualified, decl);
 			}
 		}
+	}
+	for (const { name, target, pkg } of aliases) {
+		const decl = target.includes('.')
+			? (structs.get(target) ?? structs.get(stripPkg(target)))
+			: (structs.get(`${pkg}.${target}`) ?? structs.get(target));
+		if (!decl) continue;
+		if (!structs.has(name)) structs.set(name, decl);
+		if (!structs.has(`${pkg}.${name}`)) structs.set(`${pkg}.${name}`, decl);
 	}
 	return structs;
 }
@@ -190,7 +212,7 @@ function findNestedClose(lines, open) {
 // The type is everything between the field name and its tag: `[]string`,
 // `map[string]any`, `*models.Thing`, `json.RawMessage`.
 const FIELD_RE = /^\t(\w+)\s+([^\s`][^`]*?)\s+`([^`]*)`(?:\s*\/\/\s?(.*))?$/;
-const EMBED_RE = /^\t([A-Z][\w]*(?:\.\w+)?)(?:\s+`([^`]*)`)?\s*$/;
+const EMBED_RE = /^\t((?:[a-z]\w*\.)?[A-Z]\w*)(?:\s+`([^`]*)`)?\s*$/;
 
 function parseStructField(lines, i) {
 	const line = lines[i];
@@ -328,11 +350,42 @@ export function indexEnums(dirs) {
 	return enums;
 }
 
+/**
+ * Every `type X string` alias declared under `dirs`, whether or not a const
+ * block enumerates it. An alias whose values are registered at runtime (an
+ * outreach tool's ProviderID, say) is still a plain string on the wire.
+ */
+export function indexStringTypes(dirs) {
+	const names = new Set();
+	for (const dir of dirs) {
+		for (const file of goFiles(dir)) {
+			const src = readFileSync(file, 'utf8');
+			for (const m of src.matchAll(/^type (\w+) string$/gm)) names.add(m[1]);
+		}
+	}
+	return names;
+}
+
+/**
+ * A query read wrapped in a type conversion, `models.Range(c.Query("range"))`,
+ * as a map of query name to the Go type it is converted to.
+ */
+export function typedQueryReads(body) {
+	const out = new Map();
+	for (const m of body.matchAll(
+		/(?:\b(\w+)\.)?\b(\w+)\(\s*c\.(?:Query|DefaultQuery)\("([^"]+)"/g,
+	)) {
+		const [, , type, name] = m;
+		if (!out.has(name)) out.set(name, type);
+	}
+	return out;
+}
+
 /** Resolve embedded structs so a caller sees one flat field list. */
 export function flattenStruct(structs, name, seen = new Set()) {
-	const decl = structs.get(stripPkg(name));
-	if (!decl || seen.has(decl.name)) return [];
-	seen.add(decl.name);
+	const decl = structs.get(name.replace(/^\*/, '')) ?? structs.get(stripPkg(name));
+	if (!decl || seen.has(decl)) return [];
+	seen.add(decl);
 	const out = [];
 	for (const field of decl.fields) {
 		if (field.embed) {
@@ -346,4 +399,137 @@ export function flattenStruct(structs, name, seen = new Set()) {
 
 export function stripPkg(name) {
 	return name.replace(/^\*/, '').replace(/^\w+\./, '');
+}
+
+/** Net count of opened parentheses on a line, ignoring string literals and comments. */
+export function parenDepth(line) {
+	let depth = 0;
+	let quote = '';
+	for (let i = 0; i < line.length; i++) {
+		const ch = line[i];
+		if (quote) {
+			if (ch === '\\' && quote !== '`') i++;
+			else if (ch === quote) quote = '';
+			continue;
+		}
+		if (ch === '"' || ch === '`' || ch === "'") quote = ch;
+		else if (ch === '/' && line[i + 1] === '/') break;
+		else if (ch === '(') depth++;
+		else if (ch === ')') depth--;
+	}
+	return depth;
+}
+
+/**
+ * The variable a handler decodes its raw body into, when it reads the bytes
+ * itself (`raw, err := c.GetRawData()`) and then `json.Unmarshal(raw, &in)`,
+ * usually to tell an explicit `null` from an absent key. Decodes into a
+ * map (a presence probe) are skipped. Returns null when there is none.
+ */
+export function rawBodyTarget(body) {
+	const read = /(\w+),\s*\w+\s*:?=\s*c\.GetRawData\(\)/.exec(body);
+	if (!read) return null;
+	const decodes = body.matchAll(new RegExp(`json\\.Unmarshal\\(\\s*${read[1]}\\s*,\\s*&(\\w+)\\)`, 'g'));
+	for (const [, target] of decodes) {
+		const decl = new RegExp(`var ${target} (\\S+)`).exec(body);
+		if (decl && !decl[1].startsWith('map[')) return target;
+	}
+	return null;
+}
+
+/**
+ * The middleware each route group installs, read from its `.Use(...)` call
+ * (possibly wrapped over several lines): group variable -> call text.
+ */
+export function groupMiddleware(lines) {
+	const groups = new Map();
+	for (let i = 0; i < lines.length; i++) {
+		const use = /^\s*(\w+)\.Use\((.*)$/.exec(lines[i]);
+		if (!use) continue;
+		let text = use[2];
+		let open = parenDepth(lines[i]);
+		for (let j = i + 1; open > 0 && j < lines.length; j++) {
+			text += ' ' + lines[j];
+			open += parenDepth(lines[j]);
+		}
+		groups.set(use[1], `${groups.get(use[1]) ?? ''} ${text}`.trim());
+	}
+	return groups;
+}
+
+/** The group variables whose middleware includes `name(`. */
+export function groupsUsing(middleware, name) {
+	const re = new RegExp(`\\b${name}\\(`);
+	return new Set([...middleware].filter(([, text]) => re.test(text)).map(([group]) => group));
+}
+
+/**
+ * The first JSON body binding in a handler: `[call, variable]`, or null.
+ * Covers the one-argument binders (`c.ShouldBindJSON(&in)`) and the ones that
+ * take a binding too (`c.ShouldBindBodyWith(&req, binding.JSON)`, used when the
+ * body is read twice).
+ */
+export function bodyBindCall(body) {
+	const m = /(?:ShouldBindJSON|BindJSON|ShouldBindBodyWith|ShouldBindWith|ShouldBind)\(&(\w+)\s*(?:\)|,[^)]*\))/.exec(body);
+	return m ? [m[0], m[1]] : null;
+}
+
+/**
+ * Permission names a route registration takes through local middleware
+ * variables (`read := m.RequireAccess(..., models.APIPermReadSocial)` then
+ * `g.GET("/status", read, h.X)`). `locals` maps variable -> permission names;
+ * returns the permissions of every local the registration text names.
+ */
+export function localMiddlewarePerms(rest, locals) {
+	const out = [];
+	for (const m of rest.matchAll(/(?<![.\w])(\w+)(?=\s*[,)])/g)) {
+		for (const perm of locals.get(m[1]) ?? []) if (!out.includes(perm)) out.push(perm);
+	}
+	return out;
+}
+
+/** `name := m.RequireAccess(..., models.APIPermX)` on one line: [name, perms] or null. */
+export function middlewareLocal(line) {
+	const m = /^\s*(\w+)\s*:=\s*m\.\w+\((.*)\)\s*$/.exec(line);
+	if (!m) return null;
+	const perms = [...m[2].matchAll(/models\.(APIPerm\w+)/g)].map((p) => p[1]);
+	return perms.length ? [m[1], perms] : null;
+}
+
+/**
+ * Calls a handler makes to package helpers that read the request on its
+ * behalf with an argument of its own, rewritten as the direct reads they stand
+ * for, so the usual readers see them:
+ *
+ * - a binder `bindSocial(c *gin.Context, v any)` that decodes the body into
+ *   its parameter turns `bindSocial(c, &in)` into `ShouldBindJSON(&in)`;
+ * - a query reader `socialQueryID(c *gin.Context, name string)` that reads
+ *   `c.Query(name)` turns `socialQueryID(c, "account_id")` into
+ *   `c.Query("account_id")`.
+ *
+ * `helpers` maps helper name -> its source text. Returns the extra lines.
+ */
+export function helperArgumentReads(body, helpers) {
+	const extra = [];
+	for (const [name, src] of helpers) {
+		const sig = new RegExp(`^func ${name}\\(\\w+ \\*?gin\\.Context,\\s*(\\w+) (any|interface\\{\\}|string)\\b`).exec(src);
+		if (!sig) continue;
+		const [, param, kind] = sig;
+		if (kind === 'string') {
+			const reads = [...src.matchAll(new RegExp(`c\\.(Query|DefaultQuery|GetQuery|QueryArray)\\(${param}\\b`, 'g'))].map((m) => m[1]);
+			if (!reads.length) continue;
+			for (const call of body.matchAll(new RegExp(`\\b${name}\\(c,\\s*"([^"]+)"`, 'g'))) {
+				for (const read of new Set(reads)) extra.push(`c.${read}("${call[1]}")`);
+			}
+			continue;
+		}
+		const decodes = new RegExp(
+			`(?:ShouldBindJSON|BindJSON|ShouldBind|Decode)\\(${param}\\)|json\\.Unmarshal\\([^,]+,\\s*${param}\\)`,
+		).test(src);
+		if (!decodes) continue;
+		for (const call of body.matchAll(new RegExp(`\\b${name}\\(c,\\s*&(\\w+)\\)`, 'g'))) {
+			extra.push(`ShouldBindJSON(&${call[1]})`);
+		}
+	}
+	return extra;
 }
