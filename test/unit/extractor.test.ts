@@ -158,4 +158,90 @@ describe('go-source extractor', () => {
 			null,
 		]);
 	});
+
+	it('indexes a handler factory that returns the handler', () => {
+		const root = goTree({
+			'handler/h.go': [
+				'package handler',
+				'',
+				'// SocialAccountAction is POST /v1/social/accounts/:id/{pause,resume}.',
+				'func (h *Handler) SocialAccountAction(action string) gin.HandlerFunc {',
+				'\treturn func(c *gin.Context) {',
+				'\t\tc.JSON(200, c.Param("id"))',
+				'\t}',
+				'}',
+				'',
+			].join('\n'),
+		});
+		const result = run(`
+			import { indexHandlers } from ${JSON.stringify(LIB)};
+			const h = indexHandlers([${JSON.stringify(root)}]).get('SocialAccountAction');
+			console.log(JSON.stringify([!!h, h && h.body.includes('c.Param("id")'), h && h.doc]));
+		`);
+		expect(result).toEqual([
+			true,
+			true,
+			'SocialAccountAction is POST /v1/social/accounts/:id/{pause,resume}.',
+		]);
+	});
+
+	it('resolves a struct alias to the struct it names in another package', () => {
+		const root = goTree({
+			'pkg/graphkit/t.go':
+				'package graphkit\n\ntype SocialAccountPatch struct {\n\tTimezone *string `json:"timezone"`\n}\n',
+			'app/social/a.go': 'package social\n\ntype AccountPatch = graphkit.SocialAccountPatch\n',
+		});
+		const result = run(`
+			import { indexStructs, flattenStruct } from ${JSON.stringify(LIB)};
+			const s = indexStructs([${JSON.stringify(root)}]);
+			console.log(JSON.stringify(flattenStruct(s, 'social.AccountPatch').map((f) => f.name)));
+		`);
+		expect(result).toEqual(['timezone']);
+	});
+
+	it('reads permissions from middleware held in a local variable', () => {
+		const result = run(`
+			import { localMiddlewarePerms, middlewareLocal } from ${JSON.stringify(LIB)};
+			const locals = new Map();
+			for (const line of [
+				'\\t\\tread := m.RequireAccess(models.PermManageEmails, models.APIPermReadSocial)',
+				'\\t\\tmanage := m.RequireAccess(models.PermManageEmails, models.APIPermManageSocial)',
+				'\\t\\tlimit := 10',
+			]) {
+				const local = middlewareLocal(line);
+				if (local) locals.set(local[0], local[1]);
+			}
+			console.log(JSON.stringify([
+				[...locals.keys()],
+				localMiddlewarePerms(', read, h.GetSocialStatus)', locals),
+				localMiddlewarePerms(', manage, h.SocialAccountAction("pause"))', locals),
+				localMiddlewarePerms(', h.Other)', locals),
+			]));
+		`);
+		expect(result).toEqual([
+			['read', 'manage'],
+			['APIPermReadSocial'],
+			['APIPermManageSocial'],
+			[],
+		]);
+	});
+
+	it('rewrites helper calls that bind the body or read a named query value', () => {
+		const result = run(`
+			import { helperArgumentReads } from ${JSON.stringify(LIB)};
+			const helpers = new Map([
+				['bindSocial', 'func bindSocial(c *gin.Context, v any) bool {\\n\\tif err := c.ShouldBindJSON(v); err != nil {\\n\\t\\treturn false\\n\\t}\\n\\treturn true\\n}'],
+				['socialQueryID', 'func socialQueryID(c *gin.Context, name string) (*uuid.UUID, bool) {\\n\\traw := strings.TrimSpace(c.Query(name))\\n}'],
+				['leadsParamID', 'func leadsParamID(c *gin.Context, name string) (uuid.UUID, bool) {\\n\\treturn uuid.Parse(c.Param(name))\\n}'],
+			]);
+			const body = [
+				'var in social.ConnectRequest',
+				'if !bindSocial(c, &in) {',
+				'accountID, ok := socialQueryID(c, "account_id")',
+				'id, ok := leadsParamID(c, "id")',
+			].join('\\n');
+			console.log(JSON.stringify(helperArgumentReads(body, helpers)));
+		`);
+		expect(result).toEqual(['ShouldBindJSON(&in)', 'c.Query("account_id")']);
+	});
 });

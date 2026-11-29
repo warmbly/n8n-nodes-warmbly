@@ -31,6 +31,9 @@ import {
 	indexStructs,
 	groupMiddleware,
 	groupsUsing,
+	helperArgumentReads,
+	localMiddlewarePerms,
+	middlewareLocal,
 	parenDepth,
 	rawBodyTarget,
 	stripPkg,
@@ -88,8 +91,18 @@ function parseRoutes() {
 		return chain;
 	};
 
+	// Middleware held in a local (`read := m.RequireAccess(...)`); the latest
+	// assignment of a name is the one in scope for the routes after it.
+	const locals = new Map();
+
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i];
+
+		const local = middlewareLocal(line);
+		if (local) {
+			locals.set(local[0], local[1]);
+			continue;
+		}
 
 		const g = groupRe.exec(line);
 		if (g) {
@@ -141,7 +154,12 @@ function parseRoutes() {
 			path: (prefix.get(groupVar) ?? `?${groupVar}`) + path,
 			handler: handlers.length ? handlers[handlers.length - 1] : '',
 			chain: chainOf(groupVar),
-			apiPerms: [...rest.matchAll(/models\.(APIPerm\w+)/g)].map((m) => m[1]),
+			apiPerms: [
+				...new Set([
+					...[...rest.matchAll(/models\.(APIPerm\w+)/g)].map((m) => m[1]),
+					...localMiddlewarePerms(rest, locals),
+				]),
+			],
 			doc: docAbove(lines, i),
 			line: i + 1,
 		});
@@ -163,7 +181,14 @@ const handlers = indexHandlers([HANDLER_DIR]);
 // Request structs live mostly in `internal/models`, but a few services define
 // their own request type (e.g. emailsend.SendEmailRequest) and the handler
 // binds straight onto it.
-const structs = indexStructs([MODELS_DIR, HANDLER_DIR, join(REPO, 'internal/app')]);
+// The social add-on's request types alias or embed GraphKit client types in
+// internal/pkg, so those come last: a backend type of the same name wins.
+const structs = indexStructs([
+	MODELS_DIR,
+	HANDLER_DIR,
+	join(REPO, 'internal/app'),
+	join(REPO, 'internal/pkg'),
+]);
 const handlerServices = indexHandlerServices(HANDLER_DIR);
 const goEnums = indexEnums([MODELS_DIR, HANDLER_DIR, join(REPO, 'internal/app')]);
 // String aliases anywhere in the backend's own packages, so a field typed with
@@ -211,6 +236,8 @@ const requestHelpers = indexRequestHelpers();
 function effectiveBody(body, depth = 0, seen = new Set()) {
 	if (depth > 3) return body;
 	let out = body;
+	const reads = helperArgumentReads(body, requestHelpers);
+	if (reads.length) out += '\n' + reads.join('\n');
 	for (const [name, helperBody] of requestHelpers) {
 		if (seen.has(`fn:${name}`) || out === helperBody) continue;
 		if (new RegExp(`\\b${name}\\(c[,)]`).test(out)) {

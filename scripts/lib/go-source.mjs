@@ -56,8 +56,12 @@ export function indexHandlers(dirs) {
 			const src = readFileSync(file, 'utf8');
 			const lines = src.split('\n');
 			const re = /^func \(h \*Handler\) (\w+)\(c \*gin\.Context[^)]*\)[^{]*\{(.*)$/;
+			// A handler factory takes route-time arguments and returns the
+			// handler (`h.SocialAccountAction("pause")`); its body holds the
+			// returned closure, which is what reads the request.
+			const factory = /^func \(h \*Handler\) (\w+)\([^)]*\) gin\.HandlerFunc \{(.*)$/;
 			for (let i = 0; i < lines.length; i++) {
-				const m = re.exec(lines[i]);
+				const m = re.exec(lines[i]) ?? factory.exec(lines[i]);
 				if (!m) continue;
 				const oneLiner = m[2].trim().endsWith('}');
 				handlers.set(m[1], {
@@ -120,10 +124,18 @@ function stripStringsAndComments(line) {
  */
 export function indexStructs(dirs) {
 	const structs = new Map();
+	// `type AccountPatch = graphkit.SocialAccountPatch` names another struct;
+	// resolved once every declaration is in.
+	const aliases = [];
 	for (const dir of dirs) {
 		for (const file of goFiles(dir)) {
 			const lines = readFileSync(file, 'utf8').split('\n');
 			for (let i = 0; i < lines.length; i++) {
+				const alias = /^type (\w+) = ((?:\w+\.)?\w+)$/.exec(lines[i]);
+				if (alias) {
+					aliases.push({ name: alias[1], target: alias[2], pkg: pkgOf(file) });
+					continue;
+				}
 				const m = /^type (\w+) struct \{$/.exec(lines[i]);
 				if (!m) continue;
 				const name = m[1];
@@ -169,6 +181,14 @@ export function indexStructs(dirs) {
 				if (!structs.has(qualified)) structs.set(qualified, decl);
 			}
 		}
+	}
+	for (const { name, target, pkg } of aliases) {
+		const decl = target.includes('.')
+			? (structs.get(target) ?? structs.get(stripPkg(target)))
+			: (structs.get(`${pkg}.${target}`) ?? structs.get(target));
+		if (!decl) continue;
+		if (!structs.has(name)) structs.set(name, decl);
+		if (!structs.has(`${pkg}.${name}`)) structs.set(`${pkg}.${name}`, decl);
 	}
 	return structs;
 }
@@ -452,4 +472,64 @@ export function groupsUsing(middleware, name) {
 export function bodyBindCall(body) {
 	const m = /(?:ShouldBindJSON|BindJSON|ShouldBindBodyWith|ShouldBindWith|ShouldBind)\(&(\w+)\s*(?:\)|,[^)]*\))/.exec(body);
 	return m ? [m[0], m[1]] : null;
+}
+
+/**
+ * Permission names a route registration takes through local middleware
+ * variables (`read := m.RequireAccess(..., models.APIPermReadSocial)` then
+ * `g.GET("/status", read, h.X)`). `locals` maps variable -> permission names;
+ * returns the permissions of every local the registration text names.
+ */
+export function localMiddlewarePerms(rest, locals) {
+	const out = [];
+	for (const m of rest.matchAll(/(?<![.\w])(\w+)(?=\s*[,)])/g)) {
+		for (const perm of locals.get(m[1]) ?? []) if (!out.includes(perm)) out.push(perm);
+	}
+	return out;
+}
+
+/** `name := m.RequireAccess(..., models.APIPermX)` on one line: [name, perms] or null. */
+export function middlewareLocal(line) {
+	const m = /^\s*(\w+)\s*:=\s*m\.\w+\((.*)\)\s*$/.exec(line);
+	if (!m) return null;
+	const perms = [...m[2].matchAll(/models\.(APIPerm\w+)/g)].map((p) => p[1]);
+	return perms.length ? [m[1], perms] : null;
+}
+
+/**
+ * Calls a handler makes to package helpers that read the request on its
+ * behalf with an argument of its own, rewritten as the direct reads they stand
+ * for, so the usual readers see them:
+ *
+ * - a binder `bindSocial(c *gin.Context, v any)` that decodes the body into
+ *   its parameter turns `bindSocial(c, &in)` into `ShouldBindJSON(&in)`;
+ * - a query reader `socialQueryID(c *gin.Context, name string)` that reads
+ *   `c.Query(name)` turns `socialQueryID(c, "account_id")` into
+ *   `c.Query("account_id")`.
+ *
+ * `helpers` maps helper name -> its source text. Returns the extra lines.
+ */
+export function helperArgumentReads(body, helpers) {
+	const extra = [];
+	for (const [name, src] of helpers) {
+		const sig = new RegExp(`^func ${name}\\(\\w+ \\*?gin\\.Context,\\s*(\\w+) (any|interface\\{\\}|string)\\b`).exec(src);
+		if (!sig) continue;
+		const [, param, kind] = sig;
+		if (kind === 'string') {
+			const reads = [...src.matchAll(new RegExp(`c\\.(Query|DefaultQuery|GetQuery|QueryArray)\\(${param}\\b`, 'g'))].map((m) => m[1]);
+			if (!reads.length) continue;
+			for (const call of body.matchAll(new RegExp(`\\b${name}\\(c,\\s*"([^"]+)"`, 'g'))) {
+				for (const read of new Set(reads)) extra.push(`c.${read}("${call[1]}")`);
+			}
+			continue;
+		}
+		const decodes = new RegExp(
+			`(?:ShouldBindJSON|BindJSON|ShouldBind|Decode)\\(${param}\\)|json\\.Unmarshal\\([^,]+,\\s*${param}\\)`,
+		).test(src);
+		if (!decodes) continue;
+		for (const call of body.matchAll(new RegExp(`\\b${name}\\(c,\\s*&(\\w+)\\)`, 'g'))) {
+			extra.push(`ShouldBindJSON(&${call[1]})`);
+		}
+	}
+	return extra;
 }
