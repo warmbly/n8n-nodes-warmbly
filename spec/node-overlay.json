@@ -7490,6 +7490,50 @@
 			"type": "json",
 			"default": "",
 			"description": "Handles by channel, such as {\"linkedin\": {\"handle\": \"jane-doe\"}}. Null clears a channel; channels left out stay as they are."
+		},
+		"mailbox.setPremiumPoolPreference.top.id": {
+			"default": "",
+			"description": "The mailbox id.",
+			"displayName": "Mailbox ID",
+			"required": true,
+			"type": "string"
+		},
+		"mailbox.setPremiumPoolPreference.top.preference": {
+			"default": "auto",
+			"description": "Whether the mailbox takes one of the workspace's Premium pool slots. Auto lets Warmbly fill slots by activity and placement, Prefer puts the mailbox first in line for a slot, Never keeps it out and releases any slot it holds.",
+			"displayName": "Preference",
+			"options": [
+				{
+					"name": "Auto",
+					"value": "auto"
+				},
+				{
+					"name": "Never",
+					"value": "never"
+				},
+				{
+					"name": "Prefer",
+					"value": "prefer"
+				}
+			],
+			"required": true,
+			"type": "options"
+		},
+		"mailbox.update.updateFields.warmup_volume_mode": {
+			"default": "auto",
+			"description": "Who decides the warmup volume. Automatic writes the recommended ramp and yields send slots to live campaigns; Manual keeps the Warmup Base, Warmup Increase and Warmup Max values you set. Changing a ramp number without this field switches the mailbox to Manual.",
+			"displayName": "Warmup Volume Mode",
+			"options": [
+				{
+					"name": "Automatic",
+					"value": "auto"
+				},
+				{
+					"name": "Manual",
+					"value": "manual"
+				}
+			],
+			"type": "options"
 		}
 	},
 	"operations": {
@@ -9285,6 +9329,11 @@
 			"action": "Mark a social conversation as read",
 			"description": "Mark a social conversation as read",
 			"name": "Mark as Read"
+		},
+		"mailbox.setPremiumPoolPreference": {
+			"action": "Set whether a mailbox takes a Premium pool slot",
+			"description": "Set whether a mailbox takes a Premium pool slot",
+			"name": "Set Premium Pool Preference"
 		}
 	},
 	"resources": {

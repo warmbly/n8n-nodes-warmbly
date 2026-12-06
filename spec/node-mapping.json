@@ -1721,6 +1721,12 @@
 		"route": "PATCH /emails/{}/direct-tracking",
 		"handler": "UpdateEmailDirectTracking"
 	},
+	"PATCH /emails/{}/premium-pool": {
+		"resource": "mailbox",
+		"operation": "setPremiumPoolPreference",
+		"route": "PATCH /emails/{}/premium-pool",
+		"handler": "SetEmailPremiumPoolPreference"
+	},
 	"PATCH /emails/{}/track": {
 		"resource": "mailbox",
 		"operation": "updateTrackingDomain",

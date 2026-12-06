@@ -10538,6 +10538,33 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 				},
 			],
 		},
+		setPremiumPoolPreference: {
+			method: 'PATCH',
+			path: '/emails/{id}/premium-pool',
+			fields: [
+				{
+					name: 'id',
+					apiName: 'id',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'preference',
+					apiName: 'preference',
+					loc: 'top',
+					in: 'body',
+					type: 'options',
+				},
+				{
+					name: 'idempotencyKey',
+					apiName: 'Idempotency-Key',
+					loc: 'updateFields',
+					in: 'header',
+					type: 'string',
+				},
+			],
+		},
 		setWarmupFilterTag: {
 			method: 'PUT',
 			path: '/emails/{id}/warmup-filter-tag',
@@ -10817,6 +10844,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'updateFields',
 					in: 'body',
 					type: 'number',
+				},
+				{
+					name: 'warmup_volume_mode',
+					apiName: 'warmup_volume_mode',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'options',
 				},
 				{
 					name: 'warmup_placement',

@@ -198,6 +198,12 @@ export const mailboxOperations: INodeProperties[] = [
 				description: 'Send from a mailbox',
 			},
 			{
+				name: 'Set Premium Pool Preference',
+				value: 'setPremiumPoolPreference',
+				action: 'Set whether a mailbox takes a Premium pool slot',
+				description: 'Set whether a mailbox takes a Premium pool slot',
+			},
+			{
 				name: 'Set Warmup Filter Tag',
 				value: 'setWarmupFilterTag',
 				action: 'Set a mailbox\'s warmup filter tag',
@@ -1602,6 +1608,82 @@ export const mailboxFields: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		required: true,
+		description: 'The mailbox id.',
+		displayOptions: {
+			show: {
+				resource: [
+					'mailbox',
+				],
+				operation: [
+					'setPremiumPoolPreference',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Preference',
+		name: 'preference',
+		type: 'options',
+		options: [
+			{
+				name: 'Auto',
+				value: 'auto',
+			},
+			{
+				name: 'Never',
+				value: 'never',
+			},
+			{
+				name: 'Prefer',
+				value: 'prefer',
+			},
+		],
+		default: 'auto',
+		required: true,
+		description: 'Whether the mailbox takes one of the workspace\'s Premium pool slots. Auto lets Warmbly fill slots by activity and placement, Prefer puts the mailbox first in line for a slot, Never keeps it out and releases any slot it holds.',
+		displayOptions: {
+			show: {
+				resource: [
+					'mailbox',
+				],
+				operation: [
+					'setPremiumPoolPreference',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Update Fields',
+		name: 'updateFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'mailbox',
+				],
+				operation: [
+					'setPremiumPoolPreference',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Mailbox ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
 		description: 'The mailbox whose warmup filter tag to read or change',
 		displayOptions: {
 			show: {
@@ -2082,6 +2164,23 @@ export const mailboxFields: INodeProperties[] = [
 				name: 'warmup_tag',
 				type: 'string',
 				default: '',
+			},
+			{
+				displayName: 'Warmup Volume Mode',
+				name: 'warmup_volume_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Automatic',
+						value: 'auto',
+					},
+					{
+						name: 'Manual',
+						value: 'manual',
+					},
+				],
+				default: 'auto',
+				description: 'Who decides the warmup volume. Automatic writes the recommended ramp and yields send slots to live campaigns; Manual keeps the Warmup Base, Warmup Increase and Warmup Max values you set. Changing a ramp number without this field switches the mailbox to Manual.',
 			},
 		],
 	},

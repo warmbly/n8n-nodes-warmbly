@@ -40,7 +40,7 @@ HTTP plumbing.
 
 It ships two nodes:
 
-- **Warmbly** is an action node covering **562 operations across 68 resources**:
+- **Warmbly** is an action node covering **563 operations across 68 resources**:
   campaigns and sequences, mailboxes and warmup, the unibox, contacts, segments
   and suppressions, hosted forms, the lead finder, CRM, analytics, the
   deliverability advisor, inbox placement, client reports, the domain and
@@ -131,7 +131,7 @@ calls never reach your logic.
 ## Operations
 
 <details>
-<summary><strong>All 562 operations, by resource</strong></summary>
+<summary><strong>All 563 operations, by resource</strong></summary>
 
 | Resource | # | Operations |
 |----------|---|------------|
@@ -170,7 +170,7 @@ calls never reach your logic.
 | **Lead Person** | 4 | Add, Delete, Find Email, Update |
 | **Lead Search** | 3 | Delete, Get Many, Update |
 | **Lead Sync Source** | 9 | Create, Delete, Get, Get Google Connection, Get Google Spreadsheet, Get Many, Preview Google Sheet, Sync Now, Update |
-| **Mailbox** | 42 | Bulk Delete, Bulk Set Status, Bulk Tag, Bulk Warmup, Check Domain Authentication, Clear Warmup Filter Tag, Connect Many via OAuth, Connect Many via SMTP/IMAP, Connect via OAuth, Connect via SMTP/IMAP, Delete, Get, Get Allowance, Get Behavior, Get Behavior Plan, Get Certificates, Get Many, Get Partner Enablement, Get Send Identity, Get Sync Status, Get Tracking Domain, Get Warmup Ban Status, Get Warmup Filter Tag, Hold Sending, Pause Warmup, Refresh Auth Check, Refresh Send Identity, Release Sending, Resume Sending, Resume Warmup, Send Email, Set Warmup Filter Tag, Start Warmup, Stop Warmup, Submit Warmup Appeal, Update, Update Behavior, Update Direct Tracking, Update Sync, Update Tracking Domain, Verify Address, Verify Tracking Domain |
+| **Mailbox** | 43 | Bulk Delete, Bulk Set Status, Bulk Tag, Bulk Warmup, Check Domain Authentication, Clear Warmup Filter Tag, Connect Many via OAuth, Connect Many via SMTP/IMAP, Connect via OAuth, Connect via SMTP/IMAP, Delete, Get, Get Allowance, Get Behavior, Get Behavior Plan, Get Certificates, Get Many, Get Partner Enablement, Get Send Identity, Get Sync Status, Get Tracking Domain, Get Warmup Ban Status, Get Warmup Filter Tag, Hold Sending, Pause Warmup, Refresh Auth Check, Refresh Send Identity, Release Sending, Resume Sending, Resume Warmup, Send Email, Set Premium Pool Preference, Set Warmup Filter Tag, Start Warmup, Stop Warmup, Submit Warmup Appeal, Update, Update Behavior, Update Direct Tracking, Update Sync, Update Tracking Domain, Verify Address, Verify Tracking Domain |
 | **Mailbox OAuth App** | 3 | Delete, Get Many, Set |
 | **Mailbox Sign-In Link** | 4 | Create, Get, Get Many, Revoke |
 | **Mailbox Tag** | 4 | Create, Delete, Move, Update |

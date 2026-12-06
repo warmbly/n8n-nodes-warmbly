@@ -3,9 +3,9 @@
 All notable changes to `n8n-nodes-warmbly` are documented here. This project
 adheres to [Semantic Versioning](https://semver.org/).
 
-## [0.3.0] - 2026-11-29
+## [0.3.0] - 2026-12-06
 
-Catches the node up with the Warmbly API: 257 new operations (305 → 562) and
+Catches the node up with the Warmbly API: 258 new operations (305 → 563) and
 three new trigger events.
 
 ### Breaking
@@ -18,6 +18,9 @@ three new trigger events.
 
 ### Added
 
+- Mailbox **Set Premium Pool Preference** (563 operations, up from 562): auto,
+  prefer or never for a mailbox's Premium pool slot.
+- New **Warmup Volume Mode** field (Automatic or Manual) on mailbox Update.
 - **42 more operations (520 → 562) across 6 new resources** for the social
   accounts add-on (LinkedIn, Instagram, WhatsApp, Telegram and Facebook):
   Social (add-on status, channels, connect quote, linking a GraphKit
