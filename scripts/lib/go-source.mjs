@@ -422,12 +422,13 @@ export function parenDepth(line) {
 
 /**
  * The variable a handler decodes its raw body into, when it reads the bytes
- * itself (`raw, err := c.GetRawData()`) and then `json.Unmarshal(raw, &in)`,
- * usually to tell an explicit `null` from an absent key. Decodes into a
- * map (a presence probe) are skipped. Returns null when there is none.
+ * itself (`raw, err := c.GetRawData()` or `io.ReadAll(c.Request.Body)`) and
+ * then `json.Unmarshal(raw, &in)`, usually to tell an explicit `null` from an
+ * absent key or to inspect the raw keys too. Decodes into a map (a presence
+ * probe) are skipped. Returns null when there is none.
  */
 export function rawBodyTarget(body) {
-	const read = /(\w+),\s*\w+\s*:?=\s*c\.GetRawData\(\)/.exec(body);
+	const read = /(\w+),\s*\w+\s*:?=\s*(?:c\.GetRawData\(\)|io\.ReadAll\(c\.Request\.Body\))/.exec(body);
 	if (!read) return null;
 	const decodes = body.matchAll(new RegExp(`json\\.Unmarshal\\(\\s*${read[1]}\\s*,\\s*&(\\w+)\\)`, 'g'));
 	for (const [, target] of decodes) {
@@ -488,9 +489,16 @@ export function localMiddlewarePerms(rest, locals) {
 	return out;
 }
 
-/** `name := m.RequireAccess(..., models.APIPermX)` on one line: [name, perms] or null. */
+/**
+ * `name := m.RequireAccess(..., models.APIPermX)` on one line, or a slice of
+ * middleware (`name := []gin.HandlerFunc{m.RequireOrganization(),
+ * m.RequireAccess(..., models.APIPermX)}`) spread into registrations with
+ * `append(name, h.X)...`: [name, perms] or null.
+ */
 export function middlewareLocal(line) {
-	const m = /^\s*(\w+)\s*:=\s*m\.\w+\((.*)\)\s*$/.exec(line);
+	const m =
+		/^\s*(\w+)\s*:=\s*m\.\w+\((.*)\)\s*$/.exec(line) ??
+		/^\s*(\w+)\s*:=\s*\[\]gin\.HandlerFunc\{(.*)\}\s*$/.exec(line);
 	if (!m) return null;
 	const perms = [...m[2].matchAll(/models\.(APIPerm\w+)/g)].map((p) => p[1]);
 	return perms.length ? [m[1], perms] : null;

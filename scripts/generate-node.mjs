@@ -133,8 +133,12 @@ function overlayLoc(resource, operation, name) {
 	return null;
 }
 
+// n8n keeps `resource` and `operation` for its own selectors, so an API field
+// of that name takes another node parameter name and is sent under its own.
+const RESERVED_NAMES = { resource: 'apiResource', operation: 'apiOperation' };
+
 function paramName(param) {
-	return param.name;
+	return RESERVED_NAMES[param.name] ?? param.name;
 }
 
 /** Turn one surface operation into its registry entry. */
@@ -166,9 +170,15 @@ function buildMeta(op, resource, operation) {
 		// The uploaded file arrives as binary data, not as a parameter.
 		if (op.multipart && param.name === 'file') continue;
 
-		const required = param.in === 'path' || param.required;
+		// An overlay entry in a collection with `required: false` keeps a field
+		// optional that the API document lists as required but accepts empty
+		// (a second address line, a secret that keeps the stored one).
+		const kept = overlayLoc(resource, operation, paramName(param, meta));
+		const keptOptional =
+			kept && kept !== 'top' && overlay.fields[`${resource}.${operation}.${kept}.${paramName(param)}`].required === false;
+		const required = param.in === 'path' || (param.required && !keptOptional);
 		meta.fields.push({
-			name: param.name,
+			name: paramName(param),
 			apiName: param.name,
 			loc: required ? 'top' : collectionFor(resource, operation, param, meta),
 			in: param.in,
@@ -473,7 +483,7 @@ function writeResourceDescription(resource) {
 	for (const operation of operations) {
 		const { op, meta } = resources.get(resource).get(operation);
 		const show = { resource: [resource], operation: [operation] };
-		const paramByName = new Map(op.params.map((p) => [p.name, p]));
+		const paramByName = new Map(op.params.map((p) => [paramName(p), p]));
 
 		if (meta.paginated) {
 			fields.push({

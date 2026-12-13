@@ -226,6 +226,42 @@ describe('go-source extractor', () => {
 		]);
 	});
 
+	it('reads permissions from a middleware slice spread into registrations', () => {
+		const result = run(`
+			import { localMiddlewarePerms, middlewareLocal } from ${JSON.stringify(LIB)};
+			const local = middlewareLocal(
+				'\\t\\tvendorImports := []gin.HandlerFunc{m.RequireOrganization(), m.RequireAccess(models.PermManageEmails, models.APIPermWriteEmails), h.RefuseMailboxLimitedKey()}',
+			);
+			const locals = new Map([local]);
+			console.log(JSON.stringify([
+				local,
+				localMiddlewarePerms(', append(vendorImports, h.ListMailboxVendors)...)', locals),
+			]));
+		`);
+		expect(result).toEqual([
+			['vendorImports', ['APIPermWriteEmails']],
+			['APIPermWriteEmails'],
+		]);
+	});
+
+	it('finds the typed decode after the handler reads the body with io.ReadAll', () => {
+		const result = run(`
+			import { rawBodyTarget } from ${JSON.stringify(LIB)};
+			const vendorImport = [
+				'raw, err := io.ReadAll(c.Request.Body)',
+				'var req vendorconn.ImportInput',
+				'if json.Unmarshal(raw, &req) != nil {',
+			].join('\\n');
+			const passThrough = [
+				'raw, rerr := io.ReadAll(c.Request.Body)',
+				'var args map[string]any',
+				'_ = json.Unmarshal(raw, &args)',
+			].join('\\n');
+			console.log(JSON.stringify([rawBodyTarget(vendorImport), rawBodyTarget(passThrough)]));
+		`);
+		expect(result).toEqual(['req', null]);
+	});
+
 	it('rewrites helper calls that bind the body or read a named query value', () => {
 		const result = run(`
 			import { helperArgumentReads } from ${JSON.stringify(LIB)};
