@@ -5,7 +5,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [0.3.0] - 2026-12-06
 
-Catches the node up with the Warmbly API: 258 new operations (305 → 563) and
+Catches the node up with the Warmbly API: 272 new operations (305 → 577) and
 three new trigger events.
 
 ### Breaking
@@ -18,6 +18,16 @@ three new trigger events.
 
 ### Added
 
+- **14 more operations (563 → 577) across 3 new resources**: Mailbox Import
+  (inbox vendor connections and their mailboxes, import from a vendor, and
+  imports with their rows), CompanyEnrich (run a lookup and fill a contact's
+  profile) and Store Cloudflare Account (list, connect with an API token,
+  start a Cloudflare sign-in and disconnect).
+- Store domain **Change Connection** and **Look Up DNS Host**, and
+  **Cloudflare** as a Connect method with a **Cloudflare Account ID** field.
+- Campaign step **Reorder**.
+- New fields: **Stop On Company Reply** on campaign Create and Update, and
+  **Warmed by Another Service** on mailbox Update.
 - Mailbox **Set Premium Pool Preference** (563 operations, up from 562): auto,
   prefer or never for a mailbox's Premium pool slot.
 - New **Warmup Volume Mode** field (Automatic or Manual) on mailbox Update.
