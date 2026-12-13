@@ -1823,22 +1823,6 @@
 			"default": "",
 			"description": "A name for the link, shown in the link list"
 		},
-		"clientConnectLink.create.additionalFields.max_mailboxes": {
-			"displayName": "Max Mailboxes",
-			"type": "number",
-			"default": 1,
-			"description": "The most mailboxes the link can connect, 1 to 500",
-			"typeOptions": {
-				"minValue": 1,
-				"maxValue": 500
-			}
-		},
-		"clientConnectLink.create.additionalFields.providers": {
-			"displayName": "Providers",
-			"type": "string",
-			"default": "",
-			"description": "How a client may connect, comma-separated: gmail, outlook, smtp_imap or vendor. At least one is needed."
-		},
 		"clientConnectLink.create.additionalFields.tag_ids": {
 			"displayName": "Mailbox Tag IDs",
 			"type": "string",
@@ -4647,18 +4631,6 @@
 				}
 			]
 		},
-		"mailboxOAuthApp.set.updateFields.app_name": {
-			"displayName": "App Name",
-			"type": "string",
-			"default": "",
-			"description": "A name for the app, shown in the workspace"
-		},
-		"mailboxOAuthApp.set.updateFields.client_id": {
-			"displayName": "Client ID",
-			"type": "string",
-			"default": "",
-			"description": "The OAuth client ID from Google Cloud or Microsoft Entra"
-		},
 		"mailboxOAuthApp.set.updateFields.client_secret": {
 			"displayName": "Client Secret",
 			"type": "string",
@@ -4666,7 +4638,8 @@
 			"description": "The OAuth client secret. Leave empty to keep the stored one.",
 			"typeOptions": {
 				"password": true
-			}
+			},
+			"required": false
 		},
 		"mailboxOAuthApp.set.updateFields.redirect_url": {
 			"displayName": "Redirect URL",
@@ -6401,78 +6374,26 @@
 			"description": "The uploaded photo. Answers with the JPEG image data.",
 			"required": true
 		},
-		"store.setRegistrant.updateFields.address1": {
-			"displayName": "Address Line 1",
-			"type": "string",
-			"default": "",
-			"description": "Street address"
-		},
 		"store.setRegistrant.updateFields.address2": {
 			"displayName": "Address Line 2",
 			"type": "string",
 			"default": "",
-			"description": "Second address line"
-		},
-		"store.setRegistrant.updateFields.city": {
-			"displayName": "City",
-			"type": "string",
-			"default": "",
-			"description": "City"
-		},
-		"store.setRegistrant.updateFields.country": {
-			"displayName": "Country",
-			"type": "string",
-			"default": "",
-			"description": "Two-letter country code, such as GB"
-		},
-		"store.setRegistrant.updateFields.email": {
-			"displayName": "Email",
-			"type": "string",
-			"default": "",
-			"description": "Registrant email address",
-			"placeholder": "name@email.com"
-		},
-		"store.setRegistrant.updateFields.first_name": {
-			"displayName": "First Name",
-			"type": "string",
-			"default": "",
-			"description": "Registrant first name"
-		},
-		"store.setRegistrant.updateFields.last_name": {
-			"displayName": "Last Name",
-			"type": "string",
-			"default": "",
-			"description": "Registrant last name"
+			"description": "Second address line",
+			"required": false
 		},
 		"store.setRegistrant.updateFields.organization": {
 			"displayName": "Organization",
 			"type": "string",
 			"default": "",
-			"description": "Company name, if the domains belong to one"
-		},
-		"store.setRegistrant.updateFields.phone": {
-			"displayName": "Phone",
-			"type": "string",
-			"default": "",
-			"description": "Phone number as +<country code>.<number>, such as +44.2071234567"
-		},
-		"store.setRegistrant.updateFields.postal_code": {
-			"displayName": "Postal Code",
-			"type": "string",
-			"default": "",
-			"description": "Postal code"
+			"description": "Company name, if the domains belong to one",
+			"required": false
 		},
 		"store.setRegistrant.updateFields.state": {
 			"displayName": "State",
 			"type": "string",
 			"default": "",
-			"description": "State or region"
-		},
-		"store.uploadPhoto.additionalFields.from": {
-			"displayName": "From",
-			"type": "string",
-			"default": "",
-			"description": "Leave empty. The photo is the file in the input binary field."
+			"description": "State or region",
+			"required": false
 		},
 		"storeDnsRecord.check.top.id": {
 			"displayName": "Domain ID",
@@ -6636,6 +6557,10 @@
 			"description": "How the domain is connected",
 			"required": true,
 			"options": [
+				{
+					"name": "Cloudflare (Warmbly Writes the Records)",
+					"value": "cloudflare"
+				},
 				{
 					"name": "Manual (Add Records at Your DNS Provider)",
 					"value": "manual"
@@ -7269,12 +7194,6 @@
 			"default": "",
 			"description": "A query to refine instead of starting over"
 		},
-		"socialSearch.import.additionalFields.query": {
-			"displayName": "Query",
-			"type": "json",
-			"default": "",
-			"description": "The search to import from, as JSON"
-		},
 		"socialSearch.import.additionalFields.keys": {
 			"displayName": "Keys",
 			"type": "string",
@@ -7534,6 +7453,369 @@
 				}
 			],
 			"type": "options"
+		},
+		"clientConnectLink.create.top.providers": {
+			"displayName": "Providers",
+			"type": "string",
+			"default": "",
+			"description": "How a client may connect, comma-separated: gmail, outlook, smtp_imap or vendor. At least one is needed."
+		},
+		"clientConnectLink.create.top.max_mailboxes": {
+			"displayName": "Max Mailboxes",
+			"type": "number",
+			"default": 1,
+			"description": "The most mailboxes the link can connect, 1 to 500",
+			"typeOptions": {
+				"minValue": 1,
+				"maxValue": 500
+			}
+		},
+		"mailboxOAuthApp.set.top.client_id": {
+			"displayName": "Client ID",
+			"type": "string",
+			"default": "",
+			"description": "The OAuth client ID from Google Cloud or Microsoft Entra"
+		},
+		"mailboxOAuthApp.set.top.app_name": {
+			"displayName": "App Name",
+			"type": "string",
+			"default": "",
+			"description": "A name for the app, shown in the workspace"
+		},
+		"socialSearch.import.top.query": {
+			"displayName": "Query",
+			"type": "json",
+			"default": "",
+			"description": "The search to import from, as JSON"
+		},
+		"store.setRegistrant.top.first_name": {
+			"displayName": "First Name",
+			"type": "string",
+			"default": "",
+			"description": "Registrant first name"
+		},
+		"store.setRegistrant.top.last_name": {
+			"displayName": "Last Name",
+			"type": "string",
+			"default": "",
+			"description": "Registrant last name"
+		},
+		"store.setRegistrant.top.email": {
+			"displayName": "Email",
+			"type": "string",
+			"default": "",
+			"description": "Registrant email address",
+			"placeholder": "name@email.com"
+		},
+		"store.setRegistrant.top.phone": {
+			"displayName": "Phone",
+			"type": "string",
+			"default": "",
+			"description": "Phone number as +<country code>.<number>, such as +44.2071234567"
+		},
+		"store.setRegistrant.top.address1": {
+			"displayName": "Address Line 1",
+			"type": "string",
+			"default": "",
+			"description": "Street address"
+		},
+		"store.setRegistrant.top.city": {
+			"displayName": "City",
+			"type": "string",
+			"default": "",
+			"description": "City"
+		},
+		"store.setRegistrant.top.postal_code": {
+			"displayName": "Postal Code",
+			"type": "string",
+			"default": "",
+			"description": "Postal code"
+		},
+		"store.setRegistrant.top.country": {
+			"displayName": "Country",
+			"type": "string",
+			"default": "",
+			"description": "Two-letter country code, such as GB"
+		},
+		"store.uploadPhoto.additionalFields.from": {
+			"displayName": "From",
+			"type": "string",
+			"default": "",
+			"description": "Leave empty. The photo is the file in the input binary field.",
+			"required": false
+		},
+		"campaign.create.additionalFields.stop_on_company_reply": {
+			"displayName": "Stop On Company Reply",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether a reply from anyone at a lead's company stops the campaign for every lead at that company. Free email domains such as gmail.com are not treated as one company."
+		},
+		"campaign.update.updateFields.stop_on_company_reply": {
+			"displayName": "Stop On Company Reply",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether a reply from anyone at a lead's company stops the campaign for every lead at that company. Free email domains such as gmail.com are not treated as one company."
+		},
+		"campaignStep.reorder.top.id": {
+			"displayName": "Campaign ID",
+			"type": "string",
+			"default": "",
+			"description": "The campaign whose steps are reordered"
+		},
+		"campaignStep.reorder.top.step_ids": {
+			"displayName": "Step IDs",
+			"type": "string",
+			"default": "",
+			"required": true,
+			"description": "Every step of the campaign, each once, comma-separated in the new order. Each position keeps its wait. Only a sequence that runs straight through and has not sent yet can be reordered."
+		},
+		"mailbox.update.updateFields.external_warmup": {
+			"displayName": "Warmed by Another Service",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether the mailbox is warmed up by a service outside Warmbly. When on, the Advisor no longer suggests turning Warmbly's warmup on for it."
+		},
+		"mailboxImport.getRows.top.id": {
+			"displayName": "Import ID",
+			"type": "string",
+			"default": "",
+			"description": "The mailbox import to read"
+		},
+		"mailboxImport.getRows.filters.status": {
+			"displayName": "Status",
+			"type": "string",
+			"default": "",
+			"description": "Only rows in these states, comma-separated: queued, running, connected, updated, skipped, failed, needs_signin or cancelled"
+		},
+		"mailboxImport.getRows.filters.cause": {
+			"displayName": "Cause",
+			"type": "string",
+			"default": "",
+			"description": "Only rows that failed or were skipped for this cause"
+		},
+		"mailboxImport.getVendorMailboxes.top.id": {
+			"displayName": "Connection ID",
+			"type": "string",
+			"default": "",
+			"description": "The inbox vendor connection, from Get Vendor Connections"
+		},
+		"mailboxImport.importFromVendor.top.id": {
+			"displayName": "Connection ID",
+			"type": "string",
+			"default": "",
+			"description": "The inbox vendor connection, from Get Vendor Connections"
+		},
+		"mailboxImport.importFromVendor.additionalFields.mailbox_ids": {
+			"displayName": "Mailbox IDs",
+			"type": "string",
+			"default": "",
+			"description": "The vendor's mailbox ids to import, comma-separated, from Get Vendor Mailboxes. Set these or Import All."
+		},
+		"mailboxImport.importFromVendor.additionalFields.all": {
+			"displayName": "Import All",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to import every mailbox of the connection that is not in the workspace yet"
+		},
+		"mailboxImport.importFromVendor.additionalFields.options": {
+			"displayName": "Options",
+			"type": "json",
+			"default": "{}",
+			"description": "Import options as JSON, such as on_existing, settings, tracking_domains and redirects. Leave out passwords: each one is read from the vendor, and a credential field in the body is refused."
+		},
+		"companyEnrich.query.top.id": {
+			"displayName": "Connection ID",
+			"type": "string",
+			"default": "",
+			"description": "The CompanyEnrich integration connection"
+		},
+		"companyEnrich.query.top.apiOperation": {
+			"displayName": "Lookup",
+			"type": "options",
+			"default": "enrich_company",
+			"required": true,
+			"description": "The CompanyEnrich call to make",
+			"options": [
+				{
+					"name": "Count Companies",
+					"value": "count_companies"
+				},
+				{
+					"name": "Count Similar Companies",
+					"value": "count_similar"
+				},
+				{
+					"name": "Enrich Companies in Batch",
+					"value": "enrich_companies_batch"
+				},
+				{
+					"name": "Enrich Company",
+					"value": "enrich_company"
+				},
+				{
+					"name": "Enrich Company by Properties",
+					"value": "enrich_company_properties"
+				},
+				{
+					"name": "Find Similar Companies",
+					"value": "similar_companies"
+				},
+				{
+					"name": "Get Company",
+					"value": "get_company"
+				},
+				{
+					"name": "Get Company Workforce",
+					"value": "workforce"
+				},
+				{
+					"name": "Get Person",
+					"value": "get_person"
+				},
+				{
+					"name": "Look Up Person",
+					"value": "lookup_person"
+				},
+				{
+					"name": "Search Companies",
+					"value": "search_companies"
+				},
+				{
+					"name": "Search People",
+					"value": "search_people"
+				}
+			]
+		},
+		"companyEnrich.query.additionalFields.query": {
+			"displayName": "Query Parameters",
+			"type": "json",
+			"default": "{}",
+			"description": "Query parameters for the lookup as JSON, such as {\"domain\": \"acme.com\"} for Enrich Company"
+		},
+		"companyEnrich.query.additionalFields.body": {
+			"displayName": "Request Body",
+			"type": "json",
+			"default": "{}",
+			"description": "The request body for the lookup as JSON, such as {\"email\": \"jane@acme.com\"} for Look Up Person"
+		},
+		"companyEnrich.enrichContact.top.id": {
+			"displayName": "Connection ID",
+			"type": "string",
+			"default": "",
+			"description": "The CompanyEnrich integration connection"
+		},
+		"companyEnrich.enrichContact.top.contact_id": {
+			"displayName": "Contact ID",
+			"type": "string",
+			"default": "",
+			"required": true,
+			"description": "The contact whose profile is filled in"
+		},
+		"companyEnrich.enrichContact.top.kind": {
+			"displayName": "Kind",
+			"type": "options",
+			"default": "person",
+			"required": true,
+			"description": "Whether to enrich the contact's own profile or their company's",
+			"options": [
+				{
+					"name": "Company",
+					"value": "company"
+				},
+				{
+					"name": "Person",
+					"value": "person"
+				}
+			]
+		},
+		"companyEnrich.enrichContact.additionalFields.overwrite": {
+			"displayName": "Overwrite",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to replace profile fields that already have a value. Off fills only empty fields."
+		},
+		"storeCloudflareAccount.connect.top.api_token": {
+			"displayName": "API Token",
+			"type": "string",
+			"typeOptions": {
+				"password": true
+			},
+			"default": "",
+			"description": "A Cloudflare API token scoped to edit DNS on the zones Warmbly should manage"
+		},
+		"storeCloudflareAccount.startSignIn.additionalFields.return_to": {
+			"displayName": "Return To",
+			"type": "string",
+			"default": "",
+			"description": "The dashboard path, starting /app/, that Cloudflare sends the browser back to after consent"
+		},
+		"storeCloudflareAccount.disconnect.top.id": {
+			"displayName": "Cloudflare Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The Cloudflare account to disconnect. Refused while a domain is connected through it."
+		},
+		"storeDomain.connect.additionalFields.cloudflare_account_id": {
+			"displayName": "Cloudflare Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The connected Cloudflare account that hosts the domain. Required when Method is Cloudflare."
+		},
+		"storeDomain.changeConnection.top.id": {
+			"displayName": "Domain ID",
+			"type": "string",
+			"default": "",
+			"description": "The connected domain"
+		},
+		"storeDomain.changeConnection.top.method": {
+			"displayName": "Method",
+			"type": "options",
+			"default": "cloudflare",
+			"required": true,
+			"description": "How the domain is connected from now on",
+			"options": [
+				{
+					"name": "Cloudflare (Warmbly Writes the Records)",
+					"value": "cloudflare"
+				},
+				{
+					"name": "Nameservers (Move DNS Here)",
+					"value": "nameservers"
+				}
+			]
+		},
+		"storeDomain.changeConnection.additionalFields.cloudflare_account_id": {
+			"displayName": "Cloudflare Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The connected Cloudflare account to use. Required when Method is Cloudflare."
+		},
+		"storeDomain.lookup.top.domain": {
+			"displayName": "Domain",
+			"type": "string",
+			"default": "",
+			"description": "The domain name, such as acme.com"
+		},
+		"unibox.upsertThreadDraft.top.thread_id": {
+			"displayName": "Thread ID",
+			"type": "string",
+			"default": "",
+			"description": "The Unibox thread the draft replies to"
+		},
+		"unibox.upsertThreadDraft.top.body": {
+			"displayName": "Body",
+			"type": "string",
+			"typeOptions": {
+				"rows": 4
+			},
+			"default": "",
+			"description": "The reply, as plain text"
+		},
+		"unibox.upsertThreadDraft.top.source": {
+			"displayName": "Source",
+			"type": "string",
+			"default": "",
+			"description": "A short label naming the tool that wrote the draft, shown as its model"
 		}
 	},
 	"operations": {
@@ -9334,6 +9616,76 @@
 			"action": "Set whether a mailbox takes a Premium pool slot",
 			"description": "Set whether a mailbox takes a Premium pool slot",
 			"name": "Set Premium Pool Preference"
+		},
+		"campaignStep.reorder": {
+			"action": "Reorder a campaign's steps",
+			"description": "Reorder a campaign's steps",
+			"name": "Reorder"
+		},
+		"companyEnrich.query": {
+			"action": "Run a CompanyEnrich lookup",
+			"description": "Run a CompanyEnrich lookup",
+			"name": "Query"
+		},
+		"companyEnrich.enrichContact": {
+			"action": "Fill a contact's profile from CompanyEnrich",
+			"description": "Fill a contact's profile from CompanyEnrich",
+			"name": "Enrich Contact"
+		},
+		"mailboxImport.getAll": {
+			"action": "Get many mailbox imports",
+			"description": "Get many mailbox imports",
+			"name": "Get Many"
+		},
+		"mailboxImport.getRows": {
+			"action": "Get the rows of a mailbox import",
+			"description": "Get the rows of a mailbox import",
+			"name": "Get Rows"
+		},
+		"mailboxImport.getVendors": {
+			"action": "Get the workspace's inbox vendor connections",
+			"description": "Get the workspace's inbox vendor connections",
+			"name": "Get Vendor Connections"
+		},
+		"mailboxImport.getVendorMailboxes": {
+			"action": "Get the mailboxes an inbox vendor connection offers",
+			"description": "Get the mailboxes an inbox vendor connection offers",
+			"name": "Get Vendor Mailboxes"
+		},
+		"mailboxImport.importFromVendor": {
+			"action": "Import mailboxes from an inbox vendor connection",
+			"description": "Import mailboxes from an inbox vendor connection",
+			"name": "Import From Vendor"
+		},
+		"storeCloudflareAccount.getAll": {
+			"action": "Get many Cloudflare accounts",
+			"description": "Get many Cloudflare accounts",
+			"name": "Get Many"
+		},
+		"storeCloudflareAccount.connect": {
+			"action": "Connect a Cloudflare account with an API token",
+			"description": "Connect a Cloudflare account with an API token",
+			"name": "Connect"
+		},
+		"storeCloudflareAccount.startSignIn": {
+			"action": "Start connecting a Cloudflare account through Cloudflare's sign-in",
+			"description": "Start connecting a Cloudflare account through Cloudflare's sign-in",
+			"name": "Start Sign-In"
+		},
+		"storeCloudflareAccount.disconnect": {
+			"action": "Disconnect a Cloudflare account",
+			"description": "Disconnect a Cloudflare account",
+			"name": "Disconnect"
+		},
+		"storeDomain.changeConnection": {
+			"action": "Move a connected domain to Cloudflare or to nameservers",
+			"description": "Move a connected domain to Cloudflare or to nameservers",
+			"name": "Change Connection"
+		},
+		"storeDomain.lookup": {
+			"action": "Look up the DNS host of a domain before connecting it",
+			"description": "Look up the DNS host of a domain before connecting it",
+			"name": "Look Up DNS Host"
 		}
 	},
 	"resources": {
@@ -9676,6 +10028,21 @@
 			"defaultOperation": "search",
 			"displayName": "Social Lead Search",
 			"noun": "lead search"
+		},
+		"companyEnrich": {
+			"defaultOperation": "query",
+			"displayName": "CompanyEnrich",
+			"noun": "CompanyEnrich integration"
+		},
+		"mailboxImport": {
+			"defaultOperation": "getAll",
+			"displayName": "Mailbox Import",
+			"noun": "mailbox import"
+		},
+		"storeCloudflareAccount": {
+			"defaultOperation": "getAll",
+			"displayName": "Store Cloudflare Account",
+			"noun": "Cloudflare account"
 		}
 	}
 }

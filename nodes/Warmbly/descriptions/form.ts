@@ -481,8 +481,9 @@ export const formFields: INodeProperties[] = [
 			{
 				displayName: 'Before',
 				name: 'before',
-				type: 'string',
+				type: 'dateTime',
 				default: '',
+				description: 'An RFC 3339 timestamp; returns submissions strictly before it. Use cursor instead. Send cursor or before, not both.',
 			},
 		],
 	},

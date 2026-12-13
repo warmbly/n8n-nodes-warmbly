@@ -34,6 +34,12 @@ export const campaignStepOperations: INodeProperties[] = [
 				description: 'Get many campaign steps',
 			},
 			{
+				name: 'Reorder',
+				value: 'reorder',
+				action: 'Reorder a campaign\'s steps',
+				description: 'Reorder a campaign\'s steps',
+			},
+			{
 				name: 'Update',
 				value: 'update',
 				action: 'Update a step',
@@ -252,6 +258,68 @@ export const campaignStepFields: INodeProperties[] = [
 				],
 			},
 		},
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign whose steps are reordered',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignStep',
+				],
+				operation: [
+					'reorder',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Step IDs',
+		name: 'step_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'Every step of the campaign, each once, comma-separated in the new order. Each position keeps its wait. Only a sequence that runs straight through and has not sent yet can be reordered.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignStep',
+				],
+				operation: [
+					'reorder',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Update Fields',
+		name: 'updateFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignStep',
+				],
+				operation: [
+					'reorder',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
 	},
 	{
 		displayName: 'Campaign ID',

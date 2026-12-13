@@ -122,6 +122,42 @@ export const mailboxOAuthAppFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Client ID',
+		name: 'client_id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The OAuth client ID from Google Cloud or Microsoft Entra',
+		displayOptions: {
+			show: {
+				resource: [
+					'mailboxOAuthApp',
+				],
+				operation: [
+					'set',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'App Name',
+		name: 'app_name',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'A name for the app, shown in the workspace',
+		displayOptions: {
+			show: {
+				resource: [
+					'mailboxOAuthApp',
+				],
+				operation: [
+					'set',
+				],
+			},
+		},
+	},
+	{
 		displayName: 'Update Fields',
 		name: 'updateFields',
 		type: 'collection',
@@ -138,20 +174,6 @@ export const mailboxOAuthAppFields: INodeProperties[] = [
 			},
 		},
 		options: [
-			{
-				displayName: 'App Name',
-				name: 'app_name',
-				type: 'string',
-				default: '',
-				description: 'A name for the app, shown in the workspace',
-			},
-			{
-				displayName: 'Client ID',
-				name: 'client_id',
-				type: 'string',
-				default: '',
-				description: 'The OAuth client ID from Google Cloud or Microsoft Entra',
-			},
 			{
 				displayName: 'Client Secret',
 				name: 'client_secret',

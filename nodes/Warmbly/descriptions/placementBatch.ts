@@ -194,10 +194,6 @@ export const placementBatchFields: INodeProperties[] = [
 				type: 'options',
 				options: [
 					{
-						name: 'Quick',
-						value: 'quick',
-					},
-					{
 						name: 'Spaced',
 						value: 'spaced',
 					},
@@ -589,10 +585,6 @@ export const placementBatchFields: INodeProperties[] = [
 				name: 'pace',
 				type: 'options',
 				options: [
-					{
-						name: 'Quick',
-						value: 'quick',
-					},
 					{
 						name: 'Spaced',
 						value: 'spaced',

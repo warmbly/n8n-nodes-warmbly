@@ -46,6 +46,46 @@ export const clientConnectLinkOperations: INodeProperties[] = [
 
 export const clientConnectLinkFields: INodeProperties[] = [
 	{
+		displayName: 'Providers',
+		name: 'providers',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'How a client may connect, comma-separated: gmail, outlook, smtp_imap or vendor. At least one is needed.',
+		displayOptions: {
+			show: {
+				resource: [
+					'clientConnectLink',
+				],
+				operation: [
+					'create',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Max Mailboxes',
+		name: 'max_mailboxes',
+		type: 'number',
+		typeOptions: {
+			minValue: 1,
+			maxValue: 500,
+		},
+		default: 1,
+		required: true,
+		description: 'The most mailboxes the link can connect, 1 to 500',
+		displayOptions: {
+			show: {
+				resource: [
+					'clientConnectLink',
+				],
+				operation: [
+					'create',
+				],
+			},
+		},
+	},
+	{
 		displayName: 'Additional Fields',
 		name: 'additionalFields',
 		type: 'collection',
@@ -93,24 +133,6 @@ export const clientConnectLinkFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'Mailbox tags applied to every mailbox the link connects, comma-separated (up to 20)',
-			},
-			{
-				displayName: 'Max Mailboxes',
-				name: 'max_mailboxes',
-				type: 'number',
-				typeOptions: {
-					minValue: 1,
-					maxValue: 500,
-				},
-				default: 1,
-				description: 'The most mailboxes the link can connect, 1 to 500',
-			},
-			{
-				displayName: 'Providers',
-				name: 'providers',
-				type: 'string',
-				default: '',
-				description: 'How a client may connect, comma-separated: gmail, outlook, smtp_imap or vendor. At least one is needed.',
 			},
 			{
 				displayName: 'Start Warmup',

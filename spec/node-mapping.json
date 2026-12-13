@@ -3376,5 +3376,89 @@
 		"operation": "markRead",
 		"route": "POST /social/conversations/{}/read",
 		"handler": "MarkSocialConversationRead"
+	},
+	"PATCH /campaigns/{}/steps/reorder": {
+		"resource": "campaignStep",
+		"operation": "reorder",
+		"route": "PATCH /campaigns/{}/steps/reorder",
+		"handler": "ReorderSteps"
+	},
+	"GET /emails/vendors": {
+		"resource": "mailboxImport",
+		"operation": "getVendors",
+		"route": "GET /emails/vendors",
+		"handler": "ListMailboxVendors"
+	},
+	"GET /emails/vendors/{}/mailboxes": {
+		"resource": "mailboxImport",
+		"operation": "getVendorMailboxes",
+		"route": "GET /emails/vendors/{}/mailboxes",
+		"handler": "ListMailboxVendorMailboxes"
+	},
+	"POST /emails/vendors/{}/import": {
+		"resource": "mailboxImport",
+		"operation": "importFromVendor",
+		"route": "POST /emails/vendors/{}/import",
+		"handler": "ImportMailboxVendorMailboxes"
+	},
+	"GET /emails/imports": {
+		"resource": "mailboxImport",
+		"operation": "getAll",
+		"route": "GET /emails/imports",
+		"handler": "ListMailboxImports"
+	},
+	"GET /emails/imports/{}/rows": {
+		"resource": "mailboxImport",
+		"operation": "getRows",
+		"route": "GET /emails/imports/{}/rows",
+		"handler": "ListMailboxImportRows"
+	},
+	"POST /integrations/companyenrich/{}/query": {
+		"resource": "companyEnrich",
+		"operation": "query",
+		"route": "POST /integrations/companyenrich/{}/query",
+		"handler": "CompanyEnrichQuery"
+	},
+	"POST /integrations/companyenrich/{}/enrich-contact": {
+		"resource": "companyEnrich",
+		"operation": "enrichContact",
+		"route": "POST /integrations/companyenrich/{}/enrich-contact",
+		"handler": "EnrichCompanyEnrichContact"
+	},
+	"GET /store/cloudflare-accounts": {
+		"resource": "storeCloudflareAccount",
+		"operation": "getAll",
+		"route": "GET /store/cloudflare-accounts",
+		"handler": "ListStoreCloudflareAccounts"
+	},
+	"POST /store/cloudflare-accounts": {
+		"resource": "storeCloudflareAccount",
+		"operation": "connect",
+		"route": "POST /store/cloudflare-accounts",
+		"handler": "ConnectStoreCloudflareAccount"
+	},
+	"POST /store/cloudflare-accounts/sign-in": {
+		"resource": "storeCloudflareAccount",
+		"operation": "startSignIn",
+		"route": "POST /store/cloudflare-accounts/sign-in",
+		"handler": "StartStoreCloudflareSignIn"
+	},
+	"DELETE /store/cloudflare-accounts/{}": {
+		"resource": "storeCloudflareAccount",
+		"operation": "disconnect",
+		"route": "DELETE /store/cloudflare-accounts/{}",
+		"handler": "DisconnectStoreCloudflareAccount"
+	},
+	"POST /store/domains/{}/connection": {
+		"resource": "storeDomain",
+		"operation": "changeConnection",
+		"route": "POST /store/domains/{}/connection",
+		"handler": "ChangeStoreDomainConnection"
+	},
+	"GET /store/domains/lookup": {
+		"resource": "storeDomain",
+		"operation": "lookup",
+		"route": "GET /store/domains/lookup",
+		"handler": "LookupStoreDomain"
 	}
 }

@@ -1611,6 +1611,63 @@ export const uniboxFields: INodeProperties[] = [
 		],
 	},
 	{
+		displayName: 'Thread ID',
+		name: 'thread_id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The Unibox thread the draft replies to',
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
+					'upsertThreadDraft',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Body',
+		name: 'body',
+		type: 'string',
+		typeOptions: {
+			rows: 4,
+		},
+		default: '',
+		required: true,
+		description: 'The reply, as plain text',
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
+					'upsertThreadDraft',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Source',
+		name: 'source',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'A short label naming the tool that wrote the draft, shown as its model',
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
+					'upsertThreadDraft',
+				],
+			},
+		},
+	},
+	{
 		displayName: 'Update Fields',
 		name: 'updateFields',
 		type: 'collection',
@@ -1628,12 +1685,6 @@ export const uniboxFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Body',
-				name: 'body',
-				type: 'string',
-				default: '',
-			},
-			{
 				displayName: 'Confidence',
 				name: 'confidence',
 				type: 'number',
@@ -1649,18 +1700,6 @@ export const uniboxFields: INodeProperties[] = [
 			{
 				displayName: 'Intent Class',
 				name: 'intent_class',
-				type: 'string',
-				default: '',
-			},
-			{
-				displayName: 'Source',
-				name: 'source',
-				type: 'string',
-				default: '',
-			},
-			{
-				displayName: 'Thread ID',
-				name: 'thread_id',
 				type: 'string',
 				default: '',
 			},

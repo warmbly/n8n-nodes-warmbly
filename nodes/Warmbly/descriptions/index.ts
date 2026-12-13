@@ -16,6 +16,7 @@ import { campaignReviewOperations, campaignReviewFields } from './campaignReview
 import { campaignStepOperations, campaignStepFields } from './campaignStep';
 import { clientConnectLinkOperations, clientConnectLinkFields } from './clientConnectLink';
 import { clientReportOperations, clientReportFields } from './clientReport';
+import { companyEnrichOperations, companyEnrichFields } from './companyEnrich';
 import { contactOperations, contactFields } from './contact';
 import { contactCategoryOperations, contactCategoryFields } from './contactCategory';
 import { contactImportOperations, contactImportFields } from './contactImport';
@@ -36,6 +37,7 @@ import { leadPersonOperations, leadPersonFields } from './leadPerson';
 import { leadSearchOperations, leadSearchFields } from './leadSearch';
 import { leadSyncOperations, leadSyncFields } from './leadSync';
 import { mailboxOperations, mailboxFields } from './mailbox';
+import { mailboxImportOperations, mailboxImportFields } from './mailboxImport';
 import { mailboxOAuthAppOperations, mailboxOAuthAppFields } from './mailboxOAuthApp';
 import { mailboxSignInLinkOperations, mailboxSignInLinkFields } from './mailboxSignInLink';
 import { mailboxTagOperations, mailboxTagFields } from './mailboxTag';
@@ -57,6 +59,7 @@ import { socialConversationOperations, socialConversationFields } from './social
 import { socialSearchOperations, socialSearchFields } from './socialSearch';
 import { socialSavedSearchOperations, socialSavedSearchFields } from './socialSavedSearch';
 import { storeOperations, storeFields } from './store';
+import { storeCloudflareAccountOperations, storeCloudflareAccountFields } from './storeCloudflareAccount';
 import { storeDnsRecordOperations, storeDnsRecordFields } from './storeDnsRecord';
 import { storeDomainOperations, storeDomainFields } from './storeDomain';
 import { storeMailboxOperations, storeMailboxFields } from './storeMailbox';
@@ -141,6 +144,10 @@ export const resourceProperty: INodeProperties = {
 			value: 'clientReport',
 		},
 		{
+			name: 'CompanyEnrich',
+			value: 'companyEnrich',
+		},
+		{
 			name: 'Contact',
 			value: 'contact',
 		},
@@ -219,6 +226,10 @@ export const resourceProperty: INodeProperties = {
 		{
 			name: 'Mailbox',
 			value: 'mailbox',
+		},
+		{
+			name: 'Mailbox Import',
+			value: 'mailboxImport',
 		},
 		{
 			name: 'Mailbox OAuth App',
@@ -305,6 +316,10 @@ export const resourceProperty: INodeProperties = {
 			value: 'store',
 		},
 		{
+			name: 'Store Cloudflare Account',
+			value: 'storeCloudflareAccount',
+		},
+		{
 			name: 'Store DNS Record',
 			value: 'storeDnsRecord',
 		},
@@ -369,6 +384,7 @@ export const operationProperties: INodeProperties[] = [
 	...campaignStepOperations,
 	...clientConnectLinkOperations,
 	...clientReportOperations,
+	...companyEnrichOperations,
 	...contactOperations,
 	...contactCategoryOperations,
 	...contactImportOperations,
@@ -389,6 +405,7 @@ export const operationProperties: INodeProperties[] = [
 	...leadSearchOperations,
 	...leadSyncOperations,
 	...mailboxOperations,
+	...mailboxImportOperations,
 	...mailboxOAuthAppOperations,
 	...mailboxSignInLinkOperations,
 	...mailboxTagOperations,
@@ -410,6 +427,7 @@ export const operationProperties: INodeProperties[] = [
 	...socialSearchOperations,
 	...socialSavedSearchOperations,
 	...storeOperations,
+	...storeCloudflareAccountOperations,
 	...storeDnsRecordOperations,
 	...storeDomainOperations,
 	...storeMailboxOperations,
@@ -440,6 +458,7 @@ export const fieldProperties: INodeProperties[] = [
 	...campaignStepFields,
 	...clientConnectLinkFields,
 	...clientReportFields,
+	...companyEnrichFields,
 	...contactFields,
 	...contactCategoryFields,
 	...contactImportFields,
@@ -460,6 +479,7 @@ export const fieldProperties: INodeProperties[] = [
 	...leadSearchFields,
 	...leadSyncFields,
 	...mailboxFields,
+	...mailboxImportFields,
 	...mailboxOAuthAppFields,
 	...mailboxSignInLinkFields,
 	...mailboxTagFields,
@@ -481,6 +501,7 @@ export const fieldProperties: INodeProperties[] = [
 	...socialSearchFields,
 	...socialSavedSearchFields,
 	...storeFields,
+	...storeCloudflareAccountFields,
 	...storeDnsRecordFields,
 	...storeDomainFields,
 	...storeMailboxFields,

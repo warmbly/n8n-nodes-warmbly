@@ -16,6 +16,12 @@ export const storeDomainOperations: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Change Connection',
+				value: 'changeConnection',
+				action: 'Move a connected domain to Cloudflare or to nameservers',
+				description: 'Move a connected domain to Cloudflare or to nameservers',
+			},
+			{
 				name: 'Check Connection',
 				value: 'checkConnection',
 				action: 'Check a connected domain\'s setup',
@@ -38,6 +44,12 @@ export const storeDomainOperations: INodeProperties[] = [
 				value: 'getAll',
 				action: 'Get many store domains',
 				description: 'Get many store domains',
+			},
+			{
+				name: 'Look Up DNS Host',
+				value: 'lookup',
+				action: 'Look up the DNS host of a domain before connecting it',
+				description: 'Look up the DNS host of a domain before connecting it',
 			},
 			{
 				name: 'Regenerate Connection',
@@ -87,6 +99,85 @@ export const storeDomainOperations: INodeProperties[] = [
 ];
 
 export const storeDomainFields: INodeProperties[] = [
+	{
+		displayName: 'Domain ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The connected domain',
+		displayOptions: {
+			show: {
+				resource: [
+					'storeDomain',
+				],
+				operation: [
+					'changeConnection',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Method',
+		name: 'method',
+		type: 'options',
+		options: [
+			{
+				name: 'Cloudflare (Warmbly Writes the Records)',
+				value: 'cloudflare',
+			},
+			{
+				name: 'Nameservers (Move DNS Here)',
+				value: 'nameservers',
+			},
+		],
+		default: 'cloudflare',
+		required: true,
+		description: 'How the domain is connected from now on',
+		displayOptions: {
+			show: {
+				resource: [
+					'storeDomain',
+				],
+				operation: [
+					'changeConnection',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'storeDomain',
+				],
+				operation: [
+					'changeConnection',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Cloudflare Account ID',
+				name: 'cloudflare_account_id',
+				type: 'string',
+				default: '',
+				description: 'The connected Cloudflare account to use. Required when Method is Cloudflare.',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
 	{
 		displayName: 'Domain ID',
 		name: 'id',
@@ -155,6 +246,10 @@ export const storeDomainFields: INodeProperties[] = [
 		type: 'options',
 		options: [
 			{
+				name: 'Cloudflare (Warmbly Writes the Records)',
+				value: 'cloudflare',
+			},
+			{
 				name: 'Manual (Add Records at Your DNS Provider)',
 				value: 'manual',
 			},
@@ -194,6 +289,13 @@ export const storeDomainFields: INodeProperties[] = [
 			},
 		},
 		options: [
+			{
+				displayName: 'Cloudflare Account ID',
+				name: 'cloudflare_account_id',
+				type: 'string',
+				default: '',
+				description: 'The connected Cloudflare account that hosts the domain. Required when Method is Cloudflare.',
+			},
 			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
@@ -257,6 +359,24 @@ export const storeDomainFields: INodeProperties[] = [
 				],
 				returnAll: [
 					false,
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Domain',
+		name: 'domain',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The domain name, such as acme.com',
+		displayOptions: {
+			show: {
+				resource: [
+					'storeDomain',
+				],
+				operation: [
+					'lookup',
 				],
 			},
 		},

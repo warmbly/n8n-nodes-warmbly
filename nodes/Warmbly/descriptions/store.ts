@@ -114,6 +114,151 @@ export const storeFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'First Name',
+		name: 'first_name',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'Registrant first name',
+		displayOptions: {
+			show: {
+				resource: [
+					'store',
+				],
+				operation: [
+					'setRegistrant',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Last Name',
+		name: 'last_name',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'Registrant last name',
+		displayOptions: {
+			show: {
+				resource: [
+					'store',
+				],
+				operation: [
+					'setRegistrant',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Email',
+		name: 'email',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'Registrant email address',
+		placeholder: 'name@email.com',
+		displayOptions: {
+			show: {
+				resource: [
+					'store',
+				],
+				operation: [
+					'setRegistrant',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Phone',
+		name: 'phone',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'Phone number as +<country code>.<number>, such as +44.2071234567',
+		displayOptions: {
+			show: {
+				resource: [
+					'store',
+				],
+				operation: [
+					'setRegistrant',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Address Line 1',
+		name: 'address1',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'Street address',
+		displayOptions: {
+			show: {
+				resource: [
+					'store',
+				],
+				operation: [
+					'setRegistrant',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'City',
+		name: 'city',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'City',
+		displayOptions: {
+			show: {
+				resource: [
+					'store',
+				],
+				operation: [
+					'setRegistrant',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Postal Code',
+		name: 'postal_code',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'Postal code',
+		displayOptions: {
+			show: {
+				resource: [
+					'store',
+				],
+				operation: [
+					'setRegistrant',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Country',
+		name: 'country',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'Two-letter country code, such as GB',
+		displayOptions: {
+			show: {
+				resource: [
+					'store',
+				],
+				operation: [
+					'setRegistrant',
+				],
+			},
+		},
+	},
+	{
 		displayName: 'Update Fields',
 		name: 'updateFields',
 		type: 'collection',
@@ -131,47 +276,11 @@ export const storeFields: INodeProperties[] = [
 		},
 		options: [
 			{
-				displayName: 'Address Line 1',
-				name: 'address1',
-				type: 'string',
-				default: '',
-				description: 'Street address',
-			},
-			{
 				displayName: 'Address Line 2',
 				name: 'address2',
 				type: 'string',
 				default: '',
 				description: 'Second address line',
-			},
-			{
-				displayName: 'City',
-				name: 'city',
-				type: 'string',
-				default: '',
-				description: 'City',
-			},
-			{
-				displayName: 'Country',
-				name: 'country',
-				type: 'string',
-				default: '',
-				description: 'Two-letter country code, such as GB',
-			},
-			{
-				displayName: 'Email',
-				name: 'email',
-				type: 'string',
-				default: '',
-				description: 'Registrant email address',
-				placeholder: 'name@email.com',
-			},
-			{
-				displayName: 'First Name',
-				name: 'first_name',
-				type: 'string',
-				default: '',
-				description: 'Registrant first name',
 			},
 			{
 				displayName: 'Idempotency Key',
@@ -181,32 +290,11 @@ export const storeFields: INodeProperties[] = [
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
 			},
 			{
-				displayName: 'Last Name',
-				name: 'last_name',
-				type: 'string',
-				default: '',
-				description: 'Registrant last name',
-			},
-			{
 				displayName: 'Organization',
 				name: 'organization',
 				type: 'string',
 				default: '',
 				description: 'Company name, if the domains belong to one',
-			},
-			{
-				displayName: 'Phone',
-				name: 'phone',
-				type: 'string',
-				default: '',
-				description: 'Phone number as +<country code>.<number>, such as +44.2071234567',
-			},
-			{
-				displayName: 'Postal Code',
-				name: 'postal_code',
-				type: 'string',
-				default: '',
-				description: 'Postal code',
 			},
 			{
 				displayName: 'State',

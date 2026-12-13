@@ -2070,6 +2070,13 @@ export const mailboxFields: INodeProperties[] = [
 				description: 'Timezone is the mailbox\'s own IANA zone, which its sending behaviour and business-hours window are evaluated in. Empty means not configured, so only the campaign\'s window applies.',
 			},
 			{
+				displayName: 'Warmed by Another Service',
+				name: 'external_warmup',
+				type: 'boolean',
+				default: false,
+				description: 'Whether the mailbox is warmed up by a service outside Warmbly. When on, the Advisor no longer suggests turning Warmbly\'s warmup on for it.',
+			},
+			{
 				displayName: 'Warmup',
 				name: 'warmup',
 				type: 'boolean',

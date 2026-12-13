@@ -209,6 +209,24 @@ export const socialSearchFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'json',
+		default: '',
+		required: true,
+		description: 'The search to import from, as JSON',
+		displayOptions: {
+			show: {
+				resource: [
+					'socialSearch',
+				],
+				operation: [
+					'import',
+				],
+			},
+		},
+	},
+	{
 		displayName: 'Additional Fields',
 		name: 'additionalFields',
 		type: 'collection',
@@ -277,13 +295,6 @@ export const socialSearchFields: INodeProperties[] = [
 				},
 				default: 0,
 				description: 'Import up to this many results from the top of the search (at most 500). Send this or Keys.',
-			},
-			{
-				displayName: 'Query',
-				name: 'query',
-				type: 'json',
-				default: '',
-				description: 'The search to import from, as JSON',
 			},
 			{
 				displayName: 'Segment IDs',

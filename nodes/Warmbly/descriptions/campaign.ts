@@ -574,6 +574,13 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Initial sequences (in order) — caller can also create them after. Provide as JSON.',
 			},
 			{
+				displayName: 'Stop On Company Reply',
+				name: 'stop_on_company_reply',
+				type: 'boolean',
+				default: false,
+				description: 'Whether a reply from anyone at a lead\'s company stops the campaign for every lead at that company. Free email domains such as gmail.com are not treated as one company.',
+			},
+			{
 				displayName: 'Stop On Meeting',
 				name: 'stop_on_meeting',
 				type: 'boolean',
@@ -861,6 +868,7 @@ export const campaignFields: INodeProperties[] = [
 				name: 'days',
 				type: 'number',
 				default: 0,
+				description: 'Sending weekdays as a bitmask, as on CampaignUpdate.days.',
 			},
 			{
 				displayName: 'Email Tag IDs',
@@ -2286,6 +2294,13 @@ export const campaignFields: INodeProperties[] = [
 				],
 				default: 'draft',
 				description: 'Campaign lifecycle status.',
+			},
+			{
+				displayName: 'Stop On Company Reply',
+				name: 'stop_on_company_reply',
+				type: 'boolean',
+				default: false,
+				description: 'Whether a reply from anyone at a lead\'s company stops the campaign for every lead at that company. Free email domains such as gmail.com are not treated as one company.',
 			},
 			{
 				displayName: 'Stop On Meeting',
