@@ -5,8 +5,8 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [0.3.0] - 2026-12-06
 
-Catches the node up with the Warmbly API: 272 new operations (305 → 577) and
-three new trigger events.
+Catches the node up with the Warmbly API: 335 new operations (305 → 640) and
+four new trigger events.
 
 ### Breaking
 
@@ -15,9 +15,38 @@ three new trigger events.
 - Form **Get Submissions** now pages with **Return All** and **Limit**; the
   free-text Limit filter it had before is gone. Workflows that set it should
   use the new Limit field.
+- Unibox **Set Thread Labels**: **Category IDs** is now a required field of its
+  own instead of an option under Filters, because the API requires it. Leave
+  it empty to clear every label. Workflows that set it under Filters should set
+  it again.
 
 ### Added
 
+- **63 more operations (577 → 640) across 5 new resources**: Sending Domain
+  (list, bulk set up, tracking host directly or through the inbox vendor,
+  root redirect with DNS and website checks, vendor forwarding), Mailbox Admin
+  Grant (Google Workspace and Microsoft 365 administrator grants: start and
+  finish a Google grant, a Microsoft consent link, check, list directory users,
+  connect them and the sign-in migration view), Workspace Member (list,
+  invite, update roles, remove, get and set access, suggested senders),
+  Workspace Role and Workspace Invitation (list, cancel, get link).
+- Mailbox Import: **Create** and **Preview** from a file, **Get**, **Cancel**,
+  **Dismiss**, **Retry** and **Fix Row**, plus inbox vendor connection
+  management (catalog, create, update, delete, auto-add, reconnect and its
+  status) and GraphKit workspace linking.
+- Campaign **Bulk Start**, **Bulk Stop** and **Bulk Delete**; Campaign Lead
+  **Bulk Pause** and **Bulk Resume**; Campaign Step **Append**; Contact **Get
+  Email**; Mailbox **Get Sign-In** and **Bulk Update**; Outreach Settings
+  **Merge Settings**; Unibox **Get Waiting on Me**; Workspace **Get GraphKit
+  Connection**.
+- New fields: **Link to Previous Step** on campaign step Create, **Clear On
+  Reply** on contact category Create and Update, **Gap Minutes** on placement
+  test Create, **Sender Account ID** on placement Get Overview, **Thread ID** on
+  Unibox Get Agent Drafts, **New Only** and **All Non Admin** on mailbox import
+  Import From Vendor, **Status**, **Offset** and **Limit** on Get Vendor
+  Mailboxes, and **Waiting On Me**, **Sort**, **Read State**, **Campaign ID**
+  and **Contact ID** filters on Unibox Get Many.
+- **Trigger event** `thread.archived` (66 event types in total).
 - **14 more operations (563 → 577) across 3 new resources**: Mailbox Import
   (inbox vendor connections and their mailboxes, import from a vendor, and
   imports with their rows), CompanyEnrich (run a lookup and fill a contact's
@@ -93,6 +122,16 @@ three new trigger events.
 
 ### Fixed
 
+- Spec generation reads bodies decoded with the API's strict JSON decoder
+  (Unibox Set Thread Labels and Outreach Settings Update had lost their fields)
+  and query parameters read in a loop over a table of names (Unibox Get Many's
+  Campaign ID and Contact ID filters).
+- A required list field left empty is sent as an empty list instead of being
+  left out.
+- Upload operations send a JSON field set by an expression as JSON instead of
+  `[object Object]`.
+- Store domain **Connect** no longer offers the Manual method, which the API
+  refuses.
 - The advisor recommendations **Category** and **Surface** filters are
   dropdowns of the values the API accepts.
 - Spec generation now reads route registrations that wrap over several lines

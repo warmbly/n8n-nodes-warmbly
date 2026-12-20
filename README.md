@@ -40,7 +40,7 @@ HTTP plumbing.
 
 It ships two nodes:
 
-- **Warmbly** is an action node covering **563 operations across 68 resources**:
+- **Warmbly** is an action node covering **640 operations across 76 resources**:
   campaigns and sequences, mailboxes and warmup, the unibox, contacts, segments
   and suppressions, hosted forms, the lead finder, CRM, analytics, the
   deliverability advisor, inbox placement, client reports, the domain and
@@ -131,7 +131,7 @@ calls never reach your logic.
 ## Operations
 
 <details>
-<summary><strong>All 563 operations, by resource</strong></summary>
+<summary><strong>All 640 operations, by resource</strong></summary>
 
 | Resource | # | Operations |
 |----------|---|------------|
@@ -143,15 +143,16 @@ calls never reach your logic.
 | **Apollo** | 12 | Create Import Source, Delete Import Source, Get Enrichment, Get Enrichments, Get Import Sources, Get Lists, Get Overview, Preview Import, Replace Key, Run Import Source, Start Enrichment, Update Import Source |
 | **Audit Log** | 1 | Get Many |
 | **Automation** | 8 | Create, Delete, Get, Get Many, Get Runs, Test, Update, Update Layout |
-| **Campaign** | 36 | Copy to Workspaces, Create, Delete, Delete Attachment, Duplicate, Estimate, Generate AI Variable, Generate Edit, Generate Writing, Get, Get A/B Analysis, Get Advanced Settings, Get Attachments, Get Forms, Get Lead Timezones, Get Logs, Get Many, Get Overview, Get Segments, Get Send Plan, Get Senders, Get Social Accounts, Get Warmup Placement, Preview Template, Replace Segments, Replace Senders, Replace Social Accounts, Run Preflight, Send Test Email, Start, Stop, Update, Update Advanced Settings, Update Step Layout, Upload Attachment, Verify Tracking Domain |
+| **Campaign** | 39 | Bulk Delete, Bulk Start, Bulk Stop, Copy to Workspaces, Create, Delete, Delete Attachment, Duplicate, Estimate, Generate AI Variable, Generate Edit, Generate Writing, Get, Get A/B Analysis, Get Advanced Settings, Get Attachments, Get Forms, Get Lead Timezones, Get Logs, Get Many, Get Overview, Get Segments, Get Send Plan, Get Senders, Get Social Accounts, Get Warmup Placement, Preview Template, Replace Segments, Replace Senders, Replace Social Accounts, Run Preflight, Send Test Email, Start, Stop, Update, Update Advanced Settings, Update Step Layout, Upload Attachment, Verify Tracking Domain |
 | **Campaign A/B Variant** | 4 | Create, Delete, Get Many, Update |
 | **Campaign Folder** | 4 | Create, Delete, Move, Update |
-| **Campaign Lead** | 10 | Delete Email, Get CC, Get Emails, Get Hold, Pause, Resume, Set CC, Set Email, Suggest CC, Write Email With AI |
+| **Campaign Lead** | 12 | Bulk Pause, Bulk Resume, Delete Email, Get CC, Get Emails, Get Hold, Pause, Resume, Set CC, Set Email, Suggest CC, Write Email With AI |
 | **Campaign Review** | 6 | Approve Leads, Get, Get Leads, Reopen Leads, Turn On or Off, Write AI Copy |
-| **Campaign Step** | 4 | Create, Delete, Get Many, Update |
+| **Campaign Step** | 6 | Append, Create, Delete, Get Many, Reorder, Update |
 | **Client Connect Link** | 4 | Create, Get Many, Get Uses, Revoke |
 | **Client Report** | 10 | Create, Create Share Link, Delete, Delete Schedule, Get, Get Many, Preview, Revoke Share Link, Set Schedule, Update |
-| **Contact** | 26 | Bulk Delete, Bulk Update, Commit Import, Create, Delete, Export, Get, Get Activities, Get Campaigns, Get Custom Fields, Get Deals, Get Emails, Get Research, Get Salesforce, Get Segments, Get Timeline, Get Verification, Look Up by Email, Preview Import, Request Verification, Research, Research Many, Search, Sync Salesforce, Unlink Salesforce, Update |
+| **CompanyEnrich** | 2 | Enrich Contact, Query |
+| **Contact** | 27 | Bulk Delete, Bulk Update, Commit Import, Create, Delete, Export, Get, Get Activities, Get Campaigns, Get Custom Fields, Get Deals, Get Email, Get Emails, Get Research, Get Salesforce, Get Segments, Get Timeline, Get Verification, Look Up by Email, Preview Import, Request Verification, Research, Research Many, Search, Sync Salesforce, Unlink Salesforce, Update |
 | **Contact Category** | 4 | Create, Delete, Move, Update |
 | **Contact Import** | 8 | Analyze, Cancel, Create, Download Failures, Get, Get Many, Save Draft, Start |
 | **Contact Note** | 4 | Create, Delete, Get Many, Update |
@@ -170,13 +171,15 @@ calls never reach your logic.
 | **Lead Person** | 4 | Add, Delete, Find Email, Update |
 | **Lead Search** | 3 | Delete, Get Many, Update |
 | **Lead Sync Source** | 9 | Create, Delete, Get, Get Google Connection, Get Google Spreadsheet, Get Many, Preview Google Sheet, Sync Now, Update |
-| **Mailbox** | 43 | Bulk Delete, Bulk Set Status, Bulk Tag, Bulk Warmup, Check Domain Authentication, Clear Warmup Filter Tag, Connect Many via OAuth, Connect Many via SMTP/IMAP, Connect via OAuth, Connect via SMTP/IMAP, Delete, Get, Get Allowance, Get Behavior, Get Behavior Plan, Get Certificates, Get Many, Get Partner Enablement, Get Send Identity, Get Sync Status, Get Tracking Domain, Get Warmup Ban Status, Get Warmup Filter Tag, Hold Sending, Pause Warmup, Refresh Auth Check, Refresh Send Identity, Release Sending, Resume Sending, Resume Warmup, Send Email, Set Premium Pool Preference, Set Warmup Filter Tag, Start Warmup, Stop Warmup, Submit Warmup Appeal, Update, Update Behavior, Update Direct Tracking, Update Sync, Update Tracking Domain, Verify Address, Verify Tracking Domain |
+| **Mailbox** | 45 | Bulk Delete, Bulk Set Status, Bulk Tag, Bulk Update, Bulk Warmup, Check Domain Authentication, Clear Warmup Filter Tag, Connect Many via OAuth, Connect Many via SMTP/IMAP, Connect via OAuth, Connect via SMTP/IMAP, Delete, Get, Get Allowance, Get Behavior, Get Behavior Plan, Get Certificates, Get Many, Get Partner Enablement, Get Send Identity, Get Sign-In, Get Sync Status, Get Tracking Domain, Get Warmup Ban Status, Get Warmup Filter Tag, Hold Sending, Pause Warmup, Refresh Auth Check, Refresh Send Identity, Release Sending, Resume Sending, Resume Warmup, Send Email, Set Premium Pool Preference, Set Warmup Filter Tag, Start Warmup, Stop Warmup, Submit Warmup Appeal, Update, Update Behavior, Update Direct Tracking, Update Sync, Update Tracking Domain, Verify Address, Verify Tracking Domain |
+| **Mailbox Admin Grant** | 11 | Check, Connect Users, Create Microsoft Consent Link, Delete, Finish Google Grant, Get, Get Config, Get Many, Get Sign-In Migration, Get Users, Start Google Grant |
+| **Mailbox Import** | 21 | Cancel, Complete GraphKit Link, Create, Create Vendor Connection, Delete Vendor Connection, Dismiss, Fix Row, Get, Get Many, Get Rows, Get Vendor Catalog, Get Vendor Connections, Get Vendor Mailboxes, Get Vendor Reconnect Status, Import From Vendor, Prepare GraphKit Link, Preview, Reconnect Vendor Mailboxes, Retry, Set Vendor Auto-Add, Update Vendor Connection |
 | **Mailbox OAuth App** | 3 | Delete, Get Many, Set |
 | **Mailbox Sign-In Link** | 4 | Create, Get, Get Many, Revoke |
 | **Mailbox Tag** | 4 | Create, Delete, Move, Update |
 | **Meeting** | 4 | Create, Delete, Get Many, Get Summary |
 | **OAuth Application** | 16 | Create, Delete, Delete Listing, Delete Logo, Get, Get Listing, Get Many, Get Webhook Deliveries, Get Webhook Endpoints, Get Webhook Secret, Rotate Secret, Rotate Webhook Secret, Set Listing, Update, Upload Application Logo, Upload Logo |
-| **Outreach Settings** | 2 | Get Settings, Update Settings |
+| **Outreach Settings** | 3 | Get Settings, Merge Settings, Update Settings |
 | **Pipeline** | 8 | Create, Create Stage, Delete, Delete Stage, Get, Get Many, Update, Update Stage |
 | **Placement** | 4 | Get Coverage, Get Overview, Get Seeds, Set Seed |
 | **Placement Batch** | 6 | Cancel, Create, Get, Get Many, Get Senders, Preview |
@@ -185,6 +188,7 @@ calls never reach your logic.
 | **Reply Template** | 11 | Analyze, Copy to Workspaces, Create, Delete, Duplicate, Get, Get Many, Render, Reorder, Score Content, Update |
 | **Salesforce** | 16 | Create Import Source, Delete Import Source, Get Activity, Get Campaigns, Get Import Sources, Get List Views, Get Metadata, Get Overview, Get Settings, Get Users, Preview Import, Retry Activity, Run Import Source, Sync Now, Update Import Source, Update Settings |
 | **Segment** | 11 | Add to Campaign, Create, Delete, Get, Get Fields, Get Many, Get Overrides, Look Up Members, Preview, Set Members, Update |
+| **Sending Domain** | 10 | Bulk Set Up, Delete Redirect, Get Many, Get Tracking Suggestion, Set Redirect, Set Tracking Host, Set Tracking Host via Vendor, Set Vendor Forwarding, Verify Redirect, Verify Redirect Website |
 | **Social** | 10 | Complete Link, Delete Voice Note, Get Channels, Get Connect Quote, Get Contact Activity, Get Profile, Get Status, Start Link, Unlink, Upload Voice Note |
 | **Social Account** | 7 | Get, Get Many, Pause, Remove, Resume, Resync, Update |
 | **Social Connection** | 7 | Answer Checkpoint, Cancel, Choose Verification Method, Get, Resend Code, Sign In, Start |
@@ -192,30 +196,34 @@ calls never reach your logic.
 | **Social Lead Search** | 7 | Build Query With AI, Get Catalog, Get Filter Suggestions, Get Import, Import Leads, Parse URL, Search |
 | **Social Saved Search** | 4 | Create, Delete, Get Many, Update |
 | **Store** | 5 | Create Quote, Get Photo, Get Status, Set Registrant, Upload Photo |
+| **Store Cloudflare Account** | 4 | Connect, Disconnect, Get Many, Start Sign-In |
 | **Store DNS Record** | 4 | Check, Create, Delete, Update |
-| **Store Domain** | 11 | Check Connection, Connect, Get, Get Many, Regenerate Connection, Remove, Renew, Search, Start Microsoft Consent, Transfer Out, Update |
+| **Store Domain** | 13 | Change Connection, Check Connection, Connect, Get, Get Many, Look Up DNS Host, Regenerate Connection, Remove, Renew, Search, Start Microsoft Consent, Transfer Out, Update |
 | **Store Mailbox** | 6 | Cancel, Get Many, Get Sign-In, Resume, Set Photo, Update |
 | **Store Order** | 3 | Create, Get, Get Many |
 | **Suppression** | 3 | Add, Get Many, Remove |
 | **Team** | 7 | Add Member, Create, Delete, Get, Get Many, Remove Member, Update |
 | **Tool Migration** | 8 | Cancel, Create, Dismiss, Get, Get Many, Get Providers, Link Senders, Start |
-| **Unibox** | 26 | Approve Agent Draft, Cancel Scheduled Send, Compose, Delete Draft, Discard Agent Draft, Draft Compose, Draft Reply, Get Agent Drafts, Get Compose Candidates, Get Drafts, Get Many, Get Message, Get Overview, Get Scheduled Sends, Get Snoozes, Get Thread, Get Thread Labels, Get Unseen Count, Mark Seen, Move Folder, Reply, Save Draft, Set Thread Labels, Snooze, Unsnooze, Upsert Thread Draft |
+| **Unibox** | 27 | Approve Agent Draft, Cancel Scheduled Send, Compose, Delete Draft, Discard Agent Draft, Draft Compose, Draft Reply, Get Agent Drafts, Get Compose Candidates, Get Drafts, Get Many, Get Message, Get Overview, Get Scheduled Sends, Get Snoozes, Get Thread, Get Thread Labels, Get Unseen Count, Get Waiting on Me, Mark Seen, Move Folder, Reply, Save Draft, Set Thread Labels, Snooze, Unsnooze, Upsert Thread Draft |
 | **Warmup Routing Rule** | 4 | Create, Delete, Get Many, Update |
 | **Webhook** | 11 | Create, Delete, Get All Deliveries, Get Deliveries, Get Event Types, Get Many, Get Throttle Drops, Redeliver, Rotate Secret, Update, Verify Endpoint |
-| **Workspace** | 3 | Get Identity, Get Plans, Get Timezones |
+| **Workspace** | 4 | Get GraphKit Connection, Get Identity, Get Plans, Get Timezones |
+| **Workspace Invitation** | 3 | Cancel, Get Link, Get Many |
+| **Workspace Member** | 7 | Get Access, Get Many, Get Suggested Senders, Invite, Remove, Set Access, Update Roles |
+| **Workspace Role** | 4 | Create, Delete, Get Many, Update |
 
 </details>
 
 ## Triggers
 
-The Warmbly Trigger can fire on **65 event types**. Leave **Events** empty to
+The Warmbly Trigger can fire on **66 event types**. Leave **Events** empty to
 receive every event except the high-volume (firehose) ones, or pick exactly what
 you need. A few of the most useful:
 
 | Category | Events |
 |----------|--------|
 | **Campaign** | `campaign.reply_received`, `campaign.completed`, `campaign.email_bounced`, `campaign.deliverability_warning`, `campaign.unsubscribed` |
-| **Inbox** | `inbox.reply_received`, `inbox.email_received` *(firehose)* |
+| **Inbox** | `inbox.reply_received`, `thread.archived`, `inbox.email_received` *(firehose)* |
 | **Warmup** | `warmup.health_changed`, `warmup.placement_in_spam`, `warmup.quarantined`, `warmup.blocked` |
 | **Mailbox** | `email_account.connected`, `email_account.error`, `email_account.health_changed` |
 | **Meeting** | `meeting.booked`, `meeting.rescheduled`, `meeting.canceled` |
