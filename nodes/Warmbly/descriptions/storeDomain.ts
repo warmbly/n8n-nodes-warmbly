@@ -250,10 +250,6 @@ export const storeDomainFields: INodeProperties[] = [
 				value: 'cloudflare',
 			},
 			{
-				name: 'Manual (Add Records at Your DNS Provider)',
-				value: 'manual',
-			},
-			{
 				name: 'Nameservers (Move DNS Here)',
 				value: 'nameservers',
 			},

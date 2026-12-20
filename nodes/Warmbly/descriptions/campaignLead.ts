@@ -16,6 +16,18 @@ export const campaignLeadOperations: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Bulk Pause',
+				value: 'bulkPause',
+				action: 'Pause many leads of a campaign',
+				description: 'Pause many leads of a campaign',
+			},
+			{
+				name: 'Bulk Resume',
+				value: 'bulkResume',
+				action: 'Resume many paused leads of a campaign',
+				description: 'Resume many paused leads of a campaign',
+			},
+			{
 				name: 'Delete Email',
 				value: 'deleteEmail',
 				action: 'Delete a campaign lead\'s own copy of an email step',
@@ -81,6 +93,158 @@ export const campaignLeadOperations: INodeProperties[] = [
 ];
 
 export const campaignLeadFields: INodeProperties[] = [
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkPause',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Contact IDs',
+		name: 'contact_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The leads to pause, as contact IDs, comma-separated',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkPause',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkPause',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+			{
+				displayName: 'Reason',
+				name: 'reason',
+				type: 'string',
+				default: '',
+				description: 'Optional note shown next to the hold',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'dateTime',
+				default: '',
+				description: 'When the hold lifts. Must be in the future and within a year. Leave empty for a hold with no end.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkResume',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Contact IDs',
+		name: 'contact_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The leads to resume, as contact IDs, comma-separated',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkResume',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkResume',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+			{
+				displayName: 'Reason',
+				name: 'reason',
+				type: 'string',
+				default: '',
+				description: 'Not used when resuming',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'dateTime',
+				default: '',
+				description: 'Not used when resuming; the hold is lifted now',
+			},
+		],
+	},
 	{
 		displayName: 'Campaign ID',
 		name: 'id',

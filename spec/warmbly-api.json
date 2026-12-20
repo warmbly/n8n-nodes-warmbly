@@ -1,10 +1,10 @@
 {
 	"source": {
 		"repo": "warmbly/warmbly",
-		"commit": "8cb3a126",
+		"commit": "26f5d74d4",
 		"routes": "internal/api/routes.go"
 	},
-	"operationCount": 577,
+	"operationCount": 640,
 	"operations": [
 		{
 			"method": "POST",
@@ -28,7 +28,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1133"
+			"source": "internal/api/routes.go:1169"
 		},
 		{
 			"method": "POST",
@@ -63,7 +63,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1136"
+			"source": "internal/api/routes.go:1172"
 		},
 		{
 			"method": "POST",
@@ -106,7 +106,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1137"
+			"source": "internal/api/routes.go:1173"
 		},
 		{
 			"method": "POST",
@@ -141,7 +141,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1135"
+			"source": "internal/api/routes.go:1171"
 		},
 		{
 			"method": "POST",
@@ -165,7 +165,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1134"
+			"source": "internal/api/routes.go:1170"
 		},
 		{
 			"method": "GET",
@@ -240,7 +240,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1125"
+			"source": "internal/api/routes.go:1161"
 		},
 		{
 			"method": "POST",
@@ -256,7 +256,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1132"
+			"source": "internal/api/routes.go:1168"
 		},
 		{
 			"method": "GET",
@@ -272,7 +272,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1127"
+			"source": "internal/api/routes.go:1163"
 		},
 		{
 			"method": "GET",
@@ -288,7 +288,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1126"
+			"source": "internal/api/routes.go:1162"
 		},
 		{
 			"method": "DELETE",
@@ -312,7 +312,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1104"
+			"source": "internal/api/routes.go:1144"
 		},
 		{
 			"method": "PATCH",
@@ -371,7 +371,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1103"
+			"source": "internal/api/routes.go:1143"
 		},
 		{
 			"method": "GET",
@@ -387,7 +387,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1101"
+			"source": "internal/api/routes.go:1141"
 		},
 		{
 			"method": "POST",
@@ -439,7 +439,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1102"
+			"source": "internal/api/routes.go:1142"
 		},
 		{
 			"method": "POST",
@@ -463,7 +463,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1116"
+			"source": "internal/api/routes.go:1152"
 		},
 		{
 			"method": "GET",
@@ -491,7 +491,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1115"
+			"source": "internal/api/routes.go:1151"
 		},
 		{
 			"method": "GET",
@@ -513,7 +513,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1438"
+			"source": "internal/api/routes.go:1477"
 		},
 		{
 			"method": "GET",
@@ -549,7 +549,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1437"
+			"source": "internal/api/routes.go:1476"
 		},
 		{
 			"method": "GET",
@@ -585,7 +585,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1435"
+			"source": "internal/api/routes.go:1474"
 		},
 		{
 			"method": "GET",
@@ -614,7 +614,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1436"
+			"source": "internal/api/routes.go:1475"
 		},
 		{
 			"method": "GET",
@@ -650,7 +650,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1434"
+			"source": "internal/api/routes.go:1473"
 		},
 		{
 			"method": "GET",
@@ -686,7 +686,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1433"
+			"source": "internal/api/routes.go:1472"
 		},
 		{
 			"method": "GET",
@@ -727,7 +727,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1426"
+			"source": "internal/api/routes.go:1465"
 		},
 		{
 			"method": "GET",
@@ -756,7 +756,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1430"
+			"source": "internal/api/routes.go:1469"
 		},
 		{
 			"method": "GET",
@@ -778,7 +778,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1427"
+			"source": "internal/api/routes.go:1466"
 		},
 		{
 			"method": "GET",
@@ -814,7 +814,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1429"
+			"source": "internal/api/routes.go:1468"
 		},
 		{
 			"method": "GET",
@@ -841,7 +841,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1439"
+			"source": "internal/api/routes.go:1478"
 		},
 		{
 			"method": "GET",
@@ -877,7 +877,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1432"
+			"source": "internal/api/routes.go:1471"
 		},
 		{
 			"method": "GET",
@@ -913,7 +913,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1431"
+			"source": "internal/api/routes.go:1470"
 		},
 		{
 			"method": "GET",
@@ -961,7 +961,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1418"
+			"source": "internal/api/routes.go:1457"
 		},
 		{
 			"method": "GET",
@@ -997,7 +997,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1419"
+			"source": "internal/api/routes.go:1458"
 		},
 		{
 			"method": "DELETE",
@@ -1019,7 +1019,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1417"
+			"source": "internal/api/routes.go:1456"
 		},
 		{
 			"method": "DELETE",
@@ -1048,7 +1048,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1414"
+			"source": "internal/api/routes.go:1453"
 		},
 		{
 			"method": "GET",
@@ -1070,7 +1070,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1412"
+			"source": "internal/api/routes.go:1451"
 		},
 		{
 			"method": "PATCH",
@@ -1143,7 +1143,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1413"
+			"source": "internal/api/routes.go:1452"
 		},
 		{
 			"method": "GET",
@@ -1157,7 +1157,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1409"
+			"source": "internal/api/routes.go:1448"
 		},
 		{
 			"method": "DELETE",
@@ -1179,7 +1179,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1397"
+			"source": "internal/api/routes.go:1436"
 		},
 		{
 			"method": "GET",
@@ -1220,7 +1220,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1411"
+			"source": "internal/api/routes.go:1450"
 		},
 		{
 			"method": "GET",
@@ -1234,7 +1234,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1410"
+			"source": "internal/api/routes.go:1449"
 		},
 		{
 			"method": "GET",
@@ -1263,7 +1263,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1404"
+			"source": "internal/api/routes.go:1443"
 		},
 		{
 			"method": "POST",
@@ -1337,7 +1337,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1408"
+			"source": "internal/api/routes.go:1447"
 		},
 		{
 			"method": "GET",
@@ -1415,7 +1415,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1469"
+			"source": "internal/api/routes.go:1508"
 		},
 		{
 			"method": "PATCH",
@@ -1450,7 +1450,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1645"
+			"source": "internal/api/routes.go:1686"
 		},
 		{
 			"method": "GET",
@@ -1481,7 +1481,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1648"
+			"source": "internal/api/routes.go:1689"
 		},
 		{
 			"method": "POST",
@@ -1524,7 +1524,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1647"
+			"source": "internal/api/routes.go:1688"
 		},
 		{
 			"method": "DELETE",
@@ -1548,7 +1548,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1646"
+			"source": "internal/api/routes.go:1687"
 		},
 		{
 			"method": "GET",
@@ -1572,7 +1572,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1642"
+			"source": "internal/api/routes.go:1683"
 		},
 		{
 			"method": "PATCH",
@@ -1639,7 +1639,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1643"
+			"source": "internal/api/routes.go:1684"
 		},
 		{
 			"method": "GET",
@@ -1655,7 +1655,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1640"
+			"source": "internal/api/routes.go:1681"
 		},
 		{
 			"method": "POST",
@@ -1715,7 +1715,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1641"
+			"source": "internal/api/routes.go:1682"
 		},
 		{
 			"method": "POST",
@@ -1799,7 +1799,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:963"
+			"source": "internal/api/routes.go:996"
 		},
 		{
 			"method": "POST",
@@ -1939,7 +1939,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:972"
+			"source": "internal/api/routes.go:1005"
 		},
 		{
 			"method": "GET",
@@ -1955,7 +1955,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:968"
+			"source": "internal/api/routes.go:1001"
 		},
 		{
 			"method": "GET",
@@ -1979,7 +1979,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:997"
+			"source": "internal/api/routes.go:1030"
 		},
 		{
 			"method": "DELETE",
@@ -2010,7 +2010,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:992"
+			"source": "internal/api/routes.go:1025"
 		},
 		{
 			"method": "PATCH",
@@ -2108,7 +2108,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:991"
+			"source": "internal/api/routes.go:1024"
 		},
 		{
 			"method": "GET",
@@ -2132,7 +2132,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:989"
+			"source": "internal/api/routes.go:1022"
 		},
 		{
 			"method": "POST",
@@ -2231,7 +2231,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:990"
+			"source": "internal/api/routes.go:1023"
 		},
 		{
 			"method": "GET",
@@ -2255,7 +2255,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:987"
+			"source": "internal/api/routes.go:1020"
 		},
 		{
 			"method": "PATCH",
@@ -2290,7 +2290,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:988"
+			"source": "internal/api/routes.go:1021"
 		},
 		{
 			"method": "DELETE",
@@ -2321,7 +2321,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:995"
+			"source": "internal/api/routes.go:1028"
 		},
 		{
 			"method": "GET",
@@ -2345,7 +2345,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:993"
+			"source": "internal/api/routes.go:1026"
 		},
 		{
 			"method": "POST",
@@ -2376,7 +2376,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:994"
+			"source": "internal/api/routes.go:1027"
 		},
 		{
 			"method": "POST",
@@ -2419,7 +2419,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:984"
+			"source": "internal/api/routes.go:1017"
 		},
 		{
 			"method": "POST",
@@ -2454,7 +2454,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:982"
+			"source": "internal/api/routes.go:1015"
 		},
 		{
 			"method": "GET",
@@ -2478,7 +2478,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1017"
+			"source": "internal/api/routes.go:1054"
 		},
 		{
 			"method": "GET",
@@ -2502,7 +2502,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1014"
+			"source": "internal/api/routes.go:1051"
 		},
 		{
 			"method": "GET",
@@ -2534,7 +2534,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1063"
+			"source": "internal/api/routes.go:1102"
 		},
 		{
 			"method": "GET",
@@ -2566,7 +2566,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1048"
+			"source": "internal/api/routes.go:1087"
 		},
 		{
 			"method": "PUT",
@@ -2609,7 +2609,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1049"
+			"source": "internal/api/routes.go:1088"
 		},
 		{
 			"method": "POST",
@@ -2659,7 +2659,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1062"
+			"source": "internal/api/routes.go:1101"
 		},
 		{
 			"method": "DELETE",
@@ -2698,7 +2698,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1061"
+			"source": "internal/api/routes.go:1100"
 		},
 		{
 			"method": "PUT",
@@ -2764,7 +2764,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1060"
+			"source": "internal/api/routes.go:1099"
 		},
 		{
 			"method": "GET",
@@ -2796,7 +2796,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1059"
+			"source": "internal/api/routes.go:1098"
 		},
 		{
 			"method": "GET",
@@ -2827,7 +2827,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1040"
+			"source": "internal/api/routes.go:1077"
 		},
 		{
 			"method": "POST",
@@ -2877,7 +2877,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1041"
+			"source": "internal/api/routes.go:1078"
 		},
 		{
 			"method": "POST",
@@ -2908,7 +2908,111 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1042"
+			"source": "internal/api/routes.go:1079"
+		},
+		{
+			"method": "POST",
+			"path": "/campaigns/{id}/leads/bulk/pause",
+			"handler": "BulkPauseCampaignLeads",
+			"doc": "BulkPauseCampaignLeads holds many leads of one campaign, as the single pause does; the hold is absolute, so a retry lands on the same rows. POST /campaigns/:id/leads/bulk/pause",
+			"apiPerms": [
+				"APIPermWriteCampaigns",
+				"APIPermBulkCampaigns"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "contact_ids",
+					"type": "stringArray",
+					"goType": "[]string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "until",
+					"type": "dateTime",
+					"goType": "*time.Time",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "reason",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "bulkLeadHoldRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1080"
+		},
+		{
+			"method": "POST",
+			"path": "/campaigns/{id}/leads/bulk/resume",
+			"handler": "BulkResumeCampaignLeads",
+			"doc": "BulkResumeCampaignLeads lifts the hold on many leads of one campaign. POST /campaigns/:id/leads/bulk/resume",
+			"apiPerms": [
+				"APIPermWriteCampaigns",
+				"APIPermBulkCampaigns"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "contact_ids",
+					"type": "stringArray",
+					"goType": "[]string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "until",
+					"type": "dateTime",
+					"goType": "*time.Time",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "reason",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "bulkLeadHoldRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1081"
 		},
 		{
 			"method": "GET",
@@ -2946,7 +3050,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1010"
+			"source": "internal/api/routes.go:1047"
 		},
 		{
 			"method": "DELETE",
@@ -2970,7 +3074,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1005"
+			"source": "internal/api/routes.go:1038"
 		},
 		{
 			"method": "GET",
@@ -2994,7 +3098,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1003"
+			"source": "internal/api/routes.go:1036"
 		},
 		{
 			"method": "PUT",
@@ -3066,7 +3170,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1004"
+			"source": "internal/api/routes.go:1037"
 		},
 		{
 			"method": "POST",
@@ -3090,7 +3194,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:996"
+			"source": "internal/api/routes.go:1029"
 		},
 		{
 			"method": "POST",
@@ -3133,7 +3237,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1056"
+			"source": "internal/api/routes.go:1095"
 		},
 		{
 			"method": "GET",
@@ -3206,7 +3310,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1055"
+			"source": "internal/api/routes.go:1094"
 		},
 		{
 			"method": "POST",
@@ -3249,7 +3353,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1057"
+			"source": "internal/api/routes.go:1096"
 		},
 		{
 			"method": "POST",
@@ -3308,7 +3412,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1058"
+			"source": "internal/api/routes.go:1097"
 		},
 		{
 			"method": "GET",
@@ -3332,7 +3436,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1053"
+			"source": "internal/api/routes.go:1092"
 		},
 		{
 			"method": "PUT",
@@ -3367,7 +3471,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1054"
+			"source": "internal/api/routes.go:1093"
 		},
 		{
 			"method": "GET",
@@ -3391,7 +3495,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1026"
+			"source": "internal/api/routes.go:1063"
 		},
 		{
 			"method": "PUT",
@@ -3426,7 +3530,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1027"
+			"source": "internal/api/routes.go:1064"
 		},
 		{
 			"method": "GET",
@@ -3450,7 +3554,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1013"
+			"source": "internal/api/routes.go:1050"
 		},
 		{
 			"method": "GET",
@@ -3474,7 +3578,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1020"
+			"source": "internal/api/routes.go:1057"
 		},
 		{
 			"method": "PUT",
@@ -3509,7 +3613,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1021"
+			"source": "internal/api/routes.go:1058"
 		},
 		{
 			"method": "GET",
@@ -3533,7 +3637,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1029"
+			"source": "internal/api/routes.go:1066"
 		},
 		{
 			"method": "PUT",
@@ -3569,13 +3673,13 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1030"
+			"source": "internal/api/routes.go:1067"
 		},
 		{
 			"method": "POST",
 			"path": "/campaigns/{id}/start",
 			"handler": "StartCampaign",
-			"doc": "Campaign start/stop",
+			"doc": "StartCampaign starts a campaign POST /campaigns/:id/start",
 			"apiPerms": [
 				"APIPermSendCampaigns"
 			],
@@ -3604,7 +3708,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1008"
+			"source": "internal/api/routes.go:1045"
 		},
 		{
 			"method": "PATCH",
@@ -3639,7 +3743,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1079"
+			"source": "internal/api/routes.go:1119"
 		},
 		{
 			"method": "DELETE",
@@ -3670,7 +3774,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1074"
+			"source": "internal/api/routes.go:1114"
 		},
 		{
 			"method": "PATCH",
@@ -3797,7 +3901,122 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1073"
+			"source": "internal/api/routes.go:1113"
+		},
+		{
+			"method": "POST",
+			"path": "/campaigns/{id}/steps/append",
+			"handler": "AppendSequence",
+			"doc": "A distinct path prevents an older server from silently creating a detached step.",
+			"apiPerms": [
+				"APIPermWriteCampaigns"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "name",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "subject",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "body_plain",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "body_html",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "body_sync",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "body_code",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "wait_after",
+					"type": "number",
+					"goType": "*int",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "thread_reply",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
+					"description": "ThreadReply toggles reply-in-thread for this step."
+				},
+				{
+					"in": "body",
+					"name": "conditions",
+					"type": "json",
+					"goType": "*BranchConditions",
+					"required": false,
+					"description": "Conditions, when non-nil, replaces the step's branching tree. Send `{}` (or an object with an empty `branches` array) to clear branching, which ends the contact's flow at this step."
+				},
+				{
+					"in": "body",
+					"name": "kind",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": "Kind / Action, when non-nil, switch the node between email and action/wait."
+				},
+				{
+					"in": "body",
+					"name": "action",
+					"type": "json",
+					"goType": "*ActionConfig",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "models.UpdateSequence"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1108"
 		},
 		{
 			"method": "PATCH",
@@ -3832,7 +4051,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": false,
-			"source": "internal/api/routes.go:1072"
+			"source": "internal/api/routes.go:1112"
 		},
 		{
 			"method": "GET",
@@ -3856,7 +4075,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1067"
+			"source": "internal/api/routes.go:1106"
 		},
 		{
 			"method": "POST",
@@ -3873,6 +4092,13 @@
 					"type": "string",
 					"required": true,
 					"description": "The campaign's id"
+				},
+				{
+					"in": "query",
+					"name": "link",
+					"type": "string",
+					"required": false,
+					"description": "Connect the previous step. Use --link=false to add a separate branch"
 				},
 				{
 					"in": "body",
@@ -3976,7 +4202,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1068"
+			"source": "internal/api/routes.go:1107"
 		},
 		{
 			"method": "POST",
@@ -4000,7 +4226,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1009"
+			"source": "internal/api/routes.go:1046"
 		},
 		{
 			"method": "POST",
@@ -4059,7 +4285,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1000"
+			"source": "internal/api/routes.go:1033"
 		},
 		{
 			"method": "POST",
@@ -4083,7 +4309,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1033"
+			"source": "internal/api/routes.go:1070"
 		},
 		{
 			"method": "GET",
@@ -4107,7 +4333,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:999"
+			"source": "internal/api/routes.go:1032"
 		},
 		{
 			"method": "DELETE",
@@ -4131,7 +4357,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:981"
+			"source": "internal/api/routes.go:1014"
 		},
 		{
 			"method": "GET",
@@ -4155,7 +4381,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:979"
+			"source": "internal/api/routes.go:1012"
 		},
 		{
 			"method": "PATCH",
@@ -4632,7 +4858,118 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:980"
+			"source": "internal/api/routes.go:1013"
+		},
+		{
+			"method": "POST",
+			"path": "/campaigns/bulk/delete",
+			"handler": "BulkDeleteCampaigns",
+			"doc": "BulkDeleteCampaigns deletes many campaigns; one already gone answers not_found in its row. POST /campaigns/bulk/delete",
+			"apiPerms": [
+				"APIPermWriteCampaigns",
+				"APIPermBulkCampaigns"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "campaign_ids",
+					"type": "stringArray",
+					"goType": "[]string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "acknowledge_list_risk",
+					"type": "boolean",
+					"goType": "bool",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "bulkCampaignRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1044"
+		},
+		{
+			"method": "POST",
+			"path": "/campaigns/bulk/start",
+			"handler": "BulkStartCampaigns",
+			"doc": "Campaign start/stop Bulk lifecycle: each campaign goes through the single route's checks and answers in its own row.",
+			"apiPerms": [
+				"APIPermSendCampaigns",
+				"APIPermBulkCampaigns"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "campaign_ids",
+					"type": "stringArray",
+					"goType": "[]string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "acknowledge_list_risk",
+					"type": "boolean",
+					"goType": "bool",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "bulkCampaignRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1042"
+		},
+		{
+			"method": "POST",
+			"path": "/campaigns/bulk/stop",
+			"handler": "BulkStopCampaigns",
+			"doc": "BulkStopCampaigns stops many campaigns; stopping is a state, so a retry converges. POST /campaigns/bulk/stop",
+			"apiPerms": [
+				"APIPermSendCampaigns",
+				"APIPermBulkCampaigns"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "campaign_ids",
+					"type": "stringArray",
+					"goType": "[]string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "acknowledge_list_risk",
+					"type": "boolean",
+					"goType": "bool",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "bulkCampaignRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1043"
 		},
 		{
 			"method": "GET",
@@ -4684,7 +5021,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:977"
+			"source": "internal/api/routes.go:1010"
 		},
 		{
 			"method": "POST",
@@ -5090,7 +5427,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:978"
+			"source": "internal/api/routes.go:1011"
 		},
 		{
 			"method": "PATCH",
@@ -5123,7 +5460,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1328"
+			"source": "internal/api/routes.go:1366"
 		},
 		{
 			"method": "DELETE",
@@ -5145,7 +5482,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1328"
+			"source": "internal/api/routes.go:1366"
 		},
 		{
 			"method": "PATCH",
@@ -5159,6 +5496,14 @@
 					"name": "gid",
 					"type": "string",
 					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "clear_on_reply",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
 					"description": ""
 				},
 				{
@@ -5186,7 +5531,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1328"
+			"source": "internal/api/routes.go:1366"
 		},
 		{
 			"method": "POST",
@@ -5195,6 +5540,14 @@
 			"doc": "",
 			"apiPerms": [],
 			"params": [
+				{
+					"in": "body",
+					"name": "clear_on_reply",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
+					"description": ""
+				},
 				{
 					"in": "body",
 					"name": "title",
@@ -5220,7 +5573,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1328"
+			"source": "internal/api/routes.go:1366"
 		},
 		{
 			"method": "GET",
@@ -5258,7 +5611,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1234"
+			"source": "internal/api/routes.go:1272"
 		},
 		{
 			"method": "GET",
@@ -5282,7 +5635,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1219"
+			"source": "internal/api/routes.go:1257"
 		},
 		{
 			"method": "GET",
@@ -5306,7 +5659,39 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1235"
+			"source": "internal/api/routes.go:1273"
+		},
+		{
+			"method": "GET",
+			"path": "/contacts/{id}/emails/{task_id}",
+			"handler": "GetContactEmail",
+			"doc": "GetContactEmail reads the mailbox copy without changing shared read state.",
+			"apiPerms": [
+				"APIPermReadContacts",
+				"APIPermReadUnibox"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Contact ID."
+				},
+				{
+					"in": "path",
+					"name": "task_id",
+					"type": "string",
+					"required": true,
+					"description": "Task ID of the campaign send."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:1254"
 		},
 		{
 			"method": "GET",
@@ -5351,7 +5736,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1217"
+			"source": "internal/api/routes.go:1253"
 		},
 		{
 			"method": "DELETE",
@@ -5382,7 +5767,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1233"
+			"source": "internal/api/routes.go:1271"
 		},
 		{
 			"method": "PATCH",
@@ -5424,7 +5809,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1232"
+			"source": "internal/api/routes.go:1270"
 		},
 		{
 			"method": "GET",
@@ -5462,7 +5847,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1230"
+			"source": "internal/api/routes.go:1268"
 		},
 		{
 			"method": "POST",
@@ -5497,7 +5882,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1231"
+			"source": "internal/api/routes.go:1269"
 		},
 		{
 			"method": "GET",
@@ -5528,7 +5913,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1227"
+			"source": "internal/api/routes.go:1265"
 		},
 		{
 			"method": "POST",
@@ -5563,7 +5948,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1226"
+			"source": "internal/api/routes.go:1264"
 		},
 		{
 			"method": "DELETE",
@@ -5594,7 +5979,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1240"
+			"source": "internal/api/routes.go:1278"
 		},
 		{
 			"method": "POST",
@@ -5637,7 +6022,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1239"
+			"source": "internal/api/routes.go:1277"
 		},
 		{
 			"method": "GET",
@@ -5661,7 +6046,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1238"
+			"source": "internal/api/routes.go:1276"
 		},
 		{
 			"method": "GET",
@@ -5685,7 +6070,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1220"
+			"source": "internal/api/routes.go:1258"
 		},
 		{
 			"method": "GET",
@@ -5730,7 +6115,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1218"
+			"source": "internal/api/routes.go:1256"
 		},
 		{
 			"method": "DELETE",
@@ -5754,7 +6139,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1202"
+			"source": "internal/api/routes.go:1238"
 		},
 		{
 			"method": "GET",
@@ -5778,7 +6163,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1216"
+			"source": "internal/api/routes.go:1252"
 		},
 		{
 			"method": "PATCH",
@@ -5901,7 +6286,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1201"
+			"source": "internal/api/routes.go:1237"
 		},
 		{
 			"method": "GET",
@@ -5917,7 +6302,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1212"
+			"source": "internal/api/routes.go:1248"
 		},
 		{
 			"method": "POST",
@@ -5995,7 +6380,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1188"
+			"source": "internal/api/routes.go:1224"
 		},
 		{
 			"method": "POST",
@@ -6019,7 +6404,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1190"
+			"source": "internal/api/routes.go:1226"
 		},
 		{
 			"method": "POST",
@@ -6035,7 +6420,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1189"
+			"source": "internal/api/routes.go:1225"
 		},
 		{
 			"method": "POST",
@@ -6078,7 +6463,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1197"
+			"source": "internal/api/routes.go:1233"
 		},
 		{
 			"method": "POST",
@@ -6102,7 +6487,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1199"
+			"source": "internal/api/routes.go:1235"
 		},
 		{
 			"method": "GET",
@@ -6126,7 +6511,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1200"
+			"source": "internal/api/routes.go:1236"
 		},
 		{
 			"method": "POST",
@@ -6222,7 +6607,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1198"
+			"source": "internal/api/routes.go:1234"
 		},
 		{
 			"method": "GET",
@@ -6246,7 +6631,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1195"
+			"source": "internal/api/routes.go:1231"
 		},
 		{
 			"method": "PATCH",
@@ -6342,7 +6727,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1196"
+			"source": "internal/api/routes.go:1232"
 		},
 		{
 			"method": "GET",
@@ -6373,7 +6758,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1194"
+			"source": "internal/api/routes.go:1230"
 		},
 		{
 			"method": "POST",
@@ -6389,7 +6774,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1193"
+			"source": "internal/api/routes.go:1229"
 		},
 		{
 			"method": "GET",
@@ -6428,7 +6813,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1207"
+			"source": "internal/api/routes.go:1243"
 		},
 		{
 			"method": "POST",
@@ -6464,7 +6849,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1225"
+			"source": "internal/api/routes.go:1263"
 		},
 		{
 			"method": "POST",
@@ -6649,7 +7034,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1176"
+			"source": "internal/api/routes.go:1212"
 		},
 		{
 			"method": "GET",
@@ -6665,7 +7050,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1182"
+			"source": "internal/api/routes.go:1218"
 		},
 		{
 			"method": "POST",
@@ -6733,7 +7118,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1183"
+			"source": "internal/api/routes.go:1219"
 		},
 		{
 			"method": "DELETE",
@@ -6785,7 +7170,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1178"
+			"source": "internal/api/routes.go:1214"
 		},
 		{
 			"method": "PATCH",
@@ -6893,7 +7278,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1179"
+			"source": "internal/api/routes.go:1215"
 		},
 		{
 			"method": "POST",
@@ -6913,7 +7298,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1177"
+			"source": "internal/api/routes.go:1213"
 		},
 		{
 			"method": "GET",
@@ -6929,7 +7314,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1817"
+			"source": "internal/api/routes.go:1858"
 		},
 		{
 			"method": "POST",
@@ -6973,7 +7358,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1818"
+			"source": "internal/api/routes.go:1859"
 		},
 		{
 			"method": "POST",
@@ -6997,7 +7382,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1821"
+			"source": "internal/api/routes.go:1862"
 		},
 		{
 			"method": "POST",
@@ -7021,7 +7406,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1820"
+			"source": "internal/api/routes.go:1861"
 		},
 		{
 			"method": "GET",
@@ -7045,7 +7430,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1819"
+			"source": "internal/api/routes.go:1860"
 		},
 		{
 			"method": "PATCH",
@@ -7096,7 +7481,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1822"
+			"source": "internal/api/routes.go:1863"
 		},
 		{
 			"method": "DELETE",
@@ -7120,7 +7505,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1792"
+			"source": "internal/api/routes.go:1833"
 		},
 		{
 			"method": "GET",
@@ -7144,7 +7529,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1790"
+			"source": "internal/api/routes.go:1831"
 		},
 		{
 			"method": "PATCH",
@@ -7248,7 +7633,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1791"
+			"source": "internal/api/routes.go:1832"
 		},
 		{
 			"method": "POST",
@@ -7401,7 +7786,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1788"
+			"source": "internal/api/routes.go:1829"
 		},
 		{
 			"method": "POST",
@@ -7540,7 +7925,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1789"
+			"source": "internal/api/routes.go:1830"
 		},
 		{
 			"method": "GET",
@@ -7597,7 +7982,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1786"
+			"source": "internal/api/routes.go:1827"
 		},
 		{
 			"method": "POST",
@@ -7697,7 +8082,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1787"
+			"source": "internal/api/routes.go:1828"
 		},
 		{
 			"method": "POST",
@@ -7733,7 +8118,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1825"
+			"source": "internal/api/routes.go:1866"
 		},
 		{
 			"method": "POST",
@@ -7769,7 +8154,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1824"
+			"source": "internal/api/routes.go:1865"
 		},
 		{
 			"method": "GET",
@@ -7807,7 +8192,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1823"
+			"source": "internal/api/routes.go:1864"
 		},
 		{
 			"method": "GET",
@@ -7823,7 +8208,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1810"
+			"source": "internal/api/routes.go:1851"
 		},
 		{
 			"method": "PUT",
@@ -7858,7 +8243,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1812"
+			"source": "internal/api/routes.go:1853"
 		},
 		{
 			"method": "GET",
@@ -7874,7 +8259,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1811"
+			"source": "internal/api/routes.go:1852"
 		},
 		{
 			"method": "DELETE",
@@ -7905,7 +8290,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1781"
+			"source": "internal/api/routes.go:1822"
 		},
 		{
 			"method": "PATCH",
@@ -7955,7 +8340,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1780"
+			"source": "internal/api/routes.go:1821"
 		},
 		{
 			"method": "POST",
@@ -7998,7 +8383,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1779"
+			"source": "internal/api/routes.go:1820"
 		},
 		{
 			"method": "DELETE",
@@ -8022,7 +8407,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1778"
+			"source": "internal/api/routes.go:1819"
 		},
 		{
 			"method": "GET",
@@ -8046,7 +8431,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1776"
+			"source": "internal/api/routes.go:1817"
 		},
 		{
 			"method": "PATCH",
@@ -8081,7 +8466,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1777"
+			"source": "internal/api/routes.go:1818"
 		},
 		{
 			"method": "GET",
@@ -8097,7 +8482,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1774"
+			"source": "internal/api/routes.go:1815"
 		},
 		{
 			"method": "POST",
@@ -8133,7 +8518,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1775"
+			"source": "internal/api/routes.go:1816"
 		},
 		{
 			"method": "GET",
@@ -8149,7 +8534,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1808"
+			"source": "internal/api/routes.go:1849"
 		},
 		{
 			"method": "PUT",
@@ -8206,7 +8591,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1809"
+			"source": "internal/api/routes.go:1850"
 		},
 		{
 			"method": "POST",
@@ -8234,7 +8619,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1816"
+			"source": "internal/api/routes.go:1857"
 		},
 		{
 			"method": "POST",
@@ -8262,7 +8647,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1815"
+			"source": "internal/api/routes.go:1856"
 		},
 		{
 			"method": "GET",
@@ -8278,7 +8663,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1813"
+			"source": "internal/api/routes.go:1854"
 		},
 		{
 			"method": "POST",
@@ -8294,7 +8679,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1814"
+			"source": "internal/api/routes.go:1855"
 		},
 		{
 			"method": "DELETE",
@@ -8318,7 +8703,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1800"
+			"source": "internal/api/routes.go:1841"
 		},
 		{
 			"method": "PATCH",
@@ -8369,7 +8754,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1799"
+			"source": "internal/api/routes.go:1840"
 		},
 		{
 			"method": "GET",
@@ -8385,7 +8770,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1797"
+			"source": "internal/api/routes.go:1838"
 		},
 		{
 			"method": "POST",
@@ -8421,7 +8806,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1798"
+			"source": "internal/api/routes.go:1839"
 		},
 		{
 			"method": "DELETE",
@@ -8445,7 +8830,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1840"
+			"source": "internal/api/routes.go:1881"
 		},
 		{
 			"method": "GET",
@@ -8469,7 +8854,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1838"
+			"source": "internal/api/routes.go:1879"
 		},
 		{
 			"method": "PATCH",
@@ -8572,7 +8957,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1839"
+			"source": "internal/api/routes.go:1880"
 		},
 		{
 			"method": "POST",
@@ -8717,7 +9102,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1836"
+			"source": "internal/api/routes.go:1877"
 		},
 		{
 			"method": "POST",
@@ -8848,7 +9233,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1837"
+			"source": "internal/api/routes.go:1878"
 		},
 		{
 			"method": "DELETE",
@@ -8900,7 +9285,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1835"
+			"source": "internal/api/routes.go:1876"
 		},
 		{
 			"method": "GET",
@@ -8965,7 +9350,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1829"
+			"source": "internal/api/routes.go:1870"
 		},
 		{
 			"method": "PATCH",
@@ -9045,7 +9430,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1834"
+			"source": "internal/api/routes.go:1875"
 		},
 		{
 			"method": "POST",
@@ -9143,7 +9528,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1830"
+			"source": "internal/api/routes.go:1871"
 		},
 		{
 			"method": "POST",
@@ -9243,7 +9628,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1504"
+			"source": "internal/api/routes.go:1544"
 		},
 		{
 			"method": "DELETE",
@@ -9267,7 +9652,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1765"
+			"source": "internal/api/routes.go:1806"
 		},
 		{
 			"method": "GET",
@@ -9298,7 +9683,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1763"
+			"source": "internal/api/routes.go:1804"
 		},
 		{
 			"method": "POST",
@@ -9314,7 +9699,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1764"
+			"source": "internal/api/routes.go:1805"
 		},
 		{
 			"method": "GET",
@@ -9338,7 +9723,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:679"
+			"source": "internal/api/routes.go:685"
 		},
 		{
 			"method": "POST",
@@ -9362,7 +9747,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:682"
+			"source": "internal/api/routes.go:688"
 		},
 		{
 			"method": "GET",
@@ -9386,7 +9771,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:696"
+			"source": "internal/api/routes.go:703"
 		},
 		{
 			"method": "GET",
@@ -9410,7 +9795,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:694"
+			"source": "internal/api/routes.go:701"
 		},
 		{
 			"method": "PUT",
@@ -9573,7 +9958,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:695"
+			"source": "internal/api/routes.go:702"
 		},
 		{
 			"method": "GET",
@@ -9597,7 +9982,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:685"
+			"source": "internal/api/routes.go:692"
 		},
 		{
 			"method": "PATCH",
@@ -9632,7 +10017,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:666"
+			"source": "internal/api/routes.go:672"
 		},
 		{
 			"method": "POST",
@@ -9656,7 +10041,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:676"
+			"source": "internal/api/routes.go:682"
 		},
 		{
 			"method": "POST",
@@ -9691,7 +10076,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:691"
+			"source": "internal/api/routes.go:698"
 		},
 		{
 			"method": "GET",
@@ -9715,7 +10100,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:690"
+			"source": "internal/api/routes.go:697"
 		},
 		{
 			"method": "PATCH",
@@ -9755,7 +10140,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:667"
+			"source": "internal/api/routes.go:673"
 		},
 		{
 			"method": "POST",
@@ -9779,7 +10164,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:677"
+			"source": "internal/api/routes.go:683"
 		},
 		{
 			"method": "POST",
@@ -9803,7 +10188,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:678"
+			"source": "internal/api/routes.go:684"
 		},
 		{
 			"method": "POST",
@@ -9915,7 +10300,31 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:705"
+			"source": "internal/api/routes.go:712"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/{id}/signin",
+			"handler": "GetEmailSignin",
+			"doc": "GetEmailSignin is GET /emails/:id/signin: how the mailbox signs in, the switches that can succeed for it, and its last vendor reconnect.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:690"
 		},
 		{
 			"method": "GET",
@@ -9939,7 +10348,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:683"
+			"source": "internal/api/routes.go:689"
 		},
 		{
 			"method": "PUT",
@@ -9974,7 +10383,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:684"
+			"source": "internal/api/routes.go:691"
 		},
 		{
 			"method": "POST",
@@ -9998,7 +10407,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:670"
+			"source": "internal/api/routes.go:676"
 		},
 		{
 			"method": "GET",
@@ -10022,7 +10431,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:664"
+			"source": "internal/api/routes.go:670"
 		},
 		{
 			"method": "PATCH",
@@ -10053,7 +10462,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:665"
+			"source": "internal/api/routes.go:671"
 		},
 		{
 			"method": "DELETE",
@@ -10077,7 +10486,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:701"
+			"source": "internal/api/routes.go:708"
 		},
 		{
 			"method": "GET",
@@ -10101,7 +10510,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:698"
+			"source": "internal/api/routes.go:705"
 		},
 		{
 			"method": "PUT",
@@ -10136,7 +10545,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:700"
+			"source": "internal/api/routes.go:707"
 		},
 		{
 			"method": "POST",
@@ -10171,7 +10580,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:703"
+			"source": "internal/api/routes.go:710"
 		},
 		{
 			"method": "GET",
@@ -10195,7 +10604,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:702"
+			"source": "internal/api/routes.go:709"
 		},
 		{
 			"method": "POST",
@@ -10219,7 +10628,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:672"
+			"source": "internal/api/routes.go:678"
 		},
 		{
 			"method": "POST",
@@ -10243,7 +10652,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:673"
+			"source": "internal/api/routes.go:679"
 		},
 		{
 			"method": "POST",
@@ -10267,7 +10676,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:671"
+			"source": "internal/api/routes.go:677"
 		},
 		{
 			"method": "POST",
@@ -10291,7 +10700,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:674"
+			"source": "internal/api/routes.go:680"
 		},
 		{
 			"method": "DELETE",
@@ -10315,7 +10724,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:704"
+			"source": "internal/api/routes.go:711"
 		},
 		{
 			"method": "GET",
@@ -10339,7 +10748,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:629"
+			"source": "internal/api/routes.go:634"
 		},
 		{
 			"method": "PATCH",
@@ -10657,7 +11066,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:630"
+			"source": "internal/api/routes.go:635"
 		},
 		{
 			"method": "GET",
@@ -10673,7 +11082,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:651"
+			"source": "internal/api/routes.go:657"
 		},
 		{
 			"method": "POST",
@@ -10701,7 +11110,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:635"
+			"source": "internal/api/routes.go:640"
 		},
 		{
 			"method": "POST",
@@ -10737,7 +11146,43 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:637"
+			"source": "internal/api/routes.go:642"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/bulk/update",
+			"handler": "BulkUpdateEmails",
+			"doc": "BulkUpdateEmails applies one PATCH /emails/:id body to many mailboxes. The body states values, not deltas, so a retry converges on the same settings. POST /emails/bulk/update",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "email_ids",
+					"type": "stringArray",
+					"goType": "[]string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "changes",
+					"type": "json",
+					"goType": "models.UpdateEmail",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "bulkUpdateRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:643"
 		},
 		{
 			"method": "POST",
@@ -10773,7 +11218,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:636"
+			"source": "internal/api/routes.go:641"
 		},
 		{
 			"method": "POST",
@@ -10797,7 +11242,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:656"
+			"source": "internal/api/routes.go:662"
 		},
 		{
 			"method": "GET",
@@ -10821,7 +11266,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:655"
+			"source": "internal/api/routes.go:661"
 		},
 		{
 			"method": "GET",
@@ -10852,7 +11297,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:654"
+			"source": "internal/api/routes.go:660"
 		},
 		{
 			"method": "POST",
@@ -10920,7 +11365,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:653"
+			"source": "internal/api/routes.go:659"
 		},
 		{
 			"method": "DELETE",
@@ -10944,7 +11389,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:646"
+			"source": "internal/api/routes.go:652"
 		},
 		{
 			"method": "GET",
@@ -10968,7 +11413,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:645"
+			"source": "internal/api/routes.go:651"
 		},
 		{
 			"method": "GET",
@@ -10999,7 +11444,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:644"
+			"source": "internal/api/routes.go:650"
 		},
 		{
 			"method": "POST",
@@ -11064,7 +11509,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:643"
+			"source": "internal/api/routes.go:649"
 		},
 		{
 			"method": "POST",
@@ -11100,7 +11545,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:642"
+			"source": "internal/api/routes.go:648"
 		},
 		{
 			"method": "POST",
@@ -11181,7 +11626,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:641"
+			"source": "internal/api/routes.go:647"
 		},
 		{
 			"method": "POST",
@@ -11217,7 +11662,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:640"
+			"source": "internal/api/routes.go:646"
 		},
 		{
 			"method": "POST",
@@ -11277,7 +11722,846 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:639"
+			"source": "internal/api/routes.go:645"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/domains/{domain}/redirect/verify",
+			"handler": "VerifyDomainRedirect",
+			"doc": "VerifyDomainRedirect is POST /emails/domains/:domain/redirect/verify: check DNS now.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "domain",
+					"type": "string",
+					"required": true,
+					"description": "The bare sending domain, such as acme.io."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:938"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/domains/{domain}/redirect/website",
+			"handler": "VerifyRedirectWebsite",
+			"doc": "VerifyRedirectWebsite is POST /emails/domains/:domain/redirect/website: the TXT record that makes the destination's website the workspace's, checked now. Safe to repeat.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "domain",
+					"type": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "target_url",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "websiteProofRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:939"
+		},
+		{
+			"method": "DELETE",
+			"path": "/emails/domains/{domain}/redirect",
+			"handler": "DeleteDomainRedirect",
+			"doc": "DeleteDomainRedirect is DELETE /emails/domains/:domain/redirect.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "domain",
+					"type": "string",
+					"required": true,
+					"description": "The bare sending domain, such as acme.io."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:940"
+		},
+		{
+			"method": "PUT",
+			"path": "/emails/domains/{domain}/redirect",
+			"handler": "SetDomainRedirect",
+			"doc": "SetDomainRedirect is PUT /emails/domains/:domain/redirect. Idempotent: the same domain keeps its verification token, so the TXT record stays valid.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "domain",
+					"type": "string",
+					"required": true,
+					"description": "The bare sending domain, such as acme.io."
+				},
+				{
+					"in": "body",
+					"name": "target_url",
+					"type": "string",
+					"goType": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "include_www",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "served_by",
+					"type": "options",
+					"goType": "RedirectServer",
+					"required": false,
+					"description": "Where the redirect is served from: this instance, or Warmbly Cloud on a self-hosted instance linked to it. Omitted keeps the current choice; a new redirect is served by this instance.",
+					"enum": [
+						"instance",
+						"cloud"
+					]
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "sendingdomain.RedirectInput"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:937"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/domains/{domain}/tracking-suggestion",
+			"handler": "GetTrackingSuggestion",
+			"doc": "GetTrackingSuggestion is GET /emails/domains/:domain/tracking-suggestion.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "domain",
+					"type": "string",
+					"required": true,
+					"description": "The bare sending domain, such as acme.io."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:935"
+		},
+		{
+			"method": "PUT",
+			"path": "/emails/domains/{domain}/tracking",
+			"handler": "SetDomainTracking",
+			"doc": "SetDomainTracking is PUT /emails/domains/:domain/tracking: one tracking host for every mailbox on the domain; an empty host clears it. Idempotent.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "domain",
+					"type": "string",
+					"required": true,
+					"description": "The bare sending domain, such as acme.io."
+				},
+				{
+					"in": "body",
+					"name": "host",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "domainTrackingRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:936"
+		},
+		{
+			"method": "PUT",
+			"path": "/emails/domains/{domain}/vendor-forwarding",
+			"handler": "SetDomainVendorForwarding",
+			"doc": "SetDomainVendorForwarding is PUT /emails/domains/:domain/vendor-forwarding: the inbox vendor holding the domain forwards its root. An empty url removes it where the vendor allows. Idempotent; the service audits the change.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "domain",
+					"type": "string",
+					"required": true,
+					"description": "The bare sending domain, such as acme.io."
+				},
+				{
+					"in": "body",
+					"name": "url",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "vendorForwardingRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:941"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/domains/{domain}/vendor-tracking",
+			"handler": "SetDomainVendorTracking",
+			"doc": "SetDomainVendorTracking is POST /emails/domains/:domain/vendor-tracking: the inbox vendor writes the tracking CNAME, then every mailbox on the domain uses the host. Safe to retry: the record is upserted and the host is set, not added.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "domain",
+					"type": "string",
+					"required": true,
+					"description": "The bare sending domain, such as acme.io."
+				},
+				{
+					"in": "body",
+					"name": "host",
+					"type": "string",
+					"goType": "string",
+					"required": true,
+					"description": "A subdomain of the domain."
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "domainTrackingRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:942"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/domains/bulk",
+			"handler": "BulkDomainSetup",
+			"doc": "BulkDomainSetup is POST /emails/domains/bulk: one tracking subdomain and one root redirect for up to 100 domains, each through its vendor when the vendor can. Every row reports its own outcome. Safe to retry: each setting is set, not added.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "domains",
+					"type": "stringArray",
+					"goType": "[]string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "tracking_label",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": "TrackingLabel sets <label>.<domain> as every listed domain's tracking host."
+				},
+				{
+					"in": "body",
+					"name": "redirect_url",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": "RedirectURL sends every listed domain's root to one website."
+				},
+				{
+					"in": "body",
+					"name": "tracking_hosts",
+					"type": "json",
+					"goType": "map[string]string",
+					"required": false,
+					"description": "TrackingHosts and RedirectURLs override the shared value for the domains they name."
+				},
+				{
+					"in": "body",
+					"name": "redirect_urls",
+					"type": "json",
+					"goType": "map[string]string",
+					"required": false,
+					"description": "A listed domain's own redirect website, keyed by domain, in place of redirect_url."
+				},
+				{
+					"in": "body",
+					"name": "served_by",
+					"type": "options",
+					"goType": "models.RedirectServer",
+					"required": false,
+					"description": "ServedBy picks where a redirect not forwarded by a vendor is served from; empty keeps each domain's current choice.",
+					"enum": [
+						"instance",
+						"cloud"
+					]
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "sendingdomain.BulkInput"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": true,
+			"source": "internal/api/routes.go:934"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/domains",
+			"handler": "ListSendingDomains",
+			"doc": "ListSendingDomains is GET /emails/domains: every domain the workspace sends from, with its authentication, tracking hosts and redirect.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": true,
+			"source": "internal/api/routes.go:933"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/grants/{id}/check",
+			"handler": "CheckMailboxGrant",
+			"doc": "CheckMailboxGrant is POST /emails/grants/:id/check: verify again, and put the grant's mailboxes back to work if it recovered.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Grant id."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:773"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/grants/{id}/connect",
+			"handler": "ConnectMailboxGrantUsers",
+			"doc": "ConnectMailboxGrantUsers is POST /emails/grants/:id/connect: import the picked users (or every enabled one not yet here) as a background import.",
+			"apiPerms": [
+				"APIPermConnectEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Grant id."
+				},
+				{
+					"in": "body",
+					"name": "user_ids",
+					"type": "stringArray",
+					"goType": "[]string",
+					"required": false,
+					"description": "Directory user ids (grant connect only)."
+				},
+				{
+					"in": "body",
+					"name": "all",
+					"type": "boolean",
+					"goType": "bool",
+					"required": false,
+					"description": "Every mailbox or enabled user not yet in the workspace."
+				},
+				{
+					"in": "body",
+					"name": "options",
+					"type": "json",
+					"goType": "models.MailboxImportOptions",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "connectGrantRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:776"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/grants/{id}/users",
+			"handler": "ListMailboxGrantUsers",
+			"doc": "ListMailboxGrantUsers is GET /emails/grants/:id/users: the granted directory.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Grant id."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": true,
+			"source": "internal/api/routes.go:775"
+		},
+		{
+			"method": "DELETE",
+			"path": "/emails/grants/{id}",
+			"handler": "DeleteMailboxGrant",
+			"doc": "DeleteMailboxGrant is DELETE /emails/grants/:id. Its mailboxes stop.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Grant id."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:774"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/grants/{id}",
+			"handler": "GetMailboxGrant",
+			"doc": "GetMailboxGrant is GET /emails/grants/:id.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Grant id."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:772"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/grants/config",
+			"handler": "GetMailboxGrantConfig",
+			"doc": "GetMailboxGrantConfig is GET /emails/grants/config: which admin connections this instance can take, and what a Google administrator has to authorize.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:766"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/grants/google/finish",
+			"handler": "FinishGoogleMailboxGrant",
+			"doc": "FinishGoogleMailboxGrant is POST /emails/grants/google/finish. A sign-in state is single-use; repeating a DNS finish re-verifies the same grant.",
+			"apiPerms": [
+				"APIPermConnectEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "state",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "code",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "domain",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "admin_email",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "delegation.GoogleFinish"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:770"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/grants/google/start",
+			"handler": "StartGoogleMailboxGrant",
+			"doc": "StartGoogleMailboxGrant is POST /emails/grants/google/start: how this workspace proves it controls the domain (an administrator's sign-in, or a DNS TXT record unique to the workspace).",
+			"apiPerms": [
+				"APIPermConnectEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "domain",
+					"type": "string",
+					"goType": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "admin_email",
+					"type": "string",
+					"goType": "string",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "startGoogleGrantRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:769"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/grants/microsoft/consent-links",
+			"handler": "CreateMicrosoftConsentLink",
+			"doc": "CreateMicrosoftConsentLink is POST /emails/grants/microsoft/consent-links: an hour-long, single-use link through which a Global Administrator of the domain's tenant approves Warmbly with no Warmbly session. The grant appears in GET /emails/grants once they have; nothing changes until then.",
+			"apiPerms": [
+				"APIPermConnectEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "domain",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "microsoftConsentLinkRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:771"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/grants/migration",
+			"handler": "GetSigninMigration",
+			"doc": "GetSigninMigration is GET /emails/grants/migration: the workspace's mailboxes still on per-mailbox Google sign-in, by domain, with where each moves.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": true,
+			"source": "internal/api/routes.go:768"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/grants",
+			"handler": "ListMailboxGrants",
+			"doc": "ListMailboxGrants is GET /emails/grants.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": true,
+			"source": "internal/api/routes.go:767"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/imports/{id}/cancel",
+			"handler": "CancelMailboxImport",
+			"doc": "CancelMailboxImport is POST /emails/imports/:id/cancel; cancelling twice is a no-op.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Import id."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:753"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/imports/{id}/dismiss",
+			"handler": "DismissMailboxImport",
+			"doc": "DismissMailboxImport is POST /emails/imports/:id/dismiss: hides the import from the recent list, stopping it first when it is still running. A repeat changes nothing, so it needs no Idempotency-Key.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:754"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/imports/{id}/retry",
+			"handler": "RetryMailboxImport",
+			"doc": "RetryMailboxImport is POST /emails/imports/:id/retry. Only failed rows are requeued, so repeating the call cannot connect anything twice.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Import id."
+				},
+				{
+					"in": "body",
+					"name": "cause",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "lines",
+					"type": "json",
+					"goType": "[]int",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "password",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": "One new password for every requeued row."
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "models.MailboxImportRetry"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:752"
+		},
+		{
+			"method": "PATCH",
+			"path": "/emails/imports/{id}/rows/{line}",
+			"handler": "FixMailboxImportRow",
+			"doc": "FixMailboxImportRow is PATCH /emails/imports/:id/rows/:line: correct one failed row and queue it again. Retrying is safe: a row that already connected is refused.",
+			"apiPerms": [
+				"APIPermConnectEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Import id."
+				},
+				{
+					"in": "path",
+					"name": "line",
+					"type": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "password",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "app_password",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "username",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "smtp",
+					"type": "json",
+					"goType": "*MailboxImportLegFix",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "imap",
+					"type": "json",
+					"goType": "*MailboxImportLegFix",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "models.MailboxImportRowFix"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:751"
 		},
 		{
 			"method": "GET",
@@ -11329,7 +12613,69 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:663"
+			"source": "internal/api/routes.go:669"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/imports/{id}",
+			"handler": "GetMailboxImport",
+			"doc": "GetMailboxImport is GET /emails/imports/:id.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Import id."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:750"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/imports/preview",
+			"handler": "PreviewMailboxImport",
+			"doc": "PreviewMailboxImport is POST /emails/imports/preview: what an import of this file would do, row by row and domain by domain, without doing any of it.",
+			"apiPerms": [
+				"APIPermConnectEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "text",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "mapping",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "options",
+					"type": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": true,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:748"
 		},
 		{
 			"method": "GET",
@@ -11360,7 +12706,45 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:662"
+			"source": "internal/api/routes.go:668"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/imports",
+			"handler": "CreateMailboxImport",
+			"doc": "CreateMailboxImport is POST /emails/imports: store the rows and connect them in the background. Retrying the request creates a second import, whose rows find the first one's mailboxes already connected and update them.",
+			"apiPerms": [
+				"APIPermConnectEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "text",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "mapping",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "options",
+					"type": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": true,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:749"
 		},
 		{
 			"method": "DELETE",
@@ -11388,7 +12772,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:649"
+			"source": "internal/api/routes.go:655"
 		},
 		{
 			"method": "PUT",
@@ -11451,7 +12835,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:648"
+			"source": "internal/api/routes.go:654"
 		},
 		{
 			"method": "GET",
@@ -11467,7 +12851,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:647"
+			"source": "internal/api/routes.go:653"
 		},
 		{
 			"method": "GET",
@@ -11483,7 +12867,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:628"
+			"source": "internal/api/routes.go:633"
 		},
 		{
 			"method": "PATCH",
@@ -11527,7 +12911,42 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:633"
+			"source": "internal/api/routes.go:638"
+		},
+		{
+			"method": "PUT",
+			"path": "/emails/vendors/{id}/auto-add",
+			"handler": "SetMailboxVendorAutoAdd",
+			"doc": "SetMailboxVendorAutoAdd is PUT /emails/vendors/:id/auto-add: import a linked workspace's new mailboxes as they appear.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Connection id."
+				},
+				{
+					"in": "body",
+					"name": "enabled",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "inline"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:954"
 		},
 		{
 			"method": "POST",
@@ -11544,6 +12963,22 @@
 					"type": "string",
 					"required": true,
 					"description": "Connection id."
+				},
+				{
+					"in": "body",
+					"name": "new_only",
+					"type": "boolean",
+					"goType": "bool",
+					"required": false,
+					"description": "GraphKit only. All 1 to 500 explicit mailbox_ids must be unique, active, unconnected and without pending imports. Always uses on_existing skip."
+				},
+				{
+					"in": "body",
+					"name": "all_non_admin",
+					"type": "boolean",
+					"goType": "bool",
+					"required": false,
+					"description": "GraphKit only. Requires 1 to 500 eligible non-admin addresses. Always uses on_existing skip. Omit all and mailbox_ids. Larger selections return 400 without starting an import. Use separate batches of up to 500 explicit mailbox_ids instead."
 				},
 				{
 					"in": "body",
@@ -11578,7 +13013,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:661"
+			"source": "internal/api/routes.go:667"
 		},
 		{
 			"method": "GET",
@@ -11595,6 +13030,30 @@
 					"type": "string",
 					"required": true,
 					"description": "Connection id."
+				},
+				{
+					"in": "query",
+					"name": "status",
+					"type": "options",
+					"required": false,
+					"description": "Limit the selection to active mailboxes.",
+					"enum": [
+						"active"
+					]
+				},
+				{
+					"in": "query",
+					"name": "offset",
+					"type": "number",
+					"required": false,
+					"description": "Use next_offset from the previous page."
+				},
+				{
+					"in": "query",
+					"name": "limit",
+					"type": "number",
+					"required": false,
+					"description": "Page size. Defaults to 50 for paged requests."
 				}
 			],
 			"body": null,
@@ -11602,7 +13061,229 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:660"
+			"source": "internal/api/routes.go:666"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/vendors/{id}/reconnect",
+			"handler": "MailboxVendorReconnectStatus",
+			"doc": "MailboxVendorReconnectStatus is GET /emails/vendors/:id/reconnect: where the last reconnect stands, mailbox by mailbox.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": false,
+			"source": "internal/api/routes.go:958"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/vendors/{id}/reconnect",
+			"handler": "ReconnectMailboxVendorMailboxes",
+			"doc": "ReconnectMailboxVendorMailboxes is POST /emails/vendors/:id/reconnect: the vendor signs in again as its Google mailboxes, renewing each in place.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "email_account_id",
+					"type": "string",
+					"goType": "*uuid.UUID",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "email_account_ids",
+					"type": "stringArray",
+					"goType": "[]uuid.UUID",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "vendorReconnectRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": false,
+			"source": "internal/api/routes.go:957"
+		},
+		{
+			"method": "DELETE",
+			"path": "/emails/vendors/{id}",
+			"handler": "DeleteMailboxVendor",
+			"doc": "DeleteMailboxVendor is DELETE /emails/vendors/:id. Mailboxes it brought in stay connected.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Connection id."
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:956"
+		},
+		{
+			"method": "PATCH",
+			"path": "/emails/vendors/{id}",
+			"handler": "UpdateMailboxVendor",
+			"doc": "UpdateMailboxVendor is PATCH /emails/vendors/:id: rename, or replace the key after verifying it.",
+			"apiPerms": [
+				"APIPermConnectEmails"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": "Connection id."
+				},
+				{
+					"in": "body",
+					"name": "vendor",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": "A vendor id from the catalog. Ignored on update."
+				},
+				{
+					"in": "body",
+					"name": "label",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "fields",
+					"type": "json",
+					"goType": "map[string]string",
+					"required": false,
+					"description": "The vendor's fields, keyed as the catalog lists them."
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "vendorconn.CreateInput"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:955"
+		},
+		{
+			"method": "GET",
+			"path": "/emails/vendors/catalog",
+			"handler": "ListMailboxVendorCatalog",
+			"doc": "ListMailboxVendorCatalog is GET /emails/vendors/catalog: the supported vendors and what each asks for.",
+			"apiPerms": [
+				"APIPermReadEmails"
+			],
+			"params": [],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": true,
+			"source": "internal/api/routes.go:950"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/vendors/graphkit/link/complete",
+			"handler": "CompleteGraphKitVendorLink",
+			"doc": "CompleteGraphKitVendorLink records the linked workspace as a vendor account.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "session_id",
+					"type": "string",
+					"goType": "string",
+					"required": true,
+					"description": "The mailbox link session returned by GraphKit for this workspace."
+				},
+				{
+					"in": "body",
+					"name": "mailbox_link_account",
+					"type": "string",
+					"goType": "uuid.UUID",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "inline"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:953"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/vendors/graphkit/link/prepare",
+			"handler": "PrepareGraphKitVendorLink",
+			"doc": "PrepareGraphKitVendorLink opens a session for one GraphKit workspace without returning a browser token.",
+			"apiPerms": [
+				"APIPermWriteEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "workspace_id",
+					"type": "string",
+					"goType": "uuid.UUID",
+					"required": true,
+					"description": "GraphKit workspace ID."
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "inline"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:952"
 		},
 		{
 			"method": "GET",
@@ -11618,7 +13299,51 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:659"
+			"source": "internal/api/routes.go:665"
+		},
+		{
+			"method": "POST",
+			"path": "/emails/vendors",
+			"handler": "CreateMailboxVendor",
+			"doc": "CreateMailboxVendor is POST /emails/vendors: verify a key with the vendor and store it sealed.",
+			"apiPerms": [
+				"APIPermConnectEmails"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "vendor",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": "A vendor id from the catalog. Ignored on update."
+				},
+				{
+					"in": "body",
+					"name": "label",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "fields",
+					"type": "json",
+					"goType": "map[string]string",
+					"required": false,
+					"description": "The vendor's fields, keyed as the catalog lists them."
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "vendorconn.CreateInput"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:951"
 		},
 		{
 			"method": "POST",
@@ -11653,7 +13378,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:697"
+			"source": "internal/api/routes.go:704"
 		},
 		{
 			"method": "GET",
@@ -11698,7 +13423,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:626"
+			"source": "internal/api/routes.go:631"
 		},
 		{
 			"method": "PATCH",
@@ -11731,7 +13456,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1326"
+			"source": "internal/api/routes.go:1364"
 		},
 		{
 			"method": "DELETE",
@@ -11753,7 +13478,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1326"
+			"source": "internal/api/routes.go:1364"
 		},
 		{
 			"method": "PATCH",
@@ -11767,6 +13492,14 @@
 					"name": "gid",
 					"type": "string",
 					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "clear_on_reply",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
 					"description": ""
 				},
 				{
@@ -11794,7 +13527,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1326"
+			"source": "internal/api/routes.go:1364"
 		},
 		{
 			"method": "POST",
@@ -11803,6 +13536,14 @@
 			"doc": "",
 			"apiPerms": [],
 			"params": [
+				{
+					"in": "body",
+					"name": "clear_on_reply",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
+					"description": ""
+				},
 				{
 					"in": "body",
 					"name": "title",
@@ -11828,7 +13569,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1326"
+			"source": "internal/api/routes.go:1364"
 		},
 		{
 			"method": "DELETE",
@@ -11859,7 +13600,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1323"
+			"source": "internal/api/routes.go:1361"
 		},
 		{
 			"method": "POST",
@@ -11890,7 +13631,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1322"
+			"source": "internal/api/routes.go:1360"
 		},
 		{
 			"method": "GET",
@@ -11921,7 +13662,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1321"
+			"source": "internal/api/routes.go:1359"
 		},
 		{
 			"method": "GET",
@@ -11952,7 +13693,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1319"
+			"source": "internal/api/routes.go:1357"
 		},
 		{
 			"method": "DELETE",
@@ -11983,7 +13724,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1318"
+			"source": "internal/api/routes.go:1356"
 		},
 		{
 			"method": "GET",
@@ -12028,7 +13769,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1317"
+			"source": "internal/api/routes.go:1355"
 		},
 		{
 			"method": "DELETE",
@@ -12052,7 +13793,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1316"
+			"source": "internal/api/routes.go:1354"
 		},
 		{
 			"method": "GET",
@@ -12076,7 +13817,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1314"
+			"source": "internal/api/routes.go:1352"
 		},
 		{
 			"method": "PATCH",
@@ -12204,7 +13945,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1315"
+			"source": "internal/api/routes.go:1353"
 		},
 		{
 			"method": "GET",
@@ -12220,7 +13961,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1306"
+			"source": "internal/api/routes.go:1344"
 		},
 		{
 			"method": "POST",
@@ -12236,7 +13977,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1312"
+			"source": "internal/api/routes.go:1350"
 		},
 		{
 			"method": "GET",
@@ -12252,7 +13993,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1310"
+			"source": "internal/api/routes.go:1348"
 		},
 		{
 			"method": "PUT",
@@ -12280,7 +14021,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1311"
+			"source": "internal/api/routes.go:1349"
 		},
 		{
 			"method": "GET",
@@ -12296,7 +14037,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1305"
+			"source": "internal/api/routes.go:1343"
 		},
 		{
 			"method": "POST",
@@ -12324,7 +14065,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1313"
+			"source": "internal/api/routes.go:1351"
 		},
 		{
 			"method": "POST",
@@ -12400,7 +14141,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1091"
+			"source": "internal/api/routes.go:1131"
 		},
 		{
 			"method": "POST",
@@ -12452,7 +14193,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1089"
+			"source": "internal/api/routes.go:1129"
 		},
 		{
 			"method": "POST",
@@ -12488,7 +14229,23 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1088"
+			"source": "internal/api/routes.go:1128"
+		},
+		{
+			"method": "GET",
+			"path": "/graphkit/connection",
+			"handler": "GraphKitConnection",
+			"doc": "GraphKitConnection returns a non-secret start URL and the current member's access.",
+			"apiPerms": [
+				"APIPermGraphKit"
+			],
+			"params": [],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": true,
+			"source": "internal/api/routes.go:848"
 		},
 		{
 			"method": "GET",
@@ -12519,7 +14276,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1603"
+			"source": "internal/api/routes.go:1644"
 		},
 		{
 			"method": "GET",
@@ -12550,7 +14307,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1601"
+			"source": "internal/api/routes.go:1642"
 		},
 		{
 			"method": "POST",
@@ -12626,7 +14383,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1602"
+			"source": "internal/api/routes.go:1643"
 		},
 		{
 			"method": "POST",
@@ -12657,7 +14414,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1599"
+			"source": "internal/api/routes.go:1640"
 		},
 		{
 			"method": "DELETE",
@@ -12688,7 +14445,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1600"
+			"source": "internal/api/routes.go:1641"
 		},
 		{
 			"method": "PATCH",
@@ -12794,7 +14551,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1598"
+			"source": "internal/api/routes.go:1639"
 		},
 		{
 			"method": "GET",
@@ -12818,7 +14575,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1596"
+			"source": "internal/api/routes.go:1637"
 		},
 		{
 			"method": "POST",
@@ -12917,7 +14674,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1597"
+			"source": "internal/api/routes.go:1638"
 		},
 		{
 			"method": "POST",
@@ -12960,7 +14717,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1595"
+			"source": "internal/api/routes.go:1636"
 		},
 		{
 			"method": "PUT",
@@ -12995,7 +14752,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1593"
+			"source": "internal/api/routes.go:1634"
 		},
 		{
 			"method": "GET",
@@ -13019,7 +14776,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1594"
+			"source": "internal/api/routes.go:1635"
 		},
 		{
 			"method": "GET",
@@ -13043,7 +14800,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1592"
+			"source": "internal/api/routes.go:1633"
 		},
 		{
 			"method": "GET",
@@ -13059,7 +14816,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1567"
+			"source": "internal/api/routes.go:1608"
 		},
 		{
 			"method": "GET",
@@ -13075,7 +14832,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1546"
+			"source": "internal/api/routes.go:1587"
 		},
 		{
 			"method": "GET",
@@ -13099,7 +14856,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1613"
+			"source": "internal/api/routes.go:1654"
 		},
 		{
 			"method": "PATCH",
@@ -13158,7 +14915,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1614"
+			"source": "internal/api/routes.go:1655"
 		},
 		{
 			"method": "GET",
@@ -13182,7 +14939,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1549"
+			"source": "internal/api/routes.go:1590"
 		},
 		{
 			"method": "GET",
@@ -13213,7 +14970,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1548"
+			"source": "internal/api/routes.go:1589"
 		},
 		{
 			"method": "POST",
@@ -13265,7 +15022,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": false,
-			"source": "internal/api/routes.go:1609"
+			"source": "internal/api/routes.go:1650"
 		},
 		{
 			"method": "POST",
@@ -13316,7 +15073,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": false,
-			"source": "internal/api/routes.go:1608"
+			"source": "internal/api/routes.go:1649"
 		},
 		{
 			"method": "PATCH",
@@ -13364,7 +15121,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1553"
+			"source": "internal/api/routes.go:1594"
 		},
 		{
 			"method": "DELETE",
@@ -13395,7 +15152,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1557"
+			"source": "internal/api/routes.go:1598"
 		},
 		{
 			"method": "GET",
@@ -13419,7 +15176,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1555"
+			"source": "internal/api/routes.go:1596"
 		},
 		{
 			"method": "POST",
@@ -13478,7 +15235,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1556"
+			"source": "internal/api/routes.go:1597"
 		},
 		{
 			"method": "GET",
@@ -13502,7 +15259,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1558"
+			"source": "internal/api/routes.go:1599"
 		},
 		{
 			"method": "PUT",
@@ -13545,7 +15302,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1559"
+			"source": "internal/api/routes.go:1600"
 		},
 		{
 			"method": "POST",
@@ -13612,7 +15369,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1565"
+			"source": "internal/api/routes.go:1606"
 		},
 		{
 			"method": "POST",
@@ -13636,7 +15393,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1563"
+			"source": "internal/api/routes.go:1604"
 		},
 		{
 			"method": "GET",
@@ -13660,7 +15417,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1560"
+			"source": "internal/api/routes.go:1601"
 		},
 		{
 			"method": "PUT",
@@ -13695,7 +15452,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1562"
+			"source": "internal/api/routes.go:1603"
 		},
 		{
 			"method": "POST",
@@ -13719,7 +15476,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1564"
+			"source": "internal/api/routes.go:1605"
 		},
 		{
 			"method": "GET",
@@ -13743,7 +15500,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1561"
+			"source": "internal/api/routes.go:1602"
 		},
 		{
 			"method": "DELETE",
@@ -13767,7 +15524,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1554"
+			"source": "internal/api/routes.go:1595"
 		},
 		{
 			"method": "GET",
@@ -13791,7 +15548,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1552"
+			"source": "internal/api/routes.go:1593"
 		},
 		{
 			"method": "GET",
@@ -13807,7 +15564,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1550"
+			"source": "internal/api/routes.go:1591"
 		},
 		{
 			"method": "POST",
@@ -13851,7 +15608,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1551"
+			"source": "internal/api/routes.go:1592"
 		},
 		{
 			"method": "POST",
@@ -13886,7 +15643,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1586"
+			"source": "internal/api/routes.go:1627"
 		},
 		{
 			"method": "GET",
@@ -13944,7 +15701,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1585"
+			"source": "internal/api/routes.go:1626"
 		},
 		{
 			"method": "GET",
@@ -13975,7 +15732,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1578"
+			"source": "internal/api/routes.go:1619"
 		},
 		{
 			"method": "POST",
@@ -14006,7 +15763,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1583"
+			"source": "internal/api/routes.go:1624"
 		},
 		{
 			"method": "DELETE",
@@ -14037,7 +15794,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1584"
+			"source": "internal/api/routes.go:1625"
 		},
 		{
 			"method": "PATCH",
@@ -14151,7 +15908,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1582"
+			"source": "internal/api/routes.go:1623"
 		},
 		{
 			"method": "GET",
@@ -14175,7 +15932,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1580"
+			"source": "internal/api/routes.go:1621"
 		},
 		{
 			"method": "POST",
@@ -14286,7 +16043,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1581"
+			"source": "internal/api/routes.go:1622"
 		},
 		{
 			"method": "POST",
@@ -14341,7 +16098,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1579"
+			"source": "internal/api/routes.go:1620"
 		},
 		{
 			"method": "GET",
@@ -14372,7 +16129,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1577"
+			"source": "internal/api/routes.go:1618"
 		},
 		{
 			"method": "GET",
@@ -14396,7 +16153,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1575"
+			"source": "internal/api/routes.go:1616"
 		},
 		{
 			"method": "GET",
@@ -14430,7 +16187,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1572"
+			"source": "internal/api/routes.go:1613"
 		},
 		{
 			"method": "GET",
@@ -14454,7 +16211,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1573"
+			"source": "internal/api/routes.go:1614"
 		},
 		{
 			"method": "PUT",
@@ -14537,7 +16294,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1574"
+			"source": "internal/api/routes.go:1615"
 		},
 		{
 			"method": "POST",
@@ -14561,7 +16318,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1587"
+			"source": "internal/api/routes.go:1628"
 		},
 		{
 			"method": "GET",
@@ -14592,7 +16349,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1576"
+			"source": "internal/api/routes.go:1617"
 		},
 		{
 			"method": "GET",
@@ -14606,7 +16363,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1711"
+			"source": "internal/api/routes.go:1752"
 		},
 		{
 			"method": "POST",
@@ -14648,7 +16405,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1713"
+			"source": "internal/api/routes.go:1754"
 		},
 		{
 			"method": "POST",
@@ -14682,7 +16439,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1712"
+			"source": "internal/api/routes.go:1753"
 		},
 		{
 			"method": "POST",
@@ -14704,7 +16461,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1720"
+			"source": "internal/api/routes.go:1761"
 		},
 		{
 			"method": "DELETE",
@@ -14726,7 +16483,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1719"
+			"source": "internal/api/routes.go:1760"
 		},
 		{
 			"method": "GET",
@@ -14748,7 +16505,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1717"
+			"source": "internal/api/routes.go:1758"
 		},
 		{
 			"method": "PATCH",
@@ -14874,7 +16631,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1718"
+			"source": "internal/api/routes.go:1759"
 		},
 		{
 			"method": "GET",
@@ -14903,7 +16660,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1715"
+			"source": "internal/api/routes.go:1756"
 		},
 		{
 			"method": "POST",
@@ -15022,7 +16779,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1716"
+			"source": "internal/api/routes.go:1757"
 		},
 		{
 			"method": "POST",
@@ -15053,7 +16810,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1170"
+			"source": "internal/api/routes.go:1206"
 		},
 		{
 			"method": "DELETE",
@@ -15084,7 +16841,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1169"
+			"source": "internal/api/routes.go:1205"
 		},
 		{
 			"method": "PATCH",
@@ -15174,7 +16931,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1168"
+			"source": "internal/api/routes.go:1204"
 		},
 		{
 			"method": "POST",
@@ -15257,7 +17014,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1167"
+			"source": "internal/api/routes.go:1203"
 		},
 		{
 			"method": "GET",
@@ -15281,7 +17038,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1165"
+			"source": "internal/api/routes.go:1201"
 		},
 		{
 			"method": "PATCH",
@@ -15354,7 +17111,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1166"
+			"source": "internal/api/routes.go:1202"
 		},
 		{
 			"method": "GET",
@@ -15370,7 +17127,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1149"
+			"source": "internal/api/routes.go:1185"
 		},
 		{
 			"method": "POST",
@@ -15478,7 +17235,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1161"
+			"source": "internal/api/routes.go:1197"
 		},
 		{
 			"method": "GET",
@@ -15502,7 +17259,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1160"
+			"source": "internal/api/routes.go:1196"
 		},
 		{
 			"method": "GET",
@@ -15518,7 +17275,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1159"
+			"source": "internal/api/routes.go:1195"
 		},
 		{
 			"method": "POST",
@@ -15586,7 +17343,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1158"
+			"source": "internal/api/routes.go:1194"
 		},
 		{
 			"method": "POST",
@@ -15654,7 +17411,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1155"
+			"source": "internal/api/routes.go:1191"
 		},
 		{
 			"method": "POST",
@@ -15713,7 +17470,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1154"
+			"source": "internal/api/routes.go:1190"
 		},
 		{
 			"method": "GET",
@@ -15758,7 +17515,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1150"
+			"source": "internal/api/routes.go:1186"
 		},
 		{
 			"method": "POST",
@@ -15817,7 +17574,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1153"
+			"source": "internal/api/routes.go:1189"
 		},
 		{
 			"method": "POST",
@@ -15876,7 +17633,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1152"
+			"source": "internal/api/routes.go:1188"
 		},
 		{
 			"method": "DELETE",
@@ -15900,7 +17657,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1164"
+			"source": "internal/api/routes.go:1200"
 		},
 		{
 			"method": "PATCH",
@@ -15943,7 +17700,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1163"
+			"source": "internal/api/routes.go:1199"
 		},
 		{
 			"method": "GET",
@@ -15967,7 +17724,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1162"
+			"source": "internal/api/routes.go:1198"
 		},
 		{
 			"method": "POST",
@@ -16065,7 +17822,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1151"
+			"source": "internal/api/routes.go:1187"
 		},
 		{
 			"method": "DELETE",
@@ -16109,7 +17866,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1157"
+			"source": "internal/api/routes.go:1193"
 		},
 		{
 			"method": "PATCH",
@@ -16199,7 +17956,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1156"
+			"source": "internal/api/routes.go:1192"
 		},
 		{
 			"method": "DELETE",
@@ -16223,7 +17980,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1628"
+			"source": "internal/api/routes.go:1669"
 		},
 		{
 			"method": "GET",
@@ -16239,7 +17996,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1626"
+			"source": "internal/api/routes.go:1667"
 		},
 		{
 			"method": "GET",
@@ -16291,7 +18048,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1625"
+			"source": "internal/api/routes.go:1666"
 		},
 		{
 			"method": "POST",
@@ -16375,7 +18132,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1627"
+			"source": "internal/api/routes.go:1668"
 		},
 		{
 			"method": "GET",
@@ -16389,7 +18146,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1861"
+			"source": "internal/api/routes.go:1902"
 		},
 		{
 			"method": "POST",
@@ -16411,7 +18168,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1255"
+			"source": "internal/api/routes.go:1293"
 		},
 		{
 			"method": "POST",
@@ -16433,7 +18190,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1256"
+			"source": "internal/api/routes.go:1294"
 		},
 		{
 			"method": "POST",
@@ -16474,7 +18231,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1254"
+			"source": "internal/api/routes.go:1292"
 		},
 		{
 			"method": "DELETE",
@@ -16496,7 +18253,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1257"
+			"source": "internal/api/routes.go:1295"
 		},
 		{
 			"method": "GET",
@@ -16518,7 +18275,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1253"
+			"source": "internal/api/routes.go:1291"
 		},
 		{
 			"method": "GET",
@@ -16532,7 +18289,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1250"
+			"source": "internal/api/routes.go:1288"
 		},
 		{
 			"method": "GET",
@@ -16561,7 +18318,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1251"
+			"source": "internal/api/routes.go:1289"
 		},
 		{
 			"method": "POST",
@@ -16615,7 +18372,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1252"
+			"source": "internal/api/routes.go:1290"
 		},
 		{
 			"method": "POST",
@@ -16629,7 +18386,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1684"
+			"source": "internal/api/routes.go:1725"
 		},
 		{
 			"method": "DELETE",
@@ -16651,7 +18408,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1670"
+			"source": "internal/api/routes.go:1711"
 		},
 		{
 			"method": "GET",
@@ -16673,7 +18430,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1668"
+			"source": "internal/api/routes.go:1709"
 		},
 		{
 			"method": "PUT",
@@ -16754,7 +18511,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1669"
+			"source": "internal/api/routes.go:1710"
 		},
 		{
 			"method": "DELETE",
@@ -16776,7 +18533,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1666"
+			"source": "internal/api/routes.go:1707"
 		},
 		{
 			"method": "POST",
@@ -16798,7 +18555,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1665"
+			"source": "internal/api/routes.go:1706"
 		},
 		{
 			"method": "POST",
@@ -16820,7 +18577,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1663"
+			"source": "internal/api/routes.go:1704"
 		},
 		{
 			"method": "GET",
@@ -16870,7 +18627,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1676"
+			"source": "internal/api/routes.go:1717"
 		},
 		{
 			"method": "GET",
@@ -16892,7 +18649,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1675"
+			"source": "internal/api/routes.go:1716"
 		},
 		{
 			"method": "POST",
@@ -16914,7 +18671,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1674"
+			"source": "internal/api/routes.go:1715"
 		},
 		{
 			"method": "GET",
@@ -16936,7 +18693,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1673"
+			"source": "internal/api/routes.go:1714"
 		},
 		{
 			"method": "DELETE",
@@ -16958,7 +18715,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1662"
+			"source": "internal/api/routes.go:1703"
 		},
 		{
 			"method": "GET",
@@ -16980,7 +18737,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1660"
+			"source": "internal/api/routes.go:1701"
 		},
 		{
 			"method": "PATCH",
@@ -17077,7 +18834,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1661"
+			"source": "internal/api/routes.go:1702"
 		},
 		{
 			"method": "GET",
@@ -17091,7 +18848,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1658"
+			"source": "internal/api/routes.go:1699"
 		},
 		{
 			"method": "POST",
@@ -17181,7 +18938,525 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1659"
+			"source": "internal/api/routes.go:1700"
+		},
+		{
+			"method": "GET",
+			"path": "/organization/access/suggested-senders",
+			"handler": "SuggestAccessSenders",
+			"doc": "SuggestAccessSenders is GET /organization/access/suggested-senders: the mailboxes the given campaigns and folders send from, for an administrator to review before granting them. Campaign access never grants a mailbox.",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "query",
+					"name": "campaign_ids",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "campaign_folder_ids",
+					"type": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": false,
+			"source": "internal/api/routes.go:1925"
+		},
+		{
+			"method": "GET",
+			"path": "/organization/invitations/{id}/link",
+			"handler": "GetInvitationLink",
+			"doc": "GetInvitationLink returns the shareable /invite token for a pending invitation so a team manager can copy a real accept link.",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1935"
+		},
+		{
+			"method": "DELETE",
+			"path": "/organization/invitations/{id}",
+			"handler": "CancelInvitation",
+			"doc": "CancelInvitation cancels a pending invitation",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1934"
+		},
+		{
+			"method": "GET",
+			"path": "/organization/invitations",
+			"handler": "GetPendingInvitations",
+			"doc": "GetPendingInvitations returns pending invitations for the organization",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "query",
+					"name": "include_expired",
+					"type": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": false,
+			"source": "internal/api/routes.go:1933"
+		},
+		{
+			"method": "GET",
+			"path": "/organization/members/{id}/access",
+			"handler": "GetMemberAccess",
+			"doc": "Resource scope: which campaigns, folders and mailboxes a member's role applies to.",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1923"
+		},
+		{
+			"method": "PUT",
+			"path": "/organization/members/{id}/access",
+			"handler": "SetMemberAccess",
+			"doc": "SetMemberAccess is PUT /organization/members/:id/access. It replaces the whole scope, so a retry lands on the same state.",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "scope",
+					"type": "options",
+					"goType": "AccessScope",
+					"required": true,
+					"description": "",
+					"enum": [
+						"workspace",
+						"restricted"
+					]
+				},
+				{
+					"in": "body",
+					"name": "campaign_folder_ids",
+					"type": "stringArray",
+					"goType": "[]uuid.UUID",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "campaign_ids",
+					"type": "stringArray",
+					"goType": "[]uuid.UUID",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "email_account_ids",
+					"type": "stringArray",
+					"goType": "[]uuid.UUID",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "models.SetMemberAccessRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1924"
+		},
+		{
+			"method": "DELETE",
+			"path": "/organization/members/{id}",
+			"handler": "RemoveMember",
+			"doc": "RemoveMember removes a member from the organization",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1921"
+		},
+		{
+			"method": "PATCH",
+			"path": "/organization/members/{id}",
+			"handler": "UpdateMemberRole",
+			"doc": "UpdateMemberRole updates a member's role and permissions",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "role_ids",
+					"type": "stringArray",
+					"goType": "[]uuid.UUID",
+					"required": false,
+					"description": "RoleIDs replaces the member's assigned role set (at least one). RoleID stays accepted as a single-role shorthand."
+				},
+				{
+					"in": "body",
+					"name": "role_id",
+					"type": "string",
+					"goType": "*uuid.UUID",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "models.UpdateMemberRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1920"
+		},
+		{
+			"method": "POST",
+			"path": "/organization/members/invite",
+			"handler": "InviteMember",
+			"doc": "InviteMember invites a new member to the organization",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "email",
+					"type": "string",
+					"goType": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "role_ids",
+					"type": "stringArray",
+					"goType": "[]uuid.UUID",
+					"required": false,
+					"description": "RoleIDs are the workspace roles the invitee lands in (at least one). RoleID stays accepted as a single-role shorthand."
+				},
+				{
+					"in": "body",
+					"name": "role_id",
+					"type": "string",
+					"goType": "*uuid.UUID",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "access",
+					"type": "json",
+					"goType": "*MemberAccess",
+					"required": false,
+					"description": "Access restricts the invitee from the moment they join; absent is the entire workspace."
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "models.InviteMemberRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1919"
+		},
+		{
+			"method": "GET",
+			"path": "/organization/members",
+			"handler": "GetMembers",
+			"doc": "GetMembers returns all members of the current organization",
+			"apiPerms": [
+				"APIPermReadTeam"
+			],
+			"params": [],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": false,
+			"source": "internal/api/routes.go:1918"
+		},
+		{
+			"method": "DELETE",
+			"path": "/organization/roles/{id}",
+			"handler": "DeleteOrganizationRole",
+			"doc": "",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1931"
+		},
+		{
+			"method": "PATCH",
+			"path": "/organization/roles/{id}",
+			"handler": "UpdateOrganizationRole",
+			"doc": "",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "path",
+					"name": "id",
+					"type": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "name",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "description",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "color",
+					"type": "string",
+					"goType": "*string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "permissions",
+					"type": "number",
+					"goType": "*uint16",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "acts_in_scope",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "models.UpdateOrganizationRoleRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1930"
+		},
+		{
+			"method": "GET",
+			"path": "/organization/roles",
+			"handler": "ListOrganizationRoles",
+			"doc": "Custom roles: named permission sets assignable to members.",
+			"apiPerms": [
+				"APIPermReadTeam"
+			],
+			"params": [],
+			"body": null,
+			"multipart": false,
+			"paginated": false,
+			"returnsList": true,
+			"openapi": false,
+			"source": "internal/api/routes.go:1928"
+		},
+		{
+			"method": "POST",
+			"path": "/organization/roles",
+			"handler": "CreateOrganizationRole",
+			"doc": "",
+			"apiPerms": [
+				"APIPermManageTeam"
+			],
+			"params": [
+				{
+					"in": "body",
+					"name": "name",
+					"type": "string",
+					"goType": "string",
+					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "description",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "color",
+					"type": "string",
+					"goType": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "permissions",
+					"type": "number",
+					"goType": "uint16",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "acts_in_scope",
+					"type": "boolean",
+					"goType": "bool",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "models.CreateOrganizationRoleRequest"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1929"
+		},
+		{
+			"method": "PATCH",
+			"path": "/outreach/settings/merge",
+			"handler": "UpdateOutreachSettings",
+			"doc": "",
+			"apiPerms": [],
+			"params": [
+				{
+					"in": "body",
+					"name": "settings",
+					"type": "json",
+					"goType": "map[string]any",
+					"required": true,
+					"description": ""
+				}
+			],
+			"body": {
+				"kind": "object",
+				"type": "inline"
+			},
+			"multipart": false,
+			"paginated": false,
+			"returnsList": false,
+			"openapi": false,
+			"source": "internal/api/routes.go:1524"
 		},
 		{
 			"method": "GET",
@@ -17195,7 +19470,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1483"
+			"source": "internal/api/routes.go:1522"
 		},
 		{
 			"method": "PATCH",
@@ -17208,20 +19483,20 @@
 					"in": "body",
 					"name": "settings",
 					"type": "json",
-					"goType": "AdvancedOutreachSettings",
+					"goType": "map[string]any",
 					"required": true,
 					"description": "Advanced outreach overrides for a campaign."
 				}
 			],
 			"body": {
 				"kind": "object",
-				"type": "models.UpsertOutreachSettingsRequest"
+				"type": "inline"
 			},
 			"multipart": false,
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1484"
+			"source": "internal/api/routes.go:1523"
 		},
 		{
 			"method": "POST",
@@ -17245,7 +19520,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1459"
+			"source": "internal/api/routes.go:1498"
 		},
 		{
 			"method": "GET",
@@ -17319,7 +19594,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1456"
+			"source": "internal/api/routes.go:1495"
 		},
 		{
 			"method": "GET",
@@ -17343,7 +19618,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1455"
+			"source": "internal/api/routes.go:1494"
 		},
 		{
 			"method": "POST",
@@ -17517,7 +19792,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1457"
+			"source": "internal/api/routes.go:1496"
 		},
 		{
 			"method": "GET",
@@ -17548,7 +19823,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1454"
+			"source": "internal/api/routes.go:1493"
 		},
 		{
 			"method": "POST",
@@ -17722,7 +19997,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1458"
+			"source": "internal/api/routes.go:1497"
 		},
 		{
 			"method": "GET",
@@ -17738,7 +20013,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1460"
+			"source": "internal/api/routes.go:1499"
 		},
 		{
 			"method": "GET",
@@ -17748,13 +20023,21 @@
 			"apiPerms": [
 				"APIPermReadAnalytics"
 			],
-			"params": [],
+			"params": [
+				{
+					"in": "query",
+					"name": "sender_account_id",
+					"type": "string",
+					"required": false,
+					"description": "Check managed test availability for this sending mailbox"
+				}
+			],
 			"body": null,
 			"multipart": false,
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1448"
+			"source": "internal/api/routes.go:1487"
 		},
 		{
 			"method": "PUT",
@@ -17789,7 +20072,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1462"
+			"source": "internal/api/routes.go:1501"
 		},
 		{
 			"method": "GET",
@@ -17805,7 +20088,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1461"
+			"source": "internal/api/routes.go:1500"
 		},
 		{
 			"method": "POST",
@@ -17829,7 +20112,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1452"
+			"source": "internal/api/routes.go:1491"
 		},
 		{
 			"method": "GET",
@@ -17853,7 +20136,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1450"
+			"source": "internal/api/routes.go:1489"
 		},
 		{
 			"method": "GET",
@@ -17891,7 +20174,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1449"
+			"source": "internal/api/routes.go:1488"
 		},
 		{
 			"method": "POST",
@@ -17978,7 +20261,7 @@
 					"type": "options",
 					"goType": "string",
 					"required": false,
-					"description": "instance, workspace or cloud",
+					"description": "instance, workspace, cloud or managed (four real sends per selected provider using the reviewed --subject and --text)",
 					"enum": [
 						"instance",
 						"workspace",
@@ -18015,6 +20298,14 @@
 				},
 				{
 					"in": "body",
+					"name": "gap_minutes",
+					"type": "number",
+					"goType": "*int",
+					"required": false,
+					"description": "Minutes between spaced managed copies before the 20–60 second delay (5 to 60, default 10)"
+				},
+				{
+					"in": "body",
 					"name": "max_usd",
 					"type": "number",
 					"goType": "*float64",
@@ -18038,7 +20329,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1451"
+			"source": "internal/api/routes.go:1490"
 		},
 		{
 			"method": "GET",
@@ -18052,7 +20343,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1865"
+			"source": "internal/api/routes.go:1906"
 		},
 		{
 			"method": "DELETE",
@@ -18076,7 +20367,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1294"
+			"source": "internal/api/routes.go:1332"
 		},
 		{
 			"method": "POST",
@@ -18111,7 +20402,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1293"
+			"source": "internal/api/routes.go:1331"
 		},
 		{
 			"method": "GET",
@@ -18148,7 +20439,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1290"
+			"source": "internal/api/routes.go:1328"
 		},
 		{
 			"method": "DELETE",
@@ -18172,7 +20463,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1296"
+			"source": "internal/api/routes.go:1334"
 		},
 		{
 			"method": "PUT",
@@ -18259,7 +20550,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1295"
+			"source": "internal/api/routes.go:1333"
 		},
 		{
 			"method": "DELETE",
@@ -18283,7 +20574,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1292"
+			"source": "internal/api/routes.go:1330"
 		},
 		{
 			"method": "GET",
@@ -18307,7 +20598,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1289"
+			"source": "internal/api/routes.go:1327"
 		},
 		{
 			"method": "PATCH",
@@ -18380,7 +20671,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1291"
+			"source": "internal/api/routes.go:1329"
 		},
 		{
 			"method": "GET",
@@ -18411,7 +20702,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1287"
+			"source": "internal/api/routes.go:1325"
 		},
 		{
 			"method": "POST",
@@ -18477,7 +20768,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1288"
+			"source": "internal/api/routes.go:1326"
 		},
 		{
 			"method": "POST",
@@ -18520,7 +20811,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1276"
+			"source": "internal/api/routes.go:1314"
 		},
 		{
 			"method": "POST",
@@ -18555,7 +20846,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1274"
+			"source": "internal/api/routes.go:1312"
 		},
 		{
 			"method": "POST",
@@ -18627,7 +20918,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1273"
+			"source": "internal/api/routes.go:1311"
 		},
 		{
 			"method": "GET",
@@ -18651,7 +20942,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1275"
+			"source": "internal/api/routes.go:1313"
 		},
 		{
 			"method": "DELETE",
@@ -18675,7 +20966,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1272"
+			"source": "internal/api/routes.go:1310"
 		},
 		{
 			"method": "GET",
@@ -18699,7 +20990,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1270"
+			"source": "internal/api/routes.go:1308"
 		},
 		{
 			"method": "PATCH",
@@ -18770,7 +21061,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1271"
+			"source": "internal/api/routes.go:1309"
 		},
 		{
 			"method": "GET",
@@ -18786,7 +21077,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1267"
+			"source": "internal/api/routes.go:1305"
 		},
 		{
 			"method": "POST",
@@ -18834,7 +21125,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1268"
+			"source": "internal/api/routes.go:1306"
 		},
 		{
 			"method": "GET",
@@ -18850,7 +21141,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1266"
+			"source": "internal/api/routes.go:1304"
 		},
 		{
 			"method": "POST",
@@ -18914,7 +21205,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1269"
+			"source": "internal/api/routes.go:1307"
 		},
 		{
 			"method": "POST",
@@ -18938,7 +21229,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:863"
+			"source": "internal/api/routes.go:894"
 		},
 		{
 			"method": "POST",
@@ -18962,7 +21253,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:864"
+			"source": "internal/api/routes.go:895"
 		},
 		{
 			"method": "POST",
@@ -18986,7 +21277,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:865"
+			"source": "internal/api/routes.go:896"
 		},
 		{
 			"method": "DELETE",
@@ -19010,7 +21301,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:866"
+			"source": "internal/api/routes.go:897"
 		},
 		{
 			"method": "GET",
@@ -19034,7 +21325,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:861"
+			"source": "internal/api/routes.go:892"
 		},
 		{
 			"method": "PATCH",
@@ -19109,7 +21400,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:862"
+			"source": "internal/api/routes.go:893"
 		},
 		{
 			"method": "GET",
@@ -19140,7 +21431,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:860"
+			"source": "internal/api/routes.go:891"
 		},
 		{
 			"method": "DELETE",
@@ -19164,7 +21455,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:850"
+			"source": "internal/api/routes.go:881"
 		},
 		{
 			"method": "POST",
@@ -19188,7 +21479,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:849"
+			"source": "internal/api/routes.go:880"
 		},
 		{
 			"method": "GET",
@@ -19204,7 +21495,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:847"
+			"source": "internal/api/routes.go:878"
 		},
 		{
 			"method": "GET",
@@ -19228,7 +21519,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:854"
+			"source": "internal/api/routes.go:885"
 		},
 		{
 			"method": "POST",
@@ -19296,7 +21587,7 @@
 			"returnsList": false,
 			"openapi": true,
 			"idempotencyKey": false,
-			"source": "internal/api/routes.go:894"
+			"source": "internal/api/routes.go:925"
 		},
 		{
 			"method": "POST",
@@ -19331,7 +21622,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:857"
+			"source": "internal/api/routes.go:888"
 		},
 		{
 			"method": "POST",
@@ -19355,7 +21646,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:858"
+			"source": "internal/api/routes.go:889"
 		},
 		{
 			"method": "POST",
@@ -19453,7 +21744,7 @@
 			"returnsList": false,
 			"openapi": true,
 			"idempotencyKey": false,
-			"source": "internal/api/routes.go:893"
+			"source": "internal/api/routes.go:924"
 		},
 		{
 			"method": "DELETE",
@@ -19477,7 +21768,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:859"
+			"source": "internal/api/routes.go:890"
 		},
 		{
 			"method": "GET",
@@ -19501,7 +21792,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:856"
+			"source": "internal/api/routes.go:887"
 		},
 		{
 			"method": "POST",
@@ -19568,7 +21859,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:855"
+			"source": "internal/api/routes.go:886"
 		},
 		{
 			"method": "GET",
@@ -19592,7 +21883,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:875"
+			"source": "internal/api/routes.go:906"
 		},
 		{
 			"method": "GET",
@@ -19630,7 +21921,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:883"
+			"source": "internal/api/routes.go:914"
 		},
 		{
 			"method": "POST",
@@ -19673,7 +21964,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:884"
+			"source": "internal/api/routes.go:915"
 		},
 		{
 			"method": "POST",
@@ -19697,7 +21988,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:885"
+			"source": "internal/api/routes.go:916"
 		},
 		{
 			"method": "GET",
@@ -19721,7 +22012,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:882"
+			"source": "internal/api/routes.go:913"
 		},
 		{
 			"method": "GET",
@@ -19787,7 +22078,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:881"
+			"source": "internal/api/routes.go:912"
 		},
 		{
 			"method": "GET",
@@ -19811,7 +22102,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:874"
+			"source": "internal/api/routes.go:905"
 		},
 		{
 			"method": "POST",
@@ -19835,7 +22126,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:852"
+			"source": "internal/api/routes.go:883"
 		},
 		{
 			"method": "DELETE",
@@ -19851,7 +22142,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:853"
+			"source": "internal/api/routes.go:884"
 		},
 		{
 			"method": "POST",
@@ -19867,7 +22158,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:851"
+			"source": "internal/api/routes.go:882"
 		},
 		{
 			"method": "GET",
@@ -19905,7 +22196,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:880"
+			"source": "internal/api/routes.go:911"
 		},
 		{
 			"method": "DELETE",
@@ -19929,7 +22220,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:879"
+			"source": "internal/api/routes.go:910"
 		},
 		{
 			"method": "PATCH",
@@ -19972,7 +22263,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:878"
+			"source": "internal/api/routes.go:909"
 		},
 		{
 			"method": "GET",
@@ -20003,7 +22294,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:876"
+			"source": "internal/api/routes.go:907"
 		},
 		{
 			"method": "POST",
@@ -20039,7 +22330,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:877"
+			"source": "internal/api/routes.go:908"
 		},
 		{
 			"method": "POST",
@@ -20083,7 +22374,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:872"
+			"source": "internal/api/routes.go:903"
 		},
 		{
 			"method": "GET",
@@ -20099,7 +22390,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:867"
+			"source": "internal/api/routes.go:898"
 		},
 		{
 			"method": "POST",
@@ -20191,7 +22482,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:873"
+			"source": "internal/api/routes.go:904"
 		},
 		{
 			"method": "POST",
@@ -20219,7 +22510,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:870"
+			"source": "internal/api/routes.go:901"
 		},
 		{
 			"method": "GET",
@@ -20264,7 +22555,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:869"
+			"source": "internal/api/routes.go:900"
 		},
 		{
 			"method": "POST",
@@ -20316,7 +22607,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:868"
+			"source": "internal/api/routes.go:899"
 		},
 		{
 			"method": "GET",
@@ -20332,7 +22623,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:846"
+			"source": "internal/api/routes.go:877"
 		},
 		{
 			"method": "DELETE",
@@ -20356,7 +22647,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:800"
+			"source": "internal/api/routes.go:817"
 		},
 		{
 			"method": "POST",
@@ -20384,7 +22675,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:799"
+			"source": "internal/api/routes.go:816"
 		},
 		{
 			"method": "GET",
@@ -20400,7 +22691,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:797"
+			"source": "internal/api/routes.go:814"
 		},
 		{
 			"method": "POST",
@@ -20428,7 +22719,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:798"
+			"source": "internal/api/routes.go:815"
 		},
 		{
 			"method": "POST",
@@ -20452,7 +22743,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:801"
+			"source": "internal/api/routes.go:818"
 		},
 		{
 			"method": "POST",
@@ -20476,7 +22767,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:802"
+			"source": "internal/api/routes.go:819"
 		},
 		{
 			"method": "POST",
@@ -20523,7 +22814,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:795"
+			"source": "internal/api/routes.go:812"
 		},
 		{
 			"method": "DELETE",
@@ -20554,7 +22845,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:806"
+			"source": "internal/api/routes.go:823"
 		},
 		{
 			"method": "PATCH",
@@ -20620,7 +22911,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:805"
+			"source": "internal/api/routes.go:822"
 		},
 		{
 			"method": "POST",
@@ -20644,7 +22935,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:807"
+			"source": "internal/api/routes.go:824"
 		},
 		{
 			"method": "POST",
@@ -20711,7 +23002,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:804"
+			"source": "internal/api/routes.go:821"
 		},
 		{
 			"method": "POST",
@@ -20746,7 +23037,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:809"
+			"source": "internal/api/routes.go:826"
 		},
 		{
 			"method": "POST",
@@ -20770,7 +23061,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:791"
+			"source": "internal/api/routes.go:808"
 		},
 		{
 			"method": "POST",
@@ -20795,7 +23086,7 @@
 			"returnsList": false,
 			"openapi": true,
 			"idempotencyKey": false,
-			"source": "internal/api/routes.go:826"
+			"source": "internal/api/routes.go:843"
 		},
 		{
 			"method": "DELETE",
@@ -20819,7 +23110,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:803"
+			"source": "internal/api/routes.go:820"
 		},
 		{
 			"method": "GET",
@@ -20843,7 +23134,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:788"
+			"source": "internal/api/routes.go:805"
 		},
 		{
 			"method": "PATCH",
@@ -20886,7 +23177,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:790"
+			"source": "internal/api/routes.go:807"
 		},
 		{
 			"method": "POST",
@@ -20911,11 +23202,10 @@
 					"type": "options",
 					"goType": "string",
 					"required": true,
-					"description": "Method is nameservers (move the domain's DNS here), cloudflare (Warmbly writes the records in the workspace's Cloudflare account) or manual (add records at its DNS provider).",
+					"description": "Method is nameservers (move the domain's DNS here) or cloudflare (Warmbly writes the records in the workspace's Cloudflare account). manual, records added by hand, is refused.",
 					"enum": [
 						"nameservers",
-						"cloudflare",
-						"manual"
+						"cloudflare"
 					]
 				},
 				{
@@ -20935,7 +23225,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:793"
+			"source": "internal/api/routes.go:810"
 		},
 		{
 			"method": "GET",
@@ -20959,7 +23249,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:794"
+			"source": "internal/api/routes.go:811"
 		},
 		{
 			"method": "GET",
@@ -21001,7 +23291,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:781"
+			"source": "internal/api/routes.go:798"
 		},
 		{
 			"method": "GET",
@@ -21032,7 +23322,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:787"
+			"source": "internal/api/routes.go:804"
 		},
 		{
 			"method": "PUT",
@@ -21067,7 +23357,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:815"
+			"source": "internal/api/routes.go:832"
 		},
 		{
 			"method": "POST",
@@ -21091,7 +23381,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:817"
+			"source": "internal/api/routes.go:834"
 		},
 		{
 			"method": "POST",
@@ -21116,7 +23406,7 @@
 			"returnsList": false,
 			"openapi": true,
 			"idempotencyKey": false,
-			"source": "internal/api/routes.go:828"
+			"source": "internal/api/routes.go:845"
 		},
 		{
 			"method": "DELETE",
@@ -21140,7 +23430,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:816"
+			"source": "internal/api/routes.go:833"
 		},
 		{
 			"method": "PATCH",
@@ -21183,7 +23473,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:811"
+			"source": "internal/api/routes.go:828"
 		},
 		{
 			"method": "GET",
@@ -21214,7 +23504,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:810"
+			"source": "internal/api/routes.go:827"
 		},
 		{
 			"method": "GET",
@@ -21238,7 +23528,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:786"
+			"source": "internal/api/routes.go:803"
 		},
 		{
 			"method": "GET",
@@ -21269,7 +23559,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:785"
+			"source": "internal/api/routes.go:802"
 		},
 		{
 			"method": "POST",
@@ -21321,7 +23611,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:784"
+			"source": "internal/api/routes.go:801"
 		},
 		{
 			"method": "GET",
@@ -21345,7 +23635,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:814"
+			"source": "internal/api/routes.go:831"
 		},
 		{
 			"method": "POST",
@@ -21376,7 +23666,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:813"
+			"source": "internal/api/routes.go:830"
 		},
 		{
 			"method": "POST",
@@ -21404,7 +23694,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:783"
+			"source": "internal/api/routes.go:800"
 		},
 		{
 			"method": "PUT",
@@ -21445,7 +23735,7 @@
 					"type": "string",
 					"goType": "string",
 					"required": true,
-					"description": "Email address"
+					"description": "Email is optional: GraphKit registers every domain with its own address."
 				},
 				{
 					"in": "body",
@@ -21512,7 +23802,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:782"
+			"source": "internal/api/routes.go:799"
 		},
 		{
 			"method": "GET",
@@ -21528,7 +23818,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:780"
+			"source": "internal/api/routes.go:797"
 		},
 		{
 			"method": "DELETE",
@@ -21552,7 +23842,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1495"
+			"source": "internal/api/routes.go:1535"
 		},
 		{
 			"method": "GET",
@@ -21590,7 +23880,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1493"
+			"source": "internal/api/routes.go:1533"
 		},
 		{
 			"method": "POST",
@@ -21626,7 +23916,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1494"
+			"source": "internal/api/routes.go:1534"
 		},
 		{
 			"method": "PATCH",
@@ -21659,7 +23949,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1327"
+			"source": "internal/api/routes.go:1365"
 		},
 		{
 			"method": "DELETE",
@@ -21681,7 +23971,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1327"
+			"source": "internal/api/routes.go:1365"
 		},
 		{
 			"method": "PATCH",
@@ -21695,6 +23985,14 @@
 					"name": "gid",
 					"type": "string",
 					"required": true,
+					"description": ""
+				},
+				{
+					"in": "body",
+					"name": "clear_on_reply",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
 					"description": ""
 				},
 				{
@@ -21722,7 +24020,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1327"
+			"source": "internal/api/routes.go:1365"
 		},
 		{
 			"method": "POST",
@@ -21731,6 +24029,14 @@
 			"doc": "",
 			"apiPerms": [],
 			"params": [
+				{
+					"in": "body",
+					"name": "clear_on_reply",
+					"type": "boolean",
+					"goType": "*bool",
+					"required": false,
+					"description": ""
+				},
 				{
 					"in": "body",
 					"name": "title",
@@ -21756,7 +24062,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1327"
+			"source": "internal/api/routes.go:1365"
 		},
 		{
 			"method": "POST",
@@ -21778,7 +24084,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1513"
+			"source": "internal/api/routes.go:1553"
 		},
 		{
 			"method": "GET",
@@ -21807,7 +24113,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1512"
+			"source": "internal/api/routes.go:1552"
 		},
 		{
 			"method": "DELETE",
@@ -21838,7 +24144,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1855"
+			"source": "internal/api/routes.go:1896"
 		},
 		{
 			"method": "POST",
@@ -21873,7 +24179,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1854"
+			"source": "internal/api/routes.go:1895"
 		},
 		{
 			"method": "DELETE",
@@ -21897,7 +24203,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1853"
+			"source": "internal/api/routes.go:1894"
 		},
 		{
 			"method": "GET",
@@ -21921,7 +24227,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1851"
+			"source": "internal/api/routes.go:1892"
 		},
 		{
 			"method": "PATCH",
@@ -21964,7 +24270,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1852"
+			"source": "internal/api/routes.go:1893"
 		},
 		{
 			"method": "GET",
@@ -21980,7 +24286,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1849"
+			"source": "internal/api/routes.go:1890"
 		},
 		{
 			"method": "POST",
@@ -22016,7 +24322,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1850"
+			"source": "internal/api/routes.go:1891"
 		},
 		{
 			"method": "POST",
@@ -22040,7 +24346,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1745"
+			"source": "internal/api/routes.go:1786"
 		},
 		{
 			"method": "POST",
@@ -22075,7 +24381,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1747"
+			"source": "internal/api/routes.go:1788"
 		},
 		{
 			"method": "DELETE",
@@ -22099,7 +24405,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1744"
+			"source": "internal/api/routes.go:1785"
 		},
 		{
 			"method": "GET",
@@ -22123,7 +24429,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1742"
+			"source": "internal/api/routes.go:1783"
 		},
 		{
 			"method": "PATCH",
@@ -22182,7 +24488,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1743"
+			"source": "internal/api/routes.go:1784"
 		},
 		{
 			"method": "POST",
@@ -22226,7 +24532,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1754"
+			"source": "internal/api/routes.go:1795"
 		},
 		{
 			"method": "POST",
@@ -22262,7 +24568,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1746"
+			"source": "internal/api/routes.go:1787"
 		},
 		{
 			"method": "PATCH",
@@ -22290,7 +24596,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1741"
+			"source": "internal/api/routes.go:1782"
 		},
 		{
 			"method": "POST",
@@ -22334,7 +24640,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1748"
+			"source": "internal/api/routes.go:1789"
 		},
 		{
 			"method": "GET",
@@ -22358,7 +24664,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1739"
+			"source": "internal/api/routes.go:1780"
 		},
 		{
 			"method": "POST",
@@ -22410,7 +24716,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1740"
+			"source": "internal/api/routes.go:1781"
 		},
 		{
 			"method": "GET",
@@ -22424,7 +24730,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1866"
+			"source": "internal/api/routes.go:1907"
 		},
 		{
 			"method": "GET",
@@ -22448,7 +24754,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1388"
+			"source": "internal/api/routes.go:1427"
 		},
 		{
 			"method": "POST",
@@ -22483,7 +24789,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1369"
+			"source": "internal/api/routes.go:1408"
 		},
 		{
 			"method": "POST",
@@ -22507,7 +24813,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1370"
+			"source": "internal/api/routes.go:1409"
 		},
 		{
 			"method": "GET",
@@ -22517,13 +24823,21 @@
 			"apiPerms": [
 				"APIPermReadUnibox"
 			],
-			"params": [],
+			"params": [
+				{
+					"in": "query",
+					"name": "thread_id",
+					"type": "string",
+					"required": false,
+					"description": ""
+				}
+			],
 			"body": null,
 			"multipart": false,
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1368"
+			"source": "internal/api/routes.go:1407"
 		},
 		{
 			"method": "PUT",
@@ -22583,7 +24897,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1373"
+			"source": "internal/api/routes.go:1412"
 		},
 		{
 			"method": "GET",
@@ -22607,7 +24921,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1350"
+			"source": "internal/api/routes.go:1389"
 		},
 		{
 			"method": "POST",
@@ -22651,7 +24965,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1355"
+			"source": "internal/api/routes.go:1394"
 		},
 		{
 			"method": "POST",
@@ -22751,7 +25065,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1351"
+			"source": "internal/api/routes.go:1390"
 		},
 		{
 			"method": "GET",
@@ -22775,7 +25089,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1334"
+			"source": "internal/api/routes.go:1373"
 		},
 		{
 			"method": "DELETE",
@@ -22799,7 +25113,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1360"
+			"source": "internal/api/routes.go:1399"
 		},
 		{
 			"method": "PUT",
@@ -22882,7 +25196,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1359"
+			"source": "internal/api/routes.go:1398"
 		},
 		{
 			"method": "GET",
@@ -22898,7 +25212,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1358"
+			"source": "internal/api/routes.go:1397"
 		},
 		{
 			"method": "PATCH",
@@ -22947,7 +25261,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1345"
+			"source": "internal/api/routes.go:1384"
 		},
 		{
 			"method": "GET",
@@ -22963,7 +25277,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1335"
+			"source": "internal/api/routes.go:1374"
 		},
 		{
 			"method": "POST",
@@ -22999,7 +25313,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1362"
+			"source": "internal/api/routes.go:1401"
 		},
 		{
 			"method": "POST",
@@ -23120,7 +25434,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1346"
+			"source": "internal/api/routes.go:1385"
 		},
 		{
 			"method": "DELETE",
@@ -23144,7 +25458,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1384"
+			"source": "internal/api/routes.go:1423"
 		},
 		{
 			"method": "GET",
@@ -23168,7 +25482,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1383"
+			"source": "internal/api/routes.go:1422"
 		},
 		{
 			"method": "PATCH",
@@ -23228,7 +25542,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1344"
+			"source": "internal/api/routes.go:1383"
 		},
 		{
 			"method": "DELETE",
@@ -23252,7 +25566,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1378"
+			"source": "internal/api/routes.go:1417"
 		},
 		{
 			"method": "POST",
@@ -23296,7 +25610,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1377"
+			"source": "internal/api/routes.go:1416"
 		},
 		{
 			"method": "GET",
@@ -23312,7 +25626,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1376"
+			"source": "internal/api/routes.go:1415"
 		},
 		{
 			"method": "GET",
@@ -23343,7 +25657,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1341"
+			"source": "internal/api/routes.go:1380"
 		},
 		{
 			"method": "PUT",
@@ -23367,7 +25681,7 @@
 					"name": "category_ids",
 					"type": "stringArray",
 					"goType": "[]uuid.UUID",
-					"required": false,
+					"required": true,
 					"description": "Full desired set of category UUIDs. An empty array clears all labels."
 				}
 			],
@@ -23379,7 +25693,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1342"
+			"source": "internal/api/routes.go:1381"
 		},
 		{
 			"method": "GET",
@@ -23438,7 +25752,192 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1336"
+			"source": "internal/api/routes.go:1375"
+		},
+		{
+			"method": "GET",
+			"path": "/unibox/waiting-on-me",
+			"handler": "GetUniboxWaitingOnMe",
+			"doc": "Clients use this route when they require filtering even during a rolling upgrade.",
+			"apiPerms": [
+				"APIPermReadUnibox"
+			],
+			"params": [
+				{
+					"in": "query",
+					"name": "cursor",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "limit",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "from",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "address",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "direction",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "folder",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "include_archived",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "subject",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "sort",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "read_state",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "unseen",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "snoozed",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "awaiting_reply",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "agent_drafts",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "since",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "until",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "email_id",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "email_ids",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "tag_ids",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "uncategorized",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "automated",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "category_ids",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "campaign_id",
+					"type": "string",
+					"required": false,
+					"description": ""
+				},
+				{
+					"in": "query",
+					"name": "contact_id",
+					"type": "string",
+					"required": false,
+					"description": ""
+				}
+			],
+			"body": null,
+			"multipart": false,
+			"paginated": true,
+			"returnsList": true,
+			"openapi": false,
+			"source": "internal/api/routes.go:1372"
 		},
 		{
 			"method": "GET",
@@ -23449,6 +25948,13 @@
 				"APIPermReadUnibox"
 			],
 			"params": [
+				{
+					"in": "query",
+					"name": "waiting_on_me",
+					"type": "string",
+					"required": false,
+					"description": "Only threads where the last message came from outside the workspace"
+				},
 				{
 					"in": "query",
 					"name": "cursor",
@@ -23519,10 +26025,32 @@
 				},
 				{
 					"in": "query",
+					"name": "sort",
+					"type": "options",
+					"required": false,
+					"description": "Order conversations by their latest matching message. Keep the order and filters unchanged while paging.",
+					"enum": [
+						"newest",
+						"oldest"
+					]
+				},
+				{
+					"in": "query",
+					"name": "read_state",
+					"type": "options",
+					"required": false,
+					"description": "Unread conversations have an unread matching message. Read conversations have none. Omit for both.",
+					"enum": [
+						"read",
+						"unread"
+					]
+				},
+				{
+					"in": "query",
 					"name": "unseen",
 					"type": "boolean",
 					"required": false,
-					"description": "`true` returns only threads with unread messages."
+					"description": "Legacy unread filter. True selects unread threads and false leaves the list unfiltered. An explicit read_state takes precedence."
 				},
 				{
 					"in": "query",
@@ -23600,6 +26128,20 @@
 					"type": "string",
 					"required": false,
 					"description": "Comma-separated conversation-label UUIDs. A thread matches if it carries any of them."
+				},
+				{
+					"in": "query",
+					"name": "campaign_id",
+					"type": "string",
+					"required": false,
+					"description": "Only conversations tied to one of this campaign's sends: the sent copy, a reply naming it, and anything threaded with either. A malformed id returns `400` (`invalid_filter`); a campaign outside the workspace returns `404`."
+				},
+				{
+					"in": "query",
+					"name": "contact_id",
+					"type": "string",
+					"required": false,
+					"description": "Only conversations tied to a campaign send to this contact, plus mail from or to the contact's address. With `campaign_id`, only that campaign's conversations with the contact, without the address match. A malformed id returns `400` (`invalid_filter`); a contact outside the workspace returns `404`."
 				}
 			],
 			"body": null,
@@ -23607,7 +26149,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1333"
+			"source": "internal/api/routes.go:1371"
 		},
 		{
 			"method": "DELETE",
@@ -23629,7 +26171,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1732"
+			"source": "internal/api/routes.go:1773"
 		},
 		{
 			"method": "PATCH",
@@ -23730,7 +26272,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1731"
+			"source": "internal/api/routes.go:1772"
 		},
 		{
 			"method": "GET",
@@ -23744,7 +26286,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1729"
+			"source": "internal/api/routes.go:1770"
 		},
 		{
 			"method": "POST",
@@ -23838,7 +26380,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1730"
+			"source": "internal/api/routes.go:1771"
 		},
 		{
 			"method": "GET",
@@ -23895,7 +26437,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1531"
+			"source": "internal/api/routes.go:1572"
 		},
 		{
 			"method": "POST",
@@ -23917,13 +26459,13 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1529"
+			"source": "internal/api/routes.go:1570"
 		},
 		{
 			"method": "POST",
 			"path": "/webhooks/{id}/verify",
 			"handler": "VerifyWebhookEndpoint",
-			"doc": "VerifyWebhookEndpoint (re)sends the signed challenge / test request to the endpoint so it can prove it accepts our deliveries. Doubles as \"send a test event\": a 2xx verifies the endpoint and starts the event stream.  POST /webhooks/:id/verify",
+			"doc": "VerifyWebhookEndpoint sends a signed challenge. App endpoints must echo it.  POST /webhooks/:id/verify",
 			"apiPerms": [],
 			"params": [
 				{
@@ -23939,7 +26481,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1530"
+			"source": "internal/api/routes.go:1571"
 		},
 		{
 			"method": "DELETE",
@@ -23961,7 +26503,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1528"
+			"source": "internal/api/routes.go:1569"
 		},
 		{
 			"method": "PATCH",
@@ -24018,7 +26560,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1527"
+			"source": "internal/api/routes.go:1568"
 		},
 		{
 			"method": "POST",
@@ -24040,7 +26582,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1525"
+			"source": "internal/api/routes.go:1566"
 		},
 		{
 			"method": "GET",
@@ -24090,7 +26632,7 @@
 			"paginated": true,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1524"
+			"source": "internal/api/routes.go:1565"
 		},
 		{
 			"method": "GET",
@@ -24104,7 +26646,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1523"
+			"source": "internal/api/routes.go:1564"
 		},
 		{
 			"method": "GET",
@@ -24118,7 +26660,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1526"
+			"source": "internal/api/routes.go:1567"
 		},
 		{
 			"method": "GET",
@@ -24132,7 +26674,7 @@
 			"paginated": false,
 			"returnsList": true,
 			"openapi": true,
-			"source": "internal/api/routes.go:1520"
+			"source": "internal/api/routes.go:1561"
 		},
 		{
 			"method": "POST",
@@ -24182,7 +26724,7 @@
 			"paginated": false,
 			"returnsList": false,
 			"openapi": true,
-			"source": "internal/api/routes.go:1521"
+			"source": "internal/api/routes.go:1562"
 		}
 	]
 }

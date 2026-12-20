@@ -82,6 +82,12 @@ export const contactOperations: INodeProperties[] = [
 				description: 'List a contact\'s deals',
 			},
 			{
+				name: 'Get Email',
+				value: 'getEmail',
+				action: 'Get one campaign email sent to a contact',
+				description: 'Get one campaign email sent to a contact',
+			},
+			{
 				name: 'Get Emails',
 				value: 'getEmails',
 				action: 'List emails sent to a contact',
@@ -734,6 +740,42 @@ export const contactFields: INodeProperties[] = [
 				],
 				operation: [
 					'getDeals',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Contact ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The contact',
+		displayOptions: {
+			show: {
+				resource: [
+					'contact',
+				],
+				operation: [
+					'getEmail',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Send ID',
+		name: 'task_id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign send to read, from Get Emails',
+		displayOptions: {
+			show: {
+				resource: [
+					'contact',
+				],
+				operation: [
+					'getEmail',
 				],
 			},
 		},

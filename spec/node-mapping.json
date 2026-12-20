@@ -3460,5 +3460,383 @@
 		"operation": "lookup",
 		"route": "GET /store/domains/lookup",
 		"handler": "LookupStoreDomain"
+	},
+	"POST /campaigns/bulk/start": {
+		"resource": "campaign",
+		"operation": "bulkStart",
+		"route": "POST /campaigns/bulk/start",
+		"handler": "BulkStartCampaigns"
+	},
+	"POST /campaigns/bulk/stop": {
+		"resource": "campaign",
+		"operation": "bulkStop",
+		"route": "POST /campaigns/bulk/stop",
+		"handler": "BulkStopCampaigns"
+	},
+	"POST /campaigns/bulk/delete": {
+		"resource": "campaign",
+		"operation": "bulkDelete",
+		"route": "POST /campaigns/bulk/delete",
+		"handler": "BulkDeleteCampaigns"
+	},
+	"POST /campaigns/{}/leads/bulk/pause": {
+		"resource": "campaignLead",
+		"operation": "bulkPause",
+		"route": "POST /campaigns/{}/leads/bulk/pause",
+		"handler": "BulkPauseCampaignLeads"
+	},
+	"POST /campaigns/{}/leads/bulk/resume": {
+		"resource": "campaignLead",
+		"operation": "bulkResume",
+		"route": "POST /campaigns/{}/leads/bulk/resume",
+		"handler": "BulkResumeCampaignLeads"
+	},
+	"POST /campaigns/{}/steps/append": {
+		"resource": "campaignStep",
+		"operation": "append",
+		"route": "POST /campaigns/{}/steps/append",
+		"handler": "AppendSequence"
+	},
+	"GET /contacts/{}/emails/{}": {
+		"resource": "contact",
+		"operation": "getEmail",
+		"route": "GET /contacts/{}/emails/{}",
+		"handler": "GetContactEmail"
+	},
+	"GET /emails/{}/signin": {
+		"resource": "mailbox",
+		"operation": "getSignIn",
+		"route": "GET /emails/{}/signin",
+		"handler": "GetEmailSignin"
+	},
+	"POST /emails/bulk/update": {
+		"resource": "mailbox",
+		"operation": "bulkUpdate",
+		"route": "POST /emails/bulk/update",
+		"handler": "BulkUpdateEmails"
+	},
+	"GET /emails/domains": {
+		"resource": "sendingDomain",
+		"operation": "getAll",
+		"route": "GET /emails/domains",
+		"handler": "ListSendingDomains"
+	},
+	"POST /emails/domains/bulk": {
+		"resource": "sendingDomain",
+		"operation": "bulkSetUp",
+		"route": "POST /emails/domains/bulk",
+		"handler": "BulkDomainSetup"
+	},
+	"GET /emails/domains/{}/tracking-suggestion": {
+		"resource": "sendingDomain",
+		"operation": "getTrackingSuggestion",
+		"route": "GET /emails/domains/{}/tracking-suggestion",
+		"handler": "GetTrackingSuggestion"
+	},
+	"PUT /emails/domains/{}/tracking": {
+		"resource": "sendingDomain",
+		"operation": "setTracking",
+		"route": "PUT /emails/domains/{}/tracking",
+		"handler": "SetDomainTracking"
+	},
+	"POST /emails/domains/{}/vendor-tracking": {
+		"resource": "sendingDomain",
+		"operation": "setVendorTracking",
+		"route": "POST /emails/domains/{}/vendor-tracking",
+		"handler": "SetDomainVendorTracking"
+	},
+	"PUT /emails/domains/{}/vendor-forwarding": {
+		"resource": "sendingDomain",
+		"operation": "setVendorForwarding",
+		"route": "PUT /emails/domains/{}/vendor-forwarding",
+		"handler": "SetDomainVendorForwarding"
+	},
+	"PUT /emails/domains/{}/redirect": {
+		"resource": "sendingDomain",
+		"operation": "setRedirect",
+		"route": "PUT /emails/domains/{}/redirect",
+		"handler": "SetDomainRedirect"
+	},
+	"POST /emails/domains/{}/redirect/verify": {
+		"resource": "sendingDomain",
+		"operation": "verifyRedirect",
+		"route": "POST /emails/domains/{}/redirect/verify",
+		"handler": "VerifyDomainRedirect"
+	},
+	"POST /emails/domains/{}/redirect/website": {
+		"resource": "sendingDomain",
+		"operation": "verifyRedirectWebsite",
+		"route": "POST /emails/domains/{}/redirect/website",
+		"handler": "VerifyRedirectWebsite"
+	},
+	"DELETE /emails/domains/{}/redirect": {
+		"resource": "sendingDomain",
+		"operation": "deleteRedirect",
+		"route": "DELETE /emails/domains/{}/redirect",
+		"handler": "DeleteDomainRedirect"
+	},
+	"GET /emails/grants": {
+		"resource": "mailboxGrant",
+		"operation": "getAll",
+		"route": "GET /emails/grants",
+		"handler": "ListMailboxGrants"
+	},
+	"GET /emails/grants/{}": {
+		"resource": "mailboxGrant",
+		"operation": "get",
+		"route": "GET /emails/grants/{}",
+		"handler": "GetMailboxGrant"
+	},
+	"DELETE /emails/grants/{}": {
+		"resource": "mailboxGrant",
+		"operation": "delete",
+		"route": "DELETE /emails/grants/{}",
+		"handler": "DeleteMailboxGrant"
+	},
+	"POST /emails/grants/{}/check": {
+		"resource": "mailboxGrant",
+		"operation": "check",
+		"route": "POST /emails/grants/{}/check",
+		"handler": "CheckMailboxGrant"
+	},
+	"GET /emails/grants/{}/users": {
+		"resource": "mailboxGrant",
+		"operation": "getUsers",
+		"route": "GET /emails/grants/{}/users",
+		"handler": "ListMailboxGrantUsers"
+	},
+	"POST /emails/grants/{}/connect": {
+		"resource": "mailboxGrant",
+		"operation": "connectUsers",
+		"route": "POST /emails/grants/{}/connect",
+		"handler": "ConnectMailboxGrantUsers"
+	},
+	"GET /emails/grants/config": {
+		"resource": "mailboxGrant",
+		"operation": "getConfig",
+		"route": "GET /emails/grants/config",
+		"handler": "GetMailboxGrantConfig"
+	},
+	"GET /emails/grants/migration": {
+		"resource": "mailboxGrant",
+		"operation": "getSignInMigration",
+		"route": "GET /emails/grants/migration",
+		"handler": "GetSigninMigration"
+	},
+	"POST /emails/grants/google/start": {
+		"resource": "mailboxGrant",
+		"operation": "startGoogle",
+		"route": "POST /emails/grants/google/start",
+		"handler": "StartGoogleMailboxGrant"
+	},
+	"POST /emails/grants/google/finish": {
+		"resource": "mailboxGrant",
+		"operation": "finishGoogle",
+		"route": "POST /emails/grants/google/finish",
+		"handler": "FinishGoogleMailboxGrant"
+	},
+	"POST /emails/grants/microsoft/consent-links": {
+		"resource": "mailboxGrant",
+		"operation": "createMicrosoftConsentLink",
+		"route": "POST /emails/grants/microsoft/consent-links",
+		"handler": "CreateMicrosoftConsentLink"
+	},
+	"POST /emails/imports": {
+		"resource": "mailboxImport",
+		"operation": "create",
+		"route": "POST /emails/imports",
+		"handler": "CreateMailboxImport"
+	},
+	"POST /emails/imports/preview": {
+		"resource": "mailboxImport",
+		"operation": "preview",
+		"route": "POST /emails/imports/preview",
+		"handler": "PreviewMailboxImport"
+	},
+	"GET /emails/imports/{}": {
+		"resource": "mailboxImport",
+		"operation": "get",
+		"route": "GET /emails/imports/{}",
+		"handler": "GetMailboxImport"
+	},
+	"POST /emails/imports/{}/cancel": {
+		"resource": "mailboxImport",
+		"operation": "cancel",
+		"route": "POST /emails/imports/{}/cancel",
+		"handler": "CancelMailboxImport"
+	},
+	"POST /emails/imports/{}/dismiss": {
+		"resource": "mailboxImport",
+		"operation": "dismiss",
+		"route": "POST /emails/imports/{}/dismiss",
+		"handler": "DismissMailboxImport"
+	},
+	"POST /emails/imports/{}/retry": {
+		"resource": "mailboxImport",
+		"operation": "retry",
+		"route": "POST /emails/imports/{}/retry",
+		"handler": "RetryMailboxImport"
+	},
+	"PATCH /emails/imports/{}/rows/{}": {
+		"resource": "mailboxImport",
+		"operation": "fixRow",
+		"route": "PATCH /emails/imports/{}/rows/{}",
+		"handler": "FixMailboxImportRow"
+	},
+	"GET /emails/vendors/catalog": {
+		"resource": "mailboxImport",
+		"operation": "getVendorCatalog",
+		"route": "GET /emails/vendors/catalog",
+		"handler": "ListMailboxVendorCatalog"
+	},
+	"POST /emails/vendors": {
+		"resource": "mailboxImport",
+		"operation": "createVendorConnection",
+		"route": "POST /emails/vendors",
+		"handler": "CreateMailboxVendor"
+	},
+	"PATCH /emails/vendors/{}": {
+		"resource": "mailboxImport",
+		"operation": "updateVendorConnection",
+		"route": "PATCH /emails/vendors/{}",
+		"handler": "UpdateMailboxVendor"
+	},
+	"DELETE /emails/vendors/{}": {
+		"resource": "mailboxImport",
+		"operation": "deleteVendorConnection",
+		"route": "DELETE /emails/vendors/{}",
+		"handler": "DeleteMailboxVendor"
+	},
+	"PUT /emails/vendors/{}/auto-add": {
+		"resource": "mailboxImport",
+		"operation": "setVendorAutoAdd",
+		"route": "PUT /emails/vendors/{}/auto-add",
+		"handler": "SetMailboxVendorAutoAdd"
+	},
+	"GET /emails/vendors/{}/reconnect": {
+		"resource": "mailboxImport",
+		"operation": "getVendorReconnectStatus",
+		"route": "GET /emails/vendors/{}/reconnect",
+		"handler": "MailboxVendorReconnectStatus"
+	},
+	"POST /emails/vendors/{}/reconnect": {
+		"resource": "mailboxImport",
+		"operation": "reconnectVendorMailboxes",
+		"route": "POST /emails/vendors/{}/reconnect",
+		"handler": "ReconnectMailboxVendorMailboxes"
+	},
+	"POST /emails/vendors/graphkit/link/prepare": {
+		"resource": "mailboxImport",
+		"operation": "prepareGraphKitLink",
+		"route": "POST /emails/vendors/graphkit/link/prepare",
+		"handler": "PrepareGraphKitVendorLink"
+	},
+	"POST /emails/vendors/graphkit/link/complete": {
+		"resource": "mailboxImport",
+		"operation": "completeGraphKitLink",
+		"route": "POST /emails/vendors/graphkit/link/complete",
+		"handler": "CompleteGraphKitVendorLink"
+	},
+	"GET /graphkit/connection": {
+		"resource": "workspace",
+		"operation": "getGraphKitConnection",
+		"route": "GET /graphkit/connection",
+		"handler": "GraphKitConnection"
+	},
+	"GET /organization/members": {
+		"resource": "workspaceMember",
+		"operation": "getAll",
+		"route": "GET /organization/members",
+		"handler": "GetMembers"
+	},
+	"POST /organization/members/invite": {
+		"resource": "workspaceMember",
+		"operation": "invite",
+		"route": "POST /organization/members/invite",
+		"handler": "InviteMember"
+	},
+	"PATCH /organization/members/{}": {
+		"resource": "workspaceMember",
+		"operation": "update",
+		"route": "PATCH /organization/members/{}",
+		"handler": "UpdateMemberRole"
+	},
+	"DELETE /organization/members/{}": {
+		"resource": "workspaceMember",
+		"operation": "remove",
+		"route": "DELETE /organization/members/{}",
+		"handler": "RemoveMember"
+	},
+	"GET /organization/members/{}/access": {
+		"resource": "workspaceMember",
+		"operation": "getAccess",
+		"route": "GET /organization/members/{}/access",
+		"handler": "GetMemberAccess"
+	},
+	"PUT /organization/members/{}/access": {
+		"resource": "workspaceMember",
+		"operation": "setAccess",
+		"route": "PUT /organization/members/{}/access",
+		"handler": "SetMemberAccess"
+	},
+	"GET /organization/access/suggested-senders": {
+		"resource": "workspaceMember",
+		"operation": "getSuggestedSenders",
+		"route": "GET /organization/access/suggested-senders",
+		"handler": "SuggestAccessSenders"
+	},
+	"GET /organization/roles": {
+		"resource": "workspaceRole",
+		"operation": "getAll",
+		"route": "GET /organization/roles",
+		"handler": "ListOrganizationRoles"
+	},
+	"POST /organization/roles": {
+		"resource": "workspaceRole",
+		"operation": "create",
+		"route": "POST /organization/roles",
+		"handler": "CreateOrganizationRole"
+	},
+	"PATCH /organization/roles/{}": {
+		"resource": "workspaceRole",
+		"operation": "update",
+		"route": "PATCH /organization/roles/{}",
+		"handler": "UpdateOrganizationRole"
+	},
+	"DELETE /organization/roles/{}": {
+		"resource": "workspaceRole",
+		"operation": "delete",
+		"route": "DELETE /organization/roles/{}",
+		"handler": "DeleteOrganizationRole"
+	},
+	"GET /organization/invitations": {
+		"resource": "workspaceInvitation",
+		"operation": "getAll",
+		"route": "GET /organization/invitations",
+		"handler": "GetPendingInvitations"
+	},
+	"DELETE /organization/invitations/{}": {
+		"resource": "workspaceInvitation",
+		"operation": "cancel",
+		"route": "DELETE /organization/invitations/{}",
+		"handler": "CancelInvitation"
+	},
+	"GET /organization/invitations/{}/link": {
+		"resource": "workspaceInvitation",
+		"operation": "getLink",
+		"route": "GET /organization/invitations/{}/link",
+		"handler": "GetInvitationLink"
+	},
+	"PATCH /outreach/settings/merge": {
+		"resource": "outreach",
+		"operation": "mergeSettings",
+		"route": "PATCH /outreach/settings/merge",
+		"handler": "UpdateOutreachSettings"
+	},
+	"GET /unibox/waiting-on-me": {
+		"resource": "unibox",
+		"operation": "getWaitingOnMe",
+		"route": "GET /unibox/waiting-on-me",
+		"handler": "GetUniboxWaitingOnMe"
 	}
 }

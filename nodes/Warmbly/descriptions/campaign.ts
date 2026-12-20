@@ -16,6 +16,24 @@ export const campaignOperations: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Bulk Delete',
+				value: 'bulkDelete',
+				action: 'Delete many campaigns',
+				description: 'Delete many campaigns',
+			},
+			{
+				name: 'Bulk Start',
+				value: 'bulkStart',
+				action: 'Start many campaigns',
+				description: 'Start many campaigns',
+			},
+			{
+				name: 'Bulk Stop',
+				value: 'bulkStop',
+				action: 'Stop many campaigns',
+				description: 'Stop many campaigns',
+			},
+			{
 				name: 'Copy to Workspaces',
 				value: 'copyToWorkspaces',
 				action: 'Copy a campaign to other workspaces',
@@ -232,6 +250,159 @@ export const campaignOperations: INodeProperties[] = [
 ];
 
 export const campaignFields: INodeProperties[] = [
+	{
+		displayName: 'Campaign IDs',
+		name: 'campaign_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaigns to delete, comma-separated. One already gone reports not_found in its row.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkDelete',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkDelete',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Acknowledge List Risk',
+				name: 'acknowledge_list_risk',
+				type: 'boolean',
+				default: false,
+				description: 'Accepted for symmetry with Bulk Start; deleting does not check list risk',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign IDs',
+		name: 'campaign_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaigns to start, comma-separated. Each one runs the same checks as Start and reports its own result.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkStart',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkStart',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Acknowledge List Risk',
+				name: 'acknowledge_list_risk',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to start campaigns past the bounce-risk check after reviewing the projected risk',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign IDs',
+		name: 'campaign_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaigns to stop, comma-separated. Each one reports its own result.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkStop',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkStop',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Acknowledge List Risk',
+				name: 'acknowledge_list_risk',
+				type: 'boolean',
+				default: false,
+				description: 'Accepted for symmetry with Bulk Start; stopping does not check list risk',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
 	{
 		displayName: 'Campaign ID',
 		name: 'id',

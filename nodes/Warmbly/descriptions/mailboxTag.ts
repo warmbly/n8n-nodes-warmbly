@@ -81,6 +81,13 @@ export const mailboxTagFields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Clear On Reply',
+				name: 'clear_on_reply',
+				type: 'boolean',
+				default: false,
+				description: 'Only conversation labels (Contact Category) use this setting; mailbox tags ignore it',
+			},
+			{
 				displayName: 'Color',
 				name: 'color',
 				type: 'color',
@@ -234,6 +241,13 @@ export const mailboxTagFields: INodeProperties[] = [
 			},
 		},
 		options: [
+			{
+				displayName: 'Clear On Reply',
+				name: 'clear_on_reply',
+				type: 'boolean',
+				default: false,
+				description: 'Only conversation labels (Contact Category) use this setting; mailbox tags ignore it',
+			},
 			{
 				displayName: 'Color',
 				name: 'color',

@@ -123,6 +123,12 @@ export const uniboxOperations: INodeProperties[] = [
 				description: 'Get unread count',
 			},
 			{
+				name: 'Get Waiting on Me',
+				value: 'getWaitingOnMe',
+				action: 'Get many threads waiting on a reply from you',
+				description: 'Get many threads waiting on a reply from you',
+			},
+			{
 				name: 'Mark Seen',
 				value: 'markSeen',
 				action: 'Mark messages seen',
@@ -577,6 +583,32 @@ export const uniboxFields: INodeProperties[] = [
 					'unibox',
 				],
 				operation: [
+					'getAgentDrafts',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Thread ID',
+				name: 'thread_id',
+				type: 'string',
+				default: '',
+				description: 'Only the pending drafts of this thread',
+			},
+		],
+	},
+	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
 					'getComposeCandidates',
 				],
 			},
@@ -657,8 +689,9 @@ export const uniboxFields: INodeProperties[] = [
 			{
 				displayName: 'Agent Drafts',
 				name: 'agent_drafts',
-				type: 'string',
-				default: '',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to return only threads with a pending agent draft',
 			},
 			{
 				displayName: 'Automated',
@@ -675,11 +708,25 @@ export const uniboxFields: INodeProperties[] = [
 				description: '`true` returns only threads whose latest message was sent by you.',
 			},
 			{
+				displayName: 'Campaign ID',
+				name: 'campaign_id',
+				type: 'string',
+				default: '',
+				description: 'Only conversations tied to one of this campaign\'s sends: the sent copy, a reply naming it, and anything threaded with either. A malformed id returns `400` (`invalid_filter`); a campaign outside the workspace returns `404`.',
+			},
+			{
 				displayName: 'Category IDs',
 				name: 'category_ids',
 				type: 'string',
 				default: '',
 				description: 'Comma-separated conversation-label UUIDs. A thread matches if it carries any of them.',
+			},
+			{
+				displayName: 'Contact ID',
+				name: 'contact_id',
+				type: 'string',
+				default: '',
+				description: 'Only conversations tied to a campaign send to this contact, plus mail from or to the contact\'s address. With `campaign_id`, only that campaign\'s conversations with the contact, without the address match. A malformed id returns `400` (`invalid_filter`); a contact outside the workspace returns `404`.',
 			},
 			{
 				displayName: 'Direction',
@@ -762,6 +809,23 @@ export const uniboxFields: INodeProperties[] = [
 				description: '`true` puts archived conversations back into the result, which is what the All mail view does. Ignored when `folder` is set.',
 			},
 			{
+				displayName: 'Read State',
+				name: 'read_state',
+				type: 'options',
+				options: [
+					{
+						name: 'Read',
+						value: 'read',
+					},
+					{
+						name: 'Unread',
+						value: 'unread',
+					},
+				],
+				default: 'read',
+				description: 'Unread conversations have an unread matching message. Read conversations have none. Omit for both.',
+			},
+			{
 				displayName: 'Since',
 				name: 'since',
 				type: 'string',
@@ -776,6 +840,23 @@ export const uniboxFields: INodeProperties[] = [
 				description: '`true` returns only snoozed threads. Omit to exclude snoozed threads.',
 			},
 			{
+				displayName: 'Sort',
+				name: 'sort',
+				type: 'options',
+				options: [
+					{
+						name: 'Newest',
+						value: 'newest',
+					},
+					{
+						name: 'Oldest',
+						value: 'oldest',
+					},
+				],
+				default: 'newest',
+				description: 'Order conversations by their latest matching message. Keep the order and filters unchanged while paging.',
+			},
+			{
 				displayName: 'Subject',
 				name: 'subject',
 				type: 'string',
@@ -787,12 +868,14 @@ export const uniboxFields: INodeProperties[] = [
 				name: 'tag_ids',
 				type: 'string',
 				default: '',
+				description: 'Comma-separated mailbox tag IDs. A thread matches if it landed in a mailbox carrying any of them.',
 			},
 			{
 				displayName: 'Uncategorized',
 				name: 'uncategorized',
-				type: 'string',
-				default: '',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to return only threads that carry no conversation label',
 			},
 			{
 				displayName: 'Unseen',
@@ -807,6 +890,13 @@ export const uniboxFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'Upper bound on date, `YYYY-MM-DD`.',
+			},
+			{
+				displayName: 'Waiting On Me',
+				name: 'waiting_on_me',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to return only threads where the last message came from outside the workspace. Use Get Waiting on Me to have the server refuse rather than ignore this filter.',
 			},
 		],
 	},
@@ -1019,6 +1109,277 @@ export const uniboxFields: INodeProperties[] = [
 				default: '',
 				description: 'Optional mailbox UUID to count unread for a single mailbox.',
 				placeholder: 'name@email.com',
+			},
+		],
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
+					'getWaitingOnMe',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: {
+			minValue: 1,
+		},
+		default: 50,
+		description: 'Max number of results to return',
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
+					'getWaitingOnMe',
+				],
+				returnAll: [
+					false,
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
+					'getWaitingOnMe',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Address',
+				name: 'address',
+				type: 'string',
+				default: '',
+				description: 'Conversations with this address in either direction: messages from it or sent to it (substring of the From or To entries).',
+			},
+			{
+				displayName: 'Agent Drafts',
+				name: 'agent_drafts',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to return only threads with a pending agent draft',
+			},
+			{
+				displayName: 'Automated',
+				name: 'automated',
+				type: 'boolean',
+				default: false,
+				description: '`true` returns only conversations no person wrote in (security alerts, notifications, bounces, auto-replies), as judged by automatic inbox tagging. `false` leaves them out, which is how the dashboard\'s Inbox reads. Omit for both.',
+			},
+			{
+				displayName: 'Awaiting Reply',
+				name: 'awaiting_reply',
+				type: 'boolean',
+				default: false,
+				description: '`true` returns only threads whose latest message was sent by you.',
+			},
+			{
+				displayName: 'Campaign ID',
+				name: 'campaign_id',
+				type: 'string',
+				default: '',
+				description: 'Only conversations tied to one of this campaign\'s sends: the sent copy, a reply naming it, and anything threaded with either. A malformed id returns `400` (`invalid_filter`); a campaign outside the workspace returns `404`.',
+			},
+			{
+				displayName: 'Category IDs',
+				name: 'category_ids',
+				type: 'string',
+				default: '',
+				description: 'Comma-separated conversation-label UUIDs. A thread matches if it carries any of them.',
+			},
+			{
+				displayName: 'Contact ID',
+				name: 'contact_id',
+				type: 'string',
+				default: '',
+				description: 'Only conversations tied to a campaign send to this contact, plus mail from or to the contact\'s address. With `campaign_id`, only that campaign\'s conversations with the contact, without the address match. A malformed id returns `400` (`invalid_filter`); a contact outside the workspace returns `404`.',
+			},
+			{
+				displayName: 'Direction',
+				name: 'direction',
+				type: 'options',
+				options: [
+					{
+						name: 'Received',
+						value: 'received',
+					},
+					{
+						name: 'Sent',
+						value: 'sent',
+					},
+				],
+				default: 'sent',
+				description: '`sent` returns only messages from one of your mailboxes, `received` only the rest. Omit for both.',
+			},
+			{
+				displayName: 'Email ID',
+				name: 'email_id',
+				type: 'string',
+				default: '',
+				description: 'Restrict to a single mailbox by UUID.',
+				placeholder: 'name@email.com',
+			},
+			{
+				displayName: 'Email IDs',
+				name: 'email_ids',
+				type: 'string',
+				default: '',
+				description: 'Comma-separated mailbox UUIDs. A thread matches if it landed in any of them.',
+				placeholder: 'name@email.com',
+			},
+			{
+				displayName: 'Folder',
+				name: 'folder',
+				type: 'options',
+				options: [
+					{
+						name: 'Archive',
+						value: 'archive',
+					},
+					{
+						name: 'Drafts',
+						value: 'drafts',
+					},
+					{
+						name: 'Inbox',
+						value: 'inbox',
+					},
+					{
+						name: 'Sent',
+						value: 'sent',
+					},
+					{
+						name: 'Spam',
+						value: 'spam',
+					},
+					{
+						name: 'Trash',
+						value: 'trash',
+					},
+				],
+				default: 'inbox',
+				description: 'Canonical folder scope. Omit for every working folder: `spam`, `trash` and `archive` stay out.',
+			},
+			{
+				displayName: 'From',
+				name: 'from',
+				type: 'string',
+				default: '',
+				description: 'Filter by sender address (substring).',
+			},
+			{
+				displayName: 'Include Archived',
+				name: 'include_archived',
+				type: 'boolean',
+				default: false,
+				description: '`true` puts archived conversations back into the result, which is what the All mail view does. Ignored when `folder` is set.',
+			},
+			{
+				displayName: 'Read State',
+				name: 'read_state',
+				type: 'options',
+				options: [
+					{
+						name: 'Read',
+						value: 'read',
+					},
+					{
+						name: 'Unread',
+						value: 'unread',
+					},
+				],
+				default: 'read',
+				description: 'Unread conversations have an unread matching message. Read conversations have none. Omit for both.',
+			},
+			{
+				displayName: 'Since',
+				name: 'since',
+				type: 'string',
+				default: '',
+				description: 'Lower bound on date, `YYYY-MM-DD`.',
+			},
+			{
+				displayName: 'Snoozed',
+				name: 'snoozed',
+				type: 'string',
+				default: '',
+				description: '`true` returns only snoozed threads. Omit to exclude snoozed threads.',
+			},
+			{
+				displayName: 'Sort',
+				name: 'sort',
+				type: 'options',
+				options: [
+					{
+						name: 'Newest',
+						value: 'newest',
+					},
+					{
+						name: 'Oldest',
+						value: 'oldest',
+					},
+				],
+				default: 'newest',
+				description: 'Order conversations by their latest matching message. Keep the order and filters unchanged while paging.',
+			},
+			{
+				displayName: 'Subject',
+				name: 'subject',
+				type: 'string',
+				default: '',
+				description: 'Filter by subject (substring).',
+			},
+			{
+				displayName: 'Tag IDs',
+				name: 'tag_ids',
+				type: 'string',
+				default: '',
+				description: 'Comma-separated mailbox tag IDs. A thread matches if it landed in a mailbox carrying any of them.',
+			},
+			{
+				displayName: 'Uncategorized',
+				name: 'uncategorized',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to return only threads that carry no conversation label',
+			},
+			{
+				displayName: 'Unseen',
+				name: 'unseen',
+				type: 'boolean',
+				default: false,
+				description: '`true` returns only threads with unread messages.',
+			},
+			{
+				displayName: 'Until',
+				name: 'until',
+				type: 'string',
+				default: '',
+				description: 'Upper bound on date, `YYYY-MM-DD`.',
 			},
 		],
 	},
@@ -1465,6 +1826,24 @@ export const uniboxFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Category IDs',
+		name: 'category_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The full set of conversation label IDs the thread should carry, comma-separated. Leave empty to clear every label.',
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
+					'setThreadLabels',
+				],
+			},
+		},
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'collection',
@@ -1481,13 +1860,6 @@ export const uniboxFields: INodeProperties[] = [
 			},
 		},
 		options: [
-			{
-				displayName: 'Category IDs',
-				name: 'category_ids',
-				type: 'string',
-				default: '',
-				description: 'Full desired set of category UUIDs. An empty array clears all labels. Comma-separated list.',
-			},
 			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',

@@ -34,6 +34,12 @@ export const mailboxOperations: INodeProperties[] = [
 				description: 'Tag many mailboxes',
 			},
 			{
+				name: 'Bulk Update',
+				value: 'bulkUpdate',
+				action: 'Apply the same update to many mailboxes',
+				description: 'Apply the same update to many mailboxes',
+			},
+			{
 				name: 'Bulk Warmup',
 				value: 'bulkWarmup',
 				action: 'Bulk Warmup mailbox',
@@ -127,6 +133,12 @@ export const mailboxOperations: INodeProperties[] = [
 				value: 'getSendIdentity',
 				action: 'Get Send Identity mailbox',
 				description: 'Get Send Identity mailbox',
+			},
+			{
+				name: 'Get Sign-In',
+				value: 'getSignIn',
+				action: 'Get how a mailbox signs in',
+				description: 'Get how a mailbox signs in',
 			},
 			{
 				name: 'Get Sync Status',
@@ -433,6 +445,57 @@ export const mailboxFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'Comma-separated list.',
+			},
+		],
+	},
+	{
+		displayName: 'Mailbox IDs',
+		name: 'email_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The mailboxes to update, comma-separated',
+		displayOptions: {
+			show: {
+				resource: [
+					'mailbox',
+				],
+				operation: [
+					'bulkUpdate',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'mailbox',
+				],
+				operation: [
+					'bulkUpdate',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Changes',
+				name: 'changes',
+				type: 'json',
+				default: '',
+				description: 'The same fields Mailbox → Update takes, as a JSON object, applied to every listed mailbox. Values are set, not added, so a retry converges.',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
 			},
 		],
 	},
@@ -1065,6 +1128,24 @@ export const mailboxFields: INodeProperties[] = [
 				],
 				operation: [
 					'getSendIdentity',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Mailbox ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The mailbox',
+		displayOptions: {
+			show: {
+				resource: [
+					'mailbox',
+				],
+				operation: [
+					'getSignIn',
 				],
 			},
 		},

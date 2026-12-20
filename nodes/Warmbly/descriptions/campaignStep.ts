@@ -16,6 +16,12 @@ export const campaignStepOperations: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Append',
+				value: 'append',
+				action: 'Append a step to the end of a campaign sequence',
+				description: 'Append a step to the end of a campaign sequence',
+			},
+			{
 				name: 'Create',
 				value: 'create',
 				action: 'Create a step',
@@ -57,13 +63,14 @@ export const campaignStepFields: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		required: true,
+		description: 'The campaign whose sequence gets the new step',
 		displayOptions: {
 			show: {
 				resource: [
 					'campaignStep',
 				],
 				operation: [
-					'create',
+					'append',
 				],
 			},
 		},
@@ -80,7 +87,7 @@ export const campaignStepFields: INodeProperties[] = [
 					'campaignStep',
 				],
 				operation: [
-					'create',
+					'append',
 				],
 			},
 		},
@@ -97,6 +104,7 @@ export const campaignStepFields: INodeProperties[] = [
 				name: 'body_code',
 				type: 'boolean',
 				default: false,
+				description: 'Whether to treat the HTML body as raw code',
 			},
 			{
 				displayName: 'Body HTML',
@@ -117,6 +125,7 @@ export const campaignStepFields: INodeProperties[] = [
 				name: 'body_sync',
 				type: 'boolean',
 				default: false,
+				description: 'Whether the plain-text body follows the HTML body',
 			},
 			{
 				displayName: 'Conditions',
@@ -158,6 +167,149 @@ export const campaignStepFields: INodeProperties[] = [
 				name: 'name',
 				type: 'string',
 				default: '',
+				description: 'The step name shown in the sequence',
+			},
+			{
+				displayName: 'Subject',
+				name: 'subject',
+				type: 'string',
+				default: '',
+				description: 'Subject line',
+			},
+			{
+				displayName: 'Thread Reply',
+				name: 'thread_reply',
+				type: 'boolean',
+				default: false,
+				description: 'ThreadReply toggles reply-in-thread for this step.',
+			},
+			{
+				displayName: 'Wait After',
+				name: 'wait_after',
+				type: 'number',
+				default: 0,
+				description: 'Days to wait before this step, counted from the contact\'s previous step (0 to 60). Spacing belongs to the target step; there is no standalone wait node for email steps.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign whose sequence gets the new step',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignStep',
+				],
+				operation: [
+					'create',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignStep',
+				],
+				operation: [
+					'create',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Action',
+				name: 'action',
+				type: 'json',
+				default: '',
+				description: 'Typed config for non-email nodes; type is the switch (wait, add_tag, remove_tag, unsubscribe, notify, create_task, create_deal, move_deal_stage, run_automation, end). Provide as JSON.',
+			},
+			{
+				displayName: 'Body Code',
+				name: 'body_code',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to treat the HTML body as raw code',
+			},
+			{
+				displayName: 'Body HTML',
+				name: 'body_html',
+				type: 'string',
+				default: '',
+				description: 'HTML body',
+			},
+			{
+				displayName: 'Body Plain',
+				name: 'body_plain',
+				type: 'string',
+				default: '',
+				description: 'Plain text body',
+			},
+			{
+				displayName: 'Body Sync',
+				name: 'body_sync',
+				type: 'boolean',
+				default: false,
+				description: 'Whether the plain-text body follows the HTML body',
+			},
+			{
+				displayName: 'Conditions',
+				name: 'conditions',
+				type: 'json',
+				default: '',
+				description: 'Conditions, when non-nil, replaces the step\'s branching tree. Send `{}` (or an object with an empty `branches` array) to clear branching, which ends the contact\'s flow at this step. Provide as JSON.',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+			{
+				displayName: 'Kind',
+				name: 'kind',
+				type: 'options',
+				options: [
+					{
+						name: 'Action',
+						value: 'action',
+					},
+					{
+						name: 'Email',
+						value: 'email',
+					},
+					{
+						name: 'Wait',
+						value: 'wait',
+					},
+				],
+				default: 'email',
+				description: 'Kind / Action, when non-nil, switch the node between email and action/wait.',
+			},
+			{
+				displayName: 'Link to Previous Step',
+				name: 'link',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to connect the new step after the last step of the sequence. Off adds it as a separate branch. Use Append to always link it.',
+			},
+			{
+				displayName: 'Name',
+				name: 'name',
+				type: 'string',
+				default: '',
+				description: 'The step name shown in the sequence',
 			},
 			{
 				displayName: 'Subject',

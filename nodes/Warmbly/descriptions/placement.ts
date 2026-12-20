@@ -46,6 +46,32 @@ export const placementOperations: INodeProperties[] = [
 
 export const placementFields: INodeProperties[] = [
 	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'placement',
+				],
+				operation: [
+					'getOverview',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Sender Account ID',
+				name: 'sender_account_id',
+				type: 'string',
+				default: '',
+				description: 'Check managed test availability for this sending mailbox',
+			},
+		],
+	},
+	{
 		displayName: 'ID',
 		name: 'id',
 		type: 'string',

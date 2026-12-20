@@ -219,6 +219,11 @@ export const webhookEvents: INodePropertyOptions[] = [
 		description: 'A person (not an auto-reply) answered a campaign email or an email sent from the inbox.',
 	},
 	{
+		name: 'Inbox: Thread Archived',
+		value: 'thread.archived',
+		description: 'A conversation was archived in Unibox or a connected mailbox.',
+	},
+	{
 		name: 'Mailbox: Connected',
 		value: 'email_account.connected',
 		description: 'A mailbox was connected.',

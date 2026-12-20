@@ -160,6 +160,13 @@ export const placementTestFields: INodeProperties[] = [
 				description: 'Only seeds at these provider families, as the overview\'s panels[].families[].family lists them. The way to narrow a test on the instance and cloud panels, whose addresses are masked. Comma-separated list.',
 			},
 			{
+				displayName: 'Gap Minutes',
+				name: 'gap_minutes',
+				type: 'number',
+				default: 0,
+				description: 'Minutes between spaced managed copies before the 20–60 second delay (5 to 60, default 10)',
+			},
+			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
 				type: 'string',
@@ -216,7 +223,7 @@ export const placementTestFields: INodeProperties[] = [
 					},
 				],
 				default: 'instance',
-				description: 'instance, workspace or cloud',
+				description: 'instance, workspace, cloud or managed (four real sends per selected provider using the reviewed --subject and --text)',
 			},
 			{
 				displayName: 'Seed IDs',

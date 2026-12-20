@@ -81,6 +81,13 @@ export const contactCategoryFields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Clear On Reply',
+				name: 'clear_on_reply',
+				type: 'boolean',
+				default: false,
+				description: 'Whether a reply to the conversation removes this label, as it does for task labels such as Needs Reply. Leave unset to follow the label title.',
+			},
+			{
 				displayName: 'Color',
 				name: 'color',
 				type: 'color',
@@ -234,6 +241,13 @@ export const contactCategoryFields: INodeProperties[] = [
 			},
 		},
 		options: [
+			{
+				displayName: 'Clear On Reply',
+				name: 'clear_on_reply',
+				type: 'boolean',
+				default: false,
+				description: 'Whether a reply to the conversation removes this label, as it does for task labels such as Needs Reply',
+			},
 			{
 				displayName: 'Color',
 				name: 'color',
