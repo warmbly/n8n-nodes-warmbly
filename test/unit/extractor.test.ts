@@ -143,20 +143,50 @@ describe('go-source extractor', () => {
 		`);
 		expect(result).toEqual([['protected', 'secrets'], ['protected']]);
 	});
-	it('finds a body bound with a binding argument', () => {
+	it('finds a body bound with a binding argument or a strict decoder', () => {
 		const result = run(`
 			import { bodyBindCall } from ${JSON.stringify(LIB)};
 			console.log(JSON.stringify([
 				bodyBindCall('if err := c.ShouldBindJSON(&in); err != nil {'),
 				bodyBindCall('if err := c.ShouldBindBodyWith(&req, binding.JSON); err != nil {'),
 				bodyBindCall('_ = c.ShouldBindQuery(&q)'),
+				bodyBindCall('if err := errx.DecodeStrictJSON(c.Request.Body, &req, "Only thread_id is accepted."); err != nil {'),
+				bodyBindCall('if err := errx.DecodeStrictJSON(bytes.NewReader(raw), &out, "hint"); err != nil {'),
 			]));
 		`);
 		expect(result).toEqual([
 			['ShouldBindJSON(&in)', 'in'],
 			['ShouldBindBodyWith(&req, binding.JSON)', 'req'],
 			null,
+			['DecodeStrictJSON(c.Request.Body, &req,', 'req'],
+			null,
 		]);
+	});
+
+	it('reads query parameters named in a loop table', () => {
+		const handler = [
+			'\tfor _, f := range []struct {',
+			'\t\tname string',
+			'\t\tdst  **uuid.UUID',
+			'\t}{{"campaign_id", &params.CampaignID}, {"contact_id", &params.ContactID}} {',
+			'\t\traw := strings.TrimSpace(c.Query(f.name))',
+			'\t}',
+		].join('\n');
+		const unrelated = [
+			'\tfor _, r := range []struct {',
+			'\t\tlabel string',
+			'\t}{{"not_a_query"}} {',
+			'\t\tlog.Println(r.label)',
+			'\t}',
+		].join('\n');
+		const result = run(`
+			import { loopQueryNames } from ${JSON.stringify(LIB)};
+			console.log(JSON.stringify([
+				loopQueryNames(${JSON.stringify(handler)}),
+				loopQueryNames(${JSON.stringify(unrelated)}),
+			]));
+		`);
+		expect(result).toEqual([['campaign_id', 'contact_id'], []]);
 	});
 
 	it('indexes a handler factory that returns the handler', () => {

@@ -29,6 +29,7 @@ import {
 	indexInterfaceMethods,
 	indexStringTypes,
 	indexStructs,
+	loopQueryNames,
 	groupMiddleware,
 	groupsUsing,
 	helperArgumentReads,
@@ -268,6 +269,7 @@ function queryParams(body) {
 	for (const re of QUERY_RES) {
 		for (const m of body.matchAll(re)) names.add(m[1]);
 	}
+	for (const name of loopQueryNames(body)) names.add(name);
 	const arrays = new Set([...body.matchAll(/c\.QueryArray\("([^"]+)"\)/g)].map((m) => m[1]));
 	return [...names].map((name) => ({ name, array: arrays.has(name) }));
 }

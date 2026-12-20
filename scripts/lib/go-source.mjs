@@ -468,11 +468,16 @@ export function groupsUsing(middleware, name) {
  * The first JSON body binding in a handler: `[call, variable]`, or null.
  * Covers the one-argument binders (`c.ShouldBindJSON(&in)`) and the ones that
  * take a binding too (`c.ShouldBindBodyWith(&req, binding.JSON)`, used when the
- * body is read twice).
+ * body is read twice), and the strict decoder that rejects unknown fields
+ * (`errx.DecodeStrictJSON(c.Request.Body, &req, "hint")`).
  */
 export function bodyBindCall(body) {
 	const m = /(?:ShouldBindJSON|BindJSON|ShouldBindBodyWith|ShouldBindWith|ShouldBind)\(&(\w+)\s*(?:\)|,[^)]*\))/.exec(body);
-	return m ? [m[0], m[1]] : null;
+	if (m) return [m[0], m[1]];
+	// A strict decoder that rejects unknown fields still binds a typed body:
+	// `errx.DecodeStrictJSON(c.Request.Body, &req, "hint")`.
+	const strict = /DecodeStrictJSON\(\s*c\.Request\.Body\s*,\s*&(\w+)\s*,/.exec(body);
+	return strict ? [strict[0], strict[1]] : null;
 }
 
 /**
@@ -540,4 +545,26 @@ export function helperArgumentReads(body, helpers) {
 		}
 	}
 	return extra;
+}
+
+/**
+ * Query parameters a handler reads in a loop over a literal table of names:
+ *
+ *   for _, f := range []struct {
+ *       name string
+ *       dst  **uuid.UUID
+ *   }{{"campaign_id", &params.CampaignID}, {"contact_id", &params.ContactID}} {
+ *       raw := strings.TrimSpace(c.Query(f.name))
+ *
+ * The read names a struct field, not a string, so the usual `c.Query("…")`
+ * readers miss it. Returns the names from the table's first column.
+ */
+export function loopQueryNames(body) {
+	const out = [];
+	const loops = body.matchAll(/for _, (\w+) := range \[\]struct \{[\s\S]*?\n\s*\}\{([\s\S]*?)\} \{\n/g);
+	for (const [, variable, table] of loops) {
+		if (!new RegExp(`c\\.(?:Query|DefaultQuery|GetQuery)\\(${variable}\\.\\w+[,)]`).test(body)) continue;
+		for (const [, name] of table.matchAll(/\{"([^"]+)"/g)) if (!out.includes(name)) out.push(name);
+	}
+	return out;
 }
