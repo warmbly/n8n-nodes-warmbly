@@ -16,6 +16,12 @@ export const workspaceOperations: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Get GraphKit Connection',
+				value: 'getGraphKitConnection',
+				action: 'Get the GraphKit connection start link and your access',
+				description: 'Get the GraphKit connection start link and your access',
+			},
+			{
 				name: 'Get Identity',
 				value: 'getIdentity',
 				action: 'Get the caller identity',

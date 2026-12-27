@@ -72,6 +72,13 @@ describe('API coverage', () => {
 describe('node descriptions', () => {
 	const resourceValues = new Set(resourceProperty.options?.map((o) => (o as { value: string }).value));
 
+	it('names no field resource or operation, which n8n keeps for its own selectors', () => {
+		const clashing = fieldProperties
+			.filter((property) => ['resource', 'operation'].includes(property.name))
+			.map((property) => `${property.displayName} on ${JSON.stringify(property.displayOptions?.show)}`);
+		expect(clashing).toEqual([]);
+	});
+
 	it('lists every resource in the dropdown', () => {
 		const missing = Object.keys(RESOURCE_OPERATIONS).filter((r) => !resourceValues.has(r));
 		expect(missing).toEqual([]);

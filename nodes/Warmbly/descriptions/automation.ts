@@ -315,6 +315,13 @@ export const automationFields: INodeProperties[] = [
 				description: 'Sample event payload to evaluate the flow against.',
 			},
 			{
+				displayName: 'Expected Updated At',
+				name: 'expected_updated_at',
+				type: 'string',
+				default: '',
+				description: 'The automation\'s updated_at exactly as last read. The test runs only if the automation has not changed since.',
+			},
+			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
 				type: 'string',
@@ -326,7 +333,7 @@ export const automationFields: INodeProperties[] = [
 				name: 'skip_node_ids',
 				type: 'string',
 				default: '',
-				description: 'Comma-separated list.',
+				description: 'Optional. Action nodes switched off for this test. Each is recorded as skipped in the trace and never previewed or run. Comma-separated list.',
 			},
 		],
 	},

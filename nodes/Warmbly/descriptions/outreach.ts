@@ -22,6 +22,12 @@ export const outreachOperations: INodeProperties[] = [
 				description: 'Get outreach settings',
 			},
 			{
+				name: 'Merge Settings',
+				value: 'mergeSettings',
+				action: 'Merge changes into the workspace outreach settings',
+				description: 'Merge changes into the workspace outreach settings',
+			},
+			{
 				name: 'Update Settings',
 				value: 'update',
 				action: 'Update outreach settings',
@@ -39,7 +45,51 @@ export const outreachFields: INodeProperties[] = [
 		type: 'json',
 		default: '',
 		required: true,
-		description: 'Advanced outreach overrides for a campaign.',
+		description: 'The settings blocks to change, as a JSON object. Blocks and keys you leave out keep their current values. Servers that cannot merge refuse this operation instead of replacing the settings.',
+		displayOptions: {
+			show: {
+				resource: [
+					'outreach',
+				],
+				operation: [
+					'mergeSettings',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Update Fields',
+		name: 'updateFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'outreach',
+				],
+				operation: [
+					'mergeSettings',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Settings',
+		name: 'settings',
+		type: 'json',
+		default: '',
+		required: true,
+		description: 'The settings blocks to change, as a JSON object. Blocks and keys you leave out keep their current values.',
 		displayOptions: {
 			show: {
 				resource: [

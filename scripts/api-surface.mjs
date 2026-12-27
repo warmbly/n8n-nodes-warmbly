@@ -20,14 +20,27 @@ import { homedir } from 'os';
 import { join, resolve } from 'path';
 
 import {
+	anonymousFields,
+	bodyBindCall,
 	docAbove,
 	flattenStruct,
 	indexHandlerServices,
 	indexEnums,
 	indexHandlers,
 	indexInterfaceMethods,
+	indexStringTypes,
 	indexStructs,
+	loopQueryNames,
+	groupMiddleware,
+	groupsUsing,
+	helperArgumentReads,
+	localMiddlewarePerms,
+	middlewareLocal,
+	parenDepth,
+	rawBodyTarget,
+	schemaShape,
 	stripPkg,
+	typedQueryReads,
 } from './lib/go-source.mjs';
 
 const REPO = resolve(
@@ -51,8 +64,9 @@ const CLI_SPEC_FILE = join(REPO, 'cmd/cli/specs.go');
 /**
  * Walk the gin route table. Groups are resolved by variable name, so a route's
  * full path is its own literal appended to its group chain, and the chain also
- * says which auth group it sits under (`protected` = JWT or API key; `jwtOnly`
- * = session only, and so out of scope for a node driven by an API key).
+ * says which auth group it sits under (a group that installs
+ * CombinedAuthMiddleware, such as `protected`, takes a session or an API key;
+ * `jwtOnly` = session only, and so out of scope for a node driven by an API key).
  */
 function parseRoutes() {
 	const src = readFileSync(ROUTES_FILE, 'utf8');
@@ -80,8 +94,18 @@ function parseRoutes() {
 		return chain;
 	};
 
+	// Middleware held in a local (`read := m.RequireAccess(...)`); the latest
+	// assignment of a name is the one in scope for the routes after it.
+	const locals = new Map();
+
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i];
+
+		const local = middlewareLocal(line);
+		if (local) {
+			locals.set(local[0], local[1]);
+			continue;
+		}
 
 		const g = groupRe.exec(line);
 		if (g) {
@@ -119,20 +143,37 @@ function parseRoutes() {
 
 		const r = routeRe.exec(line);
 		if (!r) continue;
-		const [, groupVar, method, path, rest] = r;
+		const [, groupVar, method, path] = r;
+		// A registration can wrap over several lines; read until its parens close.
+		let rest = r[4];
+		let open = parenDepth(line);
+		for (let j = i + 1; open > 0 && j < lines.length; j++) {
+			rest += ' ' + lines[j];
+			open += parenDepth(lines[j]);
+		}
 		const handlers = [...rest.matchAll(/h\.(\w+)\b/g)].map((m) => m[1]);
 		routes.push({
 			method,
 			path: (prefix.get(groupVar) ?? `?${groupVar}`) + path,
 			handler: handlers.length ? handlers[handlers.length - 1] : '',
 			chain: chainOf(groupVar),
-			apiPerms: [...rest.matchAll(/models\.(APIPerm\w+)/g)].map((m) => m[1]),
+			apiPerms: [
+				...new Set([
+					...[...rest.matchAll(/models\.(APIPerm\w+)/g)].map((m) => m[1]),
+					...localMiddlewarePerms(rest, locals),
+				]),
+			],
 			doc: docAbove(lines, i),
 			line: i + 1,
 		});
 	}
 
-	return routes;
+	const middleware = groupMiddleware(lines);
+	return {
+		routes,
+		authGroups: groupsUsing(middleware, 'CombinedAuthMiddleware'),
+		idempotentGroups: groupsUsing(middleware, 'IdempotencyMiddleware'),
+	};
 }
 
 // ---------------------------------------------------------------------------
@@ -143,9 +184,24 @@ const handlers = indexHandlers([HANDLER_DIR]);
 // Request structs live mostly in `internal/models`, but a few services define
 // their own request type (e.g. emailsend.SendEmailRequest) and the handler
 // binds straight onto it.
-const structs = indexStructs([MODELS_DIR, HANDLER_DIR, join(REPO, 'internal/app')]);
+// The social add-on's request types alias or embed GraphKit client types in
+// internal/pkg, so those come last: a backend type of the same name wins.
+const structs = indexStructs([
+	MODELS_DIR,
+	HANDLER_DIR,
+	join(REPO, 'internal/app'),
+	join(REPO, 'internal/pkg'),
+]);
 const handlerServices = indexHandlerServices(HANDLER_DIR);
 const goEnums = indexEnums([MODELS_DIR, HANDLER_DIR, join(REPO, 'internal/app')]);
+// String aliases anywhere in the backend's own packages, so a field typed with
+// one (source.ProviderID) reads as a string even without a const block.
+const goStringTypes = indexStringTypes([
+	MODELS_DIR,
+	HANDLER_DIR,
+	join(REPO, 'internal/app'),
+	join(REPO, 'internal/pkg'),
+]);
 const interfaceMethods = indexInterfaceMethods(join(REPO, 'internal/app'));
 
 /** Package-level helpers that read the request on a handler's behalf. */
@@ -183,6 +239,8 @@ const requestHelpers = indexRequestHelpers();
 function effectiveBody(body, depth = 0, seen = new Set()) {
 	if (depth > 3) return body;
 	let out = body;
+	const reads = helperArgumentReads(body, requestHelpers);
+	if (reads.length) out += '\n' + reads.join('\n');
 	for (const [name, helperBody] of requestHelpers) {
 		if (seen.has(`fn:${name}`) || out === helperBody) continue;
 		if (new RegExp(`\\b${name}\\(c[,)]`).test(out)) {
@@ -213,6 +271,7 @@ function queryParams(body) {
 	for (const re of QUERY_RES) {
 		for (const m of body.matchAll(re)) names.add(m[1]);
 	}
+	for (const name of loopQueryNames(body)) names.add(name);
 	const arrays = new Set([...body.matchAll(/c\.QueryArray\("([^"]+)"\)/g)].map((m) => m[1]));
 	return [...names].map((name) => ({ name, array: arrays.has(name) }));
 }
@@ -226,9 +285,12 @@ function boundQuery(body) {
 }
 
 /** The struct a handler binds the JSON body to, if any. */
-function boundBody(body) {
-	const bind = /(?:ShouldBindJSON|BindJSON|ShouldBindWith|ShouldBind)\(&(\w+)\)/.exec(body);
+function boundBody(body, depth = 0) {
+	const bind = bodyBindCall(body);
 	if (!bind) {
+		// `raw, _ := c.GetRawData()` then `json.Unmarshal(raw, &in)` binds `in`.
+		const target = rawBodyTarget(body);
+		if (target && depth < 2) return boundBody(`${body}\nShouldBindJSON(&${target})`, depth + 1);
 		// A handler that reads the body itself takes whatever JSON the caller
 		// sends (the agent-tool call passes the tool's argument object straight
 		// through), so there are no named fields to expose.
@@ -236,43 +298,48 @@ function boundBody(body) {
 	}
 	const variable = bind[1];
 
+	// `c.ShouldBindJSON(&change.Input)` decodes into one field of a local struct.
+	if (variable.includes('.')) {
+		const [owner, member] = variable.split('.');
+		const ownerType = variableType(body, owner);
+		const decl = ownerType && (structs.get(ownerType) ?? structs.get(stripPkg(ownerType)));
+		const type = decl?.members.get(member);
+		return type ? { kind: 'named', type: type.replace(/^\*/, '') } : { kind: 'unknown' };
+	}
+
 	const typed = new RegExp(`var ${variable} ((?:\\w+\\.)?\\w+)\\s*$`, 'm').exec(body);
+	if (typed && typed[1] === 'json.RawMessage' && depth < 2) {
+		// The handler reads the bytes, then decodes them into the real type
+		// (a bare object is wrapped into a one-item array first).
+		const decoded = new RegExp(
+			`json\\.Unmarshal\\(\\s*${variable}\\s*,\\s*&(\\w+)\\)`,
+		).exec(body);
+		if (decoded) {
+			const inner = boundBody(body.replace(bind[0], `ShouldBindJSON(&${decoded[1]})`), depth + 1);
+			if (inner && inner.kind !== 'unknown') return inner;
+		}
+	}
 	if (typed) return { kind: 'named', type: typed[1] };
 
-	const literal = new RegExp(`${variable}\\s*:?=\\s*((?:\\w+\\.)?\\w+)\\{\\}`, 'm').exec(body);
+	// `req := models.Request{Defaults: …}` seeds defaults before binding.
+	const literal = new RegExp(
+		`${variable}\\s*:?=\\s*&?((?:\\w+\\.)?\\w+)\\{`,
+		'm',
+	).exec(body);
 	if (literal) return { kind: 'named', type: literal[1] };
 
 	const anon = new RegExp(`var ${variable} struct \\{([\\s\\S]*?)\\n\\t\\}`, 'm').exec(body);
-	if (anon) return { kind: 'anonymous', fields: parseAnonFields(anon[1]) };
+	if (anon) {
+		const fields = anonymousFields(anon[1]).flatMap((field) =>
+			field.embed ? flattenStruct(structs, field.embed) : [field],
+		);
+		return { kind: 'anonymous', fields };
+	}
 
 	const sliceOf = new RegExp(`var ${variable} \\[\\]((?:\\w+\\.)?\\w+)`, 'm').exec(body);
 	if (sliceOf) return { kind: 'array', type: sliceOf[1] };
 
 	return { kind: 'unknown' };
-}
-
-function parseAnonFields(block) {
-	const fields = [];
-	for (const line of block.split('\n')) {
-		const m = /^\s*(\w+)\s+([\w\.\*\[\]]+)\s+`([^`]*)`(?:\s*\/\/\s?(.*))?/.exec(line);
-		if (!m) continue;
-		const [, goName, goType, tag, trailing] = m;
-		const json = /json:"([^"]*)"/.exec(tag);
-		if (!json) continue;
-		const [name, ...opts] = json[1].split(',');
-		if (!name || name === '-') continue;
-		const binding = /binding:"([^"]*)"/.exec(tag);
-		fields.push({
-			goName,
-			goType,
-			name,
-			omitempty: opts.includes('omitempty'),
-			required: !!binding && binding[1].split(',').includes('required'),
-			binding: binding ? binding[1] : '',
-			description: (trailing || '').trim(),
-		});
-	}
-	return fields;
 }
 
 /** Map a Go type onto the wire type the node's registry understands. */
@@ -299,6 +366,7 @@ export function wireType(goType) {
 	// A named type: an enum-ish string alias, or a nested object.
 	const decl = structs.get(stripPkg(t));
 	if (decl) return 'json';
+	if (goStringTypes.has(stripPkg(t))) return 'string';
 	if (/Kind|Status|State|Type|Source|Mode|Match|Category|Direction|Provider$/.test(stripPkg(t))) {
 		return 'string';
 	}
@@ -474,20 +542,21 @@ function openApiHints(method, path) {
 			default: schema.default,
 		});
 	}
-	const bodySchema = deref(op.requestBody?.content?.['application/json']?.schema ?? {});
-	if (bodySchema.properties) {
-		for (const [name, raw] of Object.entries(bodySchema.properties)) {
-			const prop = deref(raw);
-			hints.params.set(name, {
-				in: 'body',
-				description: prop.description ?? '',
-				required: (bodySchema.required ?? []).includes(name),
-				enum: prop.enum,
-				format: prop.format,
-				type: prop.type,
-				default: prop.default,
-			});
-		}
+	const bodySchema = schemaShape(
+		op.requestBody?.content?.['application/json']?.schema ?? {},
+		deref,
+	);
+	for (const [name, raw] of Object.entries(bodySchema.properties)) {
+		const prop = deref(raw);
+		hints.params.set(name, {
+			in: 'body',
+			description: prop.description ?? '',
+			required: bodySchema.required.includes(name),
+			enum: prop.enum,
+			format: prop.format,
+			type: prop.type,
+			default: prop.default,
+		});
 	}
 	return hints;
 }
@@ -539,9 +608,12 @@ function cliDescription(method, path, name) {
 // 4. Assemble.
 // ---------------------------------------------------------------------------
 
-const routes = parseRoutes();
+const { routes, authGroups, idempotentGroups } = parseRoutes();
 const reachable = routes.filter(
-	(r) => r.chain.includes('protected') && !r.chain.includes('jwtOnly') && r.path.startsWith('/v1'),
+	(r) =>
+		r.chain.some((g) => authGroups.has(g)) &&
+		!r.chain.includes('jwtOnly') &&
+		r.path.startsWith('/v1'),
 );
 
 const unresolvedHandlers = [];
@@ -584,21 +656,33 @@ for (const route of reachable) {
 	const queryStruct = boundQuery(body);
 	if (queryStruct) {
 		for (const field of flattenStruct(structs, queryStruct)) {
-			fromQueryStruct.push({ name: field.name, array: field.goType.startsWith('[]') });
+			fromQueryStruct.push({
+				name: field.name,
+				array: field.goType.startsWith('[]'),
+				goType: field.goType,
+			});
 		}
 	}
 	const seenQuery = new Set();
-	for (const { name, array } of [...queryParams(body), ...fromQueryStruct]) {
+	// `models.ClientReportRange(c.Query("range"))` names the enum the value is.
+	const typedQuery = typedQueryReads(body);
+	for (const { name, array, goType } of [...queryParams(body), ...fromQueryStruct]) {
 		if (seenQuery.has(name)) continue;
 		seenQuery.add(name);
 		const hint = hints?.params.get(name);
+		const goEnum = typedQuery.has(name) ? goEnums.get(typedQuery.get(name)) : undefined;
+		const values = goEnum ?? hint?.enum;
+		// A bound struct field still says what it is where the document is silent.
+		const goWire = goType && /^\*?(u?int\d*|float\d+|bool)$/.test(goType) ? wireType(goType) : null;
+		let type = array ? 'stringArray' : openApiType(hint) ?? goWire ?? 'string';
+		if (values && type === 'string') type = 'options';
 		params.push({
 			in: 'query',
 			name,
-			type: array ? 'stringArray' : openApiType(hint) ?? 'string',
+			type,
 			required: hint?.required ?? false,
 			description: hint?.description || cliDescription(route.method, path, name),
-			enum: hint?.enum,
+			enum: values,
 		});
 	}
 
@@ -675,6 +759,8 @@ for (const route of reachable) {
 		paginated,
 		returnsList,
 		openapi: !!hints,
+		// A group without the idempotency middleware ignores Idempotency-Key.
+		...(route.chain.some((g) => idempotentGroups.has(g)) ? {} : { idempotencyKey: false }),
 		source: `internal/api/routes.go:${route.line}`,
 	});
 }

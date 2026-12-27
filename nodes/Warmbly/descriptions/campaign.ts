@@ -16,6 +16,30 @@ export const campaignOperations: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Bulk Delete',
+				value: 'bulkDelete',
+				action: 'Delete many campaigns',
+				description: 'Delete many campaigns',
+			},
+			{
+				name: 'Bulk Start',
+				value: 'bulkStart',
+				action: 'Start many campaigns',
+				description: 'Start many campaigns',
+			},
+			{
+				name: 'Bulk Stop',
+				value: 'bulkStop',
+				action: 'Stop many campaigns',
+				description: 'Stop many campaigns',
+			},
+			{
+				name: 'Copy to Workspaces',
+				value: 'copyToWorkspaces',
+				action: 'Copy a campaign to other workspaces',
+				description: 'Copy a campaign to other workspaces',
+			},
+			{
 				name: 'Create',
 				value: 'create',
 				action: 'Create a campaign',
@@ -92,6 +116,12 @@ export const campaignOperations: INodeProperties[] = [
 				description: 'Get the forms feeding a campaign',
 			},
 			{
+				name: 'Get Lead Timezones',
+				value: 'getLeadTimezones',
+				action: 'Count a campaign\'s leads by timezone',
+				description: 'Count a campaign\'s leads by timezone',
+			},
+			{
 				name: 'Get Logs',
 				value: 'getLogs',
 				action: 'Get campaign logs',
@@ -116,10 +146,34 @@ export const campaignOperations: INodeProperties[] = [
 				description: 'Get campaign segments',
 			},
 			{
+				name: 'Get Send Plan',
+				value: 'getSendPlan',
+				action: 'Get Send Plan campaign',
+				description: 'Get Send Plan campaign',
+			},
+			{
+				name: 'Get Sender Capacity',
+				value: 'getSenderCapacity',
+				action: 'Get the daily capacity of the mailboxes campaigns share',
+				description: 'Get each mailbox\'s cap, usage and queue for today, or preview a campaign launch or allocation change',
+			},
+			{
 				name: 'Get Senders',
 				value: 'getSenders',
 				action: 'List campaign senders',
 				description: 'List campaign senders',
+			},
+			{
+				name: 'Get Social Accounts',
+				value: 'getSocialAccounts',
+				action: 'Get the social accounts a campaign\'s social steps send from',
+				description: 'Get the social accounts a campaign\'s social steps send from',
+			},
+			{
+				name: 'Get Warmup Placement',
+				value: 'getWarmupPlacement',
+				action: 'Get Warmup Placement campaign',
+				description: 'Get Warmup Placement campaign',
 			},
 			{
 				name: 'Preview Template',
@@ -137,6 +191,12 @@ export const campaignOperations: INodeProperties[] = [
 				name: 'Replace Senders',
 				value: 'replaceSenders',
 				action: 'Replace senders',
+			},
+			{
+				name: 'Replace Social Accounts',
+				value: 'replaceSocialAccounts',
+				action: 'Replace the social accounts a campaign\'s social steps send from',
+				description: 'Replace the social accounts a campaign\'s social steps send from',
 			},
 			{
 				name: 'Run Preflight',
@@ -197,6 +257,228 @@ export const campaignOperations: INodeProperties[] = [
 
 export const campaignFields: INodeProperties[] = [
 	{
+		displayName: 'Campaign IDs',
+		name: 'campaign_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaigns to delete, comma-separated. One already gone reports not_found in its row.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkDelete',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkDelete',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Acknowledge List Risk',
+				name: 'acknowledge_list_risk',
+				type: 'boolean',
+				default: false,
+				description: 'Accepted for symmetry with Bulk Start; deleting does not check list risk',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign IDs',
+		name: 'campaign_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaigns to start, comma-separated. Each one runs the same checks as Start and reports its own result.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkStart',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkStart',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Acknowledge List Risk',
+				name: 'acknowledge_list_risk',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to start campaigns past the bounce-risk check after reviewing the projected risk',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign IDs',
+		name: 'campaign_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaigns to stop, comma-separated. Each one reports its own result.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkStop',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'bulkStop',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Acknowledge List Risk',
+				name: 'acknowledge_list_risk',
+				type: 'boolean',
+				default: false,
+				description: 'Accepted for symmetry with Bulk Start; stopping does not check list risk',
+			},
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign to copy',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'copyToWorkspaces',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Workspace IDs',
+		name: 'organization_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'IDs of the destination workspaces, comma-separated. You must be able to write to each one (up to 10).',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'copyToWorkspaces',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'copyToWorkspaces',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+			{
+				displayName: 'Reply Template IDs',
+				name: 'template_ids',
+				type: 'string',
+				default: '',
+				description: 'IDs of reply templates in this workspace to copy along with the campaign, comma-separated.',
+			},
+		],
+	},
+	{
 		displayName: 'Name',
 		name: 'name',
 		type: 'string',
@@ -236,6 +518,38 @@ export const campaignFields: INodeProperties[] = [
 				type: 'json',
 				default: '',
 				description: 'Advanced outreach overrides for a campaign.',
+			},
+			{
+				displayName: 'Allocation Mode',
+				name: 'allocation_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Reserved',
+						value: 'reserved',
+					},
+					{
+						name: 'Smart',
+						value: 'smart',
+					},
+					{
+						name: 'Weighted',
+						value: 'weighted',
+					},
+				],
+				default: 'smart',
+				description: 'How campaigns that share a sender split its daily capacity.',
+			},
+			{
+				displayName: 'Allocation Weight',
+				name: 'allocation_weight',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 100,
+				},
+				default: 0,
+				description: 'Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority.',
 			},
 			{
 				displayName: 'BCC',
@@ -297,6 +611,12 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Legacy daily end (HH:MM).',
 			},
 			{
+				displayName: 'Entry Delay Minutes',
+				name: 'entry_delay_minutes',
+				type: 'number',
+				default: 0,
+			},
+			{
 				displayName: 'ESP Match Mode',
 				name: 'esp_match_mode',
 				type: 'options',
@@ -317,6 +637,20 @@ export const campaignFields: INodeProperties[] = [
 				default: 'off',
 			},
 			{
+				displayName: 'ESP Rules',
+				name: 'esp_rules',
+				type: 'json',
+				default: '',
+				description: 'Rules per recipient provider, as JSON keyed by google, microsoft, other or a mail host such as yahoo: {"microsoft": {"action": "only", "senders": ["microsoft"], "daily_limit": 50}, "yahoo": {"action": "skip"}}. Actions: default, any, prefer, only, never, skip.',
+			},
+			{
+				displayName: 'Exclude Contacted',
+				name: 'exclude_contacted',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to skip contacts already reached or reserved by another campaign in the workspace',
+			},
+			{
 				displayName: 'Folder IDs',
 				name: 'folder_ids',
 				type: 'string',
@@ -324,18 +658,32 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Comma-separated list.',
 			},
 			{
+				displayName: 'Follow Up Sender',
+				name: 'follow_up_sender',
+				type: 'options',
+				options: [
+					{
+						name: 'Rotate',
+						value: 'rotate',
+					},
+					{
+						name: 'Same',
+						value: 'same',
+					},
+					{
+						name: 'Same Domain',
+						value: 'same_domain',
+					},
+				],
+				default: 'same',
+				description: 'Which mailbox sends a lead\'s follow-ups: same (default, the mailbox that sent the first email), same_domain (rotate among mailboxes on that domain) or rotate (rotate across the pool).',
+			},
+			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
 				type: 'string',
 				default: '',
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
-			},
-			{
-				displayName: 'Kind',
-				name: 'kind',
-				type: 'string',
-				default: '',
-				description: 'Kind defaults to "sequence". A "one_time" campaign accepts a single email step here and refuses further ones later.',
 			},
 			{
 				displayName: 'Link Tracking',
@@ -351,6 +699,17 @@ export const campaignFields: INodeProperties[] = [
 				description: '0 = unlimited.',
 			},
 			{
+				displayName: 'Max Per Company',
+				name: 'max_per_company',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 10000,
+				},
+				default: 0,
+				description: 'Most people to reach per company across the workspace\'s campaigns, up to 10,000. 0 is no limit.',
+			},
+			{
 				displayName: 'Open Tracking',
 				name: 'open_tracking',
 				type: 'boolean',
@@ -361,6 +720,28 @@ export const campaignFields: INodeProperties[] = [
 				name: 'prioritize_new_leads',
 				type: 'boolean',
 				default: false,
+				description: 'Whether to put new leads first. Accepted for compatibility only: due follow-ups always go first.',
+			},
+			{
+				displayName: 'Priority',
+				name: 'priority',
+				type: 'options',
+				options: [
+					{
+						name: 'High',
+						value: 'high',
+					},
+					{
+						name: 'Low',
+						value: 'low',
+					},
+					{
+						name: 'Normal',
+						value: 'normal',
+					},
+				],
+				default: 'normal',
+				description: 'Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight.',
 			},
 			{
 				displayName: 'Ramp Ceiling',
@@ -385,6 +766,17 @@ export const campaignFields: INodeProperties[] = [
 				name: 'ramp_start',
 				type: 'number',
 				default: 0,
+			},
+			{
+				displayName: 'Reserved Slots',
+				name: 'reserved_slots',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 1000,
+				},
+				default: 0,
+				description: 'Sends a day to reserve on each sender for reserved allocation, 0 to 1,000.',
 			},
 			{
 				displayName: 'Risky Emails',
@@ -449,6 +841,19 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Initial sequences (in order) — caller can also create them after. Provide as JSON.',
 			},
 			{
+				displayName: 'Stop On Company Reply',
+				name: 'stop_on_company_reply',
+				type: 'boolean',
+				default: false,
+				description: 'Whether a reply from anyone at a lead\'s company stops the campaign for every lead at that company. Free email domains such as gmail.com are not treated as one company.',
+			},
+			{
+				displayName: 'Stop On Meeting',
+				name: 'stop_on_meeting',
+				type: 'boolean',
+				default: false,
+			},
+			{
 				displayName: 'Stop On Reply',
 				name: 'stop_on_reply',
 				type: 'boolean',
@@ -465,6 +870,23 @@ export const campaignFields: INodeProperties[] = [
 				name: 'timezone',
 				type: 'string',
 				default: '',
+			},
+			{
+				displayName: 'Timezone Mode',
+				name: 'timezone_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Campaign',
+						value: 'campaign',
+					},
+					{
+						name: 'Recipient',
+						value: 'recipient',
+					},
+				],
+				default: 'campaign',
+				description: 'Whose clock the sending schedule runs on: the campaign\'s timezone, or each lead\'s own timezone (falling back to the campaign\'s when unknown)',
 			},
 			{
 				displayName: 'Tracking Domain',
@@ -514,7 +936,14 @@ export const campaignFields: INodeProperties[] = [
 				name: 'variants',
 				type: 'json',
 				default: '',
-				description: 'A/B variants for the first step.',
+				description: 'Campaign-wide A/B variants, kept for older workflows. To split one email, put variants inside that step in Steps.',
+			},
+			{
+				displayName: 'Warmup Graduation',
+				name: 'warmup_graduation',
+				type: 'boolean',
+				default: true,
+				description: 'Whether mailboxes whose warmup is running or paused earn volume in this campaign with replies: 5 a day, plus one a day for each lead who replied in the last seven days. Off uses each mailbox\'s own daily cap and the ramp.',
 			},
 		],
 	},
@@ -689,6 +1118,45 @@ export const campaignFields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Allocation Mode',
+				name: 'allocation_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Reserved',
+						value: 'reserved',
+					},
+					{
+						name: 'Smart',
+						value: 'smart',
+					},
+					{
+						name: 'Weighted',
+						value: 'weighted',
+					},
+				],
+				default: 'smart',
+				description: 'How campaigns that share a sender split its daily capacity. Leave unset to use the saved campaign\'s value.',
+			},
+			{
+				displayName: 'Allocation Weight',
+				name: 'allocation_weight',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 100,
+				},
+				default: 0,
+				description: 'Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority. Leave unset to use the saved campaign\'s value.',
+			},
+			{
+				displayName: 'Campaign ID',
+				name: 'campaign_id',
+				type: 'string',
+				default: '',
+				description: 'CampaignID projects a saved campaign, filling anything not sent from it.',
+			},
+			{
 				displayName: 'Daily Limit',
 				name: 'daily_limit',
 				type: 'number',
@@ -699,6 +1167,7 @@ export const campaignFields: INodeProperties[] = [
 				name: 'days',
 				type: 'number',
 				default: 0,
+				description: 'Sending weekdays as a bitmask, as on CampaignUpdate.days.',
 			},
 			{
 				displayName: 'Email Tag IDs',
@@ -708,11 +1177,77 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Comma-separated list.',
 			},
 			{
+				displayName: 'End Time',
+				name: 'end_time',
+				type: 'string',
+				default: '',
+			},
+			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
 				type: 'string',
 				default: '',
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+			{
+				displayName: 'Priority',
+				name: 'priority',
+				type: 'options',
+				options: [
+					{
+						name: 'High',
+						value: 'high',
+					},
+					{
+						name: 'Low',
+						value: 'low',
+					},
+					{
+						name: 'Normal',
+						value: 'normal',
+					},
+				],
+				default: 'normal',
+				description: 'Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight. Leave unset to use the saved campaign\'s value.',
+			},
+			{
+				displayName: 'Ramp Ceiling',
+				name: 'ramp_ceiling',
+				type: 'number',
+				default: 0,
+				description: 'The daily volume the ramp stops at',
+			},
+			{
+				displayName: 'Ramp Enabled',
+				name: 'ramp_enabled',
+				type: 'boolean',
+				default: false,
+				description: 'Whether the campaign ramps its daily volume up',
+			},
+			{
+				displayName: 'Ramp Increment',
+				name: 'ramp_increment',
+				type: 'number',
+				default: 0,
+				description: 'Sends added per day while ramping',
+			},
+			{
+				displayName: 'Ramp Start',
+				name: 'ramp_start',
+				type: 'number',
+				default: 0,
+				description: 'Sends per day on the first day of the ramp',
+			},
+			{
+				displayName: 'Reserved Slots',
+				name: 'reserved_slots',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 1000,
+				},
+				default: 0,
+				description: 'Sends a day to reserve on each sender for reserved allocation, 0 to 1,000. Leave unset to use the saved campaign\'s value.',
 			},
 			{
 				displayName: 'Segment IDs',
@@ -728,10 +1263,31 @@ export const campaignFields: INodeProperties[] = [
 				default: '',
 			},
 			{
+				displayName: 'Start Time',
+				name: 'start_time',
+				type: 'string',
+				default: '',
+				description: 'StartTime and EndTime are the daily sending window ("HH:MM"); absent means the scheduler\'s default window.',
+			},
+			{
+				displayName: 'Step Waits',
+				name: 'step_waits',
+				type: 'json',
+				default: '',
+				description: 'StepWaits is each follow-up\'s wait_after in days, in order. Empty is a single email. Provide as JSON.',
+			},
+			{
 				displayName: 'Timezone',
 				name: 'timezone',
 				type: 'string',
 				default: '',
+			},
+			{
+				displayName: 'Warmup Graduation',
+				name: 'warmup_graduation',
+				type: 'boolean',
+				default: true,
+				description: 'Whether mailboxes leaving warmup earn volume with replies. Unsent ramp fields come from the saved campaign, else a new campaign\'s defaults.',
 			},
 		],
 	},
@@ -993,6 +1549,24 @@ export const campaignFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign whose leads to count by timezone',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'getLeadTimezones',
+				],
+			},
+		},
+	},
+	{
 		displayName: 'Return All',
 		name: 'returnAll',
 		type: 'boolean',
@@ -1114,12 +1688,6 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Restrict to a single folder id.',
 			},
 			{
-				displayName: 'Kind',
-				name: 'kind',
-				type: 'string',
-				default: '',
-			},
-			{
 				displayName: 'Q',
 				name: 'q',
 				type: 'string',
@@ -1154,6 +1722,121 @@ export const campaignFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign\'s id',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'getSendPlan',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'getSenderCapacity',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Allocation Mode',
+				name: 'allocation_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Reserved',
+						value: 'reserved',
+					},
+					{
+						name: 'Smart',
+						value: 'smart',
+					},
+					{
+						name: 'Weighted',
+						value: 'weighted',
+					},
+				],
+				default: 'smart',
+				description: 'How campaigns that share a sender split its daily capacity. Previews the change without saving it.',
+			},
+			{
+				displayName: 'Allocation Weight',
+				name: 'allocation_weight',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 100,
+				},
+				default: 0,
+				description: 'Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority. Previews the change without saving it.',
+			},
+			{
+				displayName: 'Campaign ID',
+				name: 'campaign_id',
+				type: 'string',
+				default: '',
+				description: 'Read this campaign\'s mailboxes, as if the campaign were active. Set this, a mailbox ID or both.',
+			},
+			{
+				displayName: 'Mailbox ID',
+				name: 'account_id',
+				type: 'string',
+				default: '',
+				description: 'One mailbox to read. Set this, a campaign ID or both.',
+			},
+			{
+				displayName: 'Priority',
+				name: 'priority',
+				type: 'options',
+				options: [
+					{
+						name: 'High',
+						value: 'high',
+					},
+					{
+						name: 'Low',
+						value: 'low',
+					},
+					{
+						name: 'Normal',
+						value: 'normal',
+					},
+				],
+				default: 'normal',
+				description: 'Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight. Previews the change without saving it.',
+			},
+			{
+				displayName: 'Reserved Slots',
+				name: 'reserved_slots',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 1000,
+				},
+				default: 0,
+				description: 'Sends a day to reserve on each sender for reserved allocation, 0 to 1,000. Previews the change without saving it.',
+			},
+		],
+	},
+	{
 		displayName: 'Campaign ID',
 		name: 'id',
 		type: 'string',
@@ -1166,6 +1849,40 @@ export const campaignFields: INodeProperties[] = [
 				],
 				operation: [
 					'getSenders',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'getSocialAccounts',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'getWarmupPlacement',
 				],
 			},
 		},
@@ -1235,6 +1952,13 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
 			},
 			{
+				displayName: 'Saved Copy',
+				name: 'saved_copy',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to preview the saved email step with the contact\'s own copy or A/B variant. Needs Campaign ID, Step ID and Contact ID, and no Contact override.',
+			},
+			{
 				displayName: 'Step ID',
 				name: 'step_id',
 				type: 'string',
@@ -1292,11 +2016,18 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
 			},
 			{
+				displayName: 'Initial Segment IDs',
+				name: 'initial_segment_ids',
+				type: 'string',
+				default: '',
+				description: 'Segments to link, comma-separated, only while the campaign is a draft with no linked segments. Refused otherwise. Set this or Segment IDs, not both.',
+			},
+			{
 				displayName: 'Segment IDs',
 				name: 'segment_ids',
 				type: 'string',
 				default: '',
-				description: 'Comma-separated list.',
+				description: 'The full new set of linked segments, comma-separated, up to 20. Set this or Initial Segment IDs, not both.',
 			},
 		],
 	},
@@ -1348,6 +2079,67 @@ export const campaignFields: INodeProperties[] = [
 				],
 				operation: [
 					'replaceSenders',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'replaceSocialAccounts',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Account IDs',
+		name: 'account_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The full new set of social accounts the campaign sends from. Comma-separated list.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'replaceSocialAccounts',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Update Fields',
+		name: 'updateFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'replaceSocialAccounts',
 				],
 			},
 		},
@@ -1480,6 +2272,13 @@ export const campaignFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'ContactID renders the copy for a real contact of the organization instead of the placeholder one.',
+			},
+			{
+				displayName: 'Expected Attachment IDs',
+				name: 'expected_attachment_ids',
+				type: 'string',
+				default: '',
+				description: 'Attachment IDs you reviewed for the step, comma-separated. The test is refused unless the step sends exactly these files.',
 			},
 			{
 				displayName: 'Idempotency Key',
@@ -1625,6 +2424,38 @@ export const campaignFields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Allocation Mode',
+				name: 'allocation_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Reserved',
+						value: 'reserved',
+					},
+					{
+						name: 'Smart',
+						value: 'smart',
+					},
+					{
+						name: 'Weighted',
+						value: 'weighted',
+					},
+				],
+				default: 'smart',
+				description: 'How campaigns that share a sender split its daily capacity.',
+			},
+			{
+				displayName: 'Allocation Weight',
+				name: 'allocation_weight',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 100,
+				},
+				default: 0,
+				description: 'Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority.',
+			},
+			{
 				displayName: 'BCC',
 				name: 'bcc',
 				type: 'string',
@@ -1710,6 +2541,12 @@ export const campaignFields: INodeProperties[] = [
 				default: '',
 			},
 			{
+				displayName: 'Entry Delay Minutes',
+				name: 'entry_delay_minutes',
+				type: 'number',
+				default: 0,
+			},
+			{
 				displayName: 'ESP Match Mode',
 				name: 'esp_match_mode',
 				type: 'options',
@@ -1730,11 +2567,46 @@ export const campaignFields: INodeProperties[] = [
 				default: 'off',
 			},
 			{
+				displayName: 'ESP Rules',
+				name: 'esp_rules',
+				type: 'json',
+				default: '',
+				description: 'Rules per recipient provider, as JSON keyed by google, microsoft, other or a mail host such as yahoo: {"microsoft": {"action": "only", "senders": ["microsoft"], "daily_limit": 50}, "yahoo": {"action": "skip"}}. Actions: default, any, prefer, only, never, skip. Replaces every stored rule; {} removes them all.',
+			},
+			{
+				displayName: 'Exclude Contacted',
+				name: 'exclude_contacted',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to skip contacts already reached or reserved by another campaign in the workspace',
+			},
+			{
 				displayName: 'Folders',
 				name: 'folders',
 				type: 'string',
 				default: '',
 				description: 'Comma-separated list.',
+			},
+			{
+				displayName: 'Follow Up Sender',
+				name: 'follow_up_sender',
+				type: 'options',
+				options: [
+					{
+						name: 'Rotate',
+						value: 'rotate',
+					},
+					{
+						name: 'Same',
+						value: 'same',
+					},
+					{
+						name: 'Same Domain',
+						value: 'same_domain',
+					},
+				],
+				default: 'same',
+				description: 'Which mailbox sends a lead\'s follow-ups: same (default, the mailbox that sent the first email), same_domain (rotate among mailboxes on that domain) or rotate (rotate across the pool).',
 			},
 			{
 				displayName: 'Guardrail Bounce Rate Max',
@@ -1793,6 +2665,17 @@ export const campaignFields: INodeProperties[] = [
 				default: 0,
 			},
 			{
+				displayName: 'Max Per Company',
+				name: 'max_per_company',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 10000,
+				},
+				default: 0,
+				description: 'Most people to reach per company across the workspace\'s campaigns, up to 10,000. 0 is no limit.',
+			},
+			{
 				displayName: 'Name',
 				name: 'name',
 				type: 'string',
@@ -1809,6 +2692,28 @@ export const campaignFields: INodeProperties[] = [
 				name: 'prioritize_new_leads',
 				type: 'boolean',
 				default: false,
+				description: 'Whether to put new leads first. Accepted for compatibility only: due follow-ups always go first.',
+			},
+			{
+				displayName: 'Priority',
+				name: 'priority',
+				type: 'options',
+				options: [
+					{
+						name: 'High',
+						value: 'high',
+					},
+					{
+						name: 'Low',
+						value: 'low',
+					},
+					{
+						name: 'Normal',
+						value: 'normal',
+					},
+				],
+				default: 'normal',
+				description: 'Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight.',
 			},
 			{
 				displayName: 'Ramp Ceiling',
@@ -1833,6 +2738,17 @@ export const campaignFields: INodeProperties[] = [
 				name: 'ramp_start',
 				type: 'number',
 				default: 0,
+			},
+			{
+				displayName: 'Reserved Slots',
+				name: 'reserved_slots',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 1000,
+				},
+				default: 0,
+				description: 'Sends a day to reserve on each sender for reserved allocation, 0 to 1,000.',
 			},
 			{
 				displayName: 'Risky Emails',
@@ -1919,6 +2835,19 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Campaign lifecycle status.',
 			},
 			{
+				displayName: 'Stop On Company Reply',
+				name: 'stop_on_company_reply',
+				type: 'boolean',
+				default: false,
+				description: 'Whether a reply from anyone at a lead\'s company stops the campaign for every lead at that company. Free email domains such as gmail.com are not treated as one company.',
+			},
+			{
+				displayName: 'Stop On Meeting',
+				name: 'stop_on_meeting',
+				type: 'boolean',
+				default: false,
+			},
+			{
 				displayName: 'Stop On Reply',
 				name: 'stop_on_reply',
 				type: 'boolean',
@@ -1935,6 +2864,23 @@ export const campaignFields: INodeProperties[] = [
 				name: 'timezone',
 				type: 'string',
 				default: '',
+			},
+			{
+				displayName: 'Timezone Mode',
+				name: 'timezone_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Campaign',
+						value: 'campaign',
+					},
+					{
+						name: 'Recipient',
+						value: 'recipient',
+					},
+				],
+				default: 'campaign',
+				description: 'Whose clock the sending schedule runs on: the campaign\'s timezone, or each lead\'s own timezone (falling back to the campaign\'s when unknown)',
 			},
 			{
 				displayName: 'Tracking Domain',
@@ -1977,6 +2923,13 @@ export const campaignFields: INodeProperties[] = [
 				name: 'utm_tracking',
 				type: 'boolean',
 				default: false,
+			},
+			{
+				displayName: 'Warmup Graduation',
+				name: 'warmup_graduation',
+				type: 'boolean',
+				default: true,
+				description: 'Whether mailboxes whose warmup is running or paused earn volume in this campaign with replies: 5 a day, plus one a day for each lead who replied in the last seven days. Off uses each mailbox\'s own daily cap and the ramp.',
 			},
 		],
 	},

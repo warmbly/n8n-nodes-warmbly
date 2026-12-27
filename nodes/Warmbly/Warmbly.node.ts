@@ -101,6 +101,11 @@ export class Warmbly implements INodeType {
 					}
 
 					if (value === undefined || value === null || value === '') {
+						// A required list left empty means "none" (clear every
+						// thread label, say), so it is sent as [] rather than omitted.
+						if (field.loc === 'top' && field.in === 'body' && field.type === 'stringArray') {
+							body[field.apiName] = [];
+						}
 						continue;
 					}
 					value = coerceValue(value, field.type);
@@ -157,7 +162,9 @@ export class Warmbly implements INodeType {
 						}
 						const value = this.getNodeParameter(field.name, i, undefined);
 						if (value !== undefined && value !== '') {
-							formData[field.apiName] = String(value);
+							// A JSON field filled by an expression arrives as an object.
+							formData[field.apiName] =
+								typeof value === 'object' ? JSON.stringify(value) : String(value);
 						}
 					}
 					const uploadResponse = await warmblyApiUpload.call(
