@@ -40,7 +40,7 @@ HTTP plumbing.
 
 It ships two nodes:
 
-- **Warmbly** is an action node covering **640 operations across 76 resources**:
+- **Warmbly** is an action node covering **648 operations across 76 resources**:
   campaigns and sequences, mailboxes and warmup, the unibox, contacts, segments
   and suppressions, hosted forms, the lead finder, CRM, analytics, the
   deliverability advisor, inbox placement, client reports, the domain and
@@ -93,7 +93,7 @@ In n8n, create a **Warmbly API** credential:
 
 | Field | Description |
 |-------|-------------|
-| **API Key** | Your key, starting with `wmbly_`. Stored encrypted by n8n and sent as a Bearer token. |
+| **API Key** | 12 | Create, Delete Permanently, Get, Get Analytics, Get Logs, Get Many, Get Permissions, Get Usage Analytics, Get Usage Summary, Revoke, Revoke Own Key, Update |
 | **Base URL** | `https://api.warmbly.com/v1` for Warmbly Cloud, or your own instance, e.g. `https://api.yourdomain.com/v1`. |
 
 The credential's **Test** button calls a lightweight authenticated endpoint, so
@@ -131,7 +131,7 @@ calls never reach your logic.
 ## Operations
 
 <details>
-<summary><strong>All 640 operations, by resource</strong></summary>
+<summary><strong>All 648 operations, by resource</strong></summary>
 
 | Resource | # | Operations |
 |----------|---|------------|
@@ -143,10 +143,10 @@ calls never reach your logic.
 | **Apollo** | 12 | Create Import Source, Delete Import Source, Get Enrichment, Get Enrichments, Get Import Sources, Get Lists, Get Overview, Preview Import, Replace Key, Run Import Source, Start Enrichment, Update Import Source |
 | **Audit Log** | 1 | Get Many |
 | **Automation** | 8 | Create, Delete, Get, Get Many, Get Runs, Test, Update, Update Layout |
-| **Campaign** | 39 | Bulk Delete, Bulk Start, Bulk Stop, Copy to Workspaces, Create, Delete, Delete Attachment, Duplicate, Estimate, Generate AI Variable, Generate Edit, Generate Writing, Get, Get A/B Analysis, Get Advanced Settings, Get Attachments, Get Forms, Get Lead Timezones, Get Logs, Get Many, Get Overview, Get Segments, Get Send Plan, Get Senders, Get Social Accounts, Get Warmup Placement, Preview Template, Replace Segments, Replace Senders, Replace Social Accounts, Run Preflight, Send Test Email, Start, Stop, Update, Update Advanced Settings, Update Step Layout, Upload Attachment, Verify Tracking Domain |
+| **Campaign** | 40 | Bulk Delete, Bulk Start, Bulk Stop, Copy to Workspaces, Create, Delete, Delete Attachment, Duplicate, Estimate, Generate AI Variable, Generate Edit, Generate Writing, Get, Get A/B Analysis, Get Advanced Settings, Get Attachments, Get Forms, Get Lead Timezones, Get Logs, Get Many, Get Overview, Get Segments, Get Send Plan, Get Sender Capacity, Get Senders, Get Social Accounts, Get Warmup Placement, Preview Template, Replace Segments, Replace Senders, Replace Social Accounts, Run Preflight, Send Test Email, Start, Stop, Update, Update Advanced Settings, Update Step Layout, Upload Attachment, Verify Tracking Domain |
 | **Campaign A/B Variant** | 4 | Create, Delete, Get Many, Update |
 | **Campaign Folder** | 4 | Create, Delete, Move, Update |
-| **Campaign Lead** | 12 | Bulk Pause, Bulk Resume, Delete Email, Get CC, Get Emails, Get Hold, Pause, Resume, Set CC, Set Email, Suggest CC, Write Email With AI |
+| **Campaign Lead** | 16 | Bulk Get Holds, Bulk Pause, Bulk Record External Reply, Bulk Resume, Delete Email, Get CC, Get Emails, Get Hold, Pause, Record External Reply, Resume, Set CC, Set Email, Suggest CC, Undo External Reply, Write Email With AI |
 | **Campaign Review** | 6 | Approve Leads, Get, Get Leads, Reopen Leads, Turn On or Off, Write AI Copy |
 | **Campaign Step** | 6 | Append, Create, Delete, Get Many, Reorder, Update |
 | **Client Connect Link** | 4 | Create, Get Many, Get Uses, Revoke |
@@ -190,7 +190,7 @@ calls never reach your logic.
 | **Segment** | 11 | Add to Campaign, Create, Delete, Get, Get Fields, Get Many, Get Overrides, Look Up Members, Preview, Set Members, Update |
 | **Sending Domain** | 10 | Bulk Set Up, Delete Redirect, Get Many, Get Tracking Suggestion, Set Redirect, Set Tracking Host, Set Tracking Host via Vendor, Set Vendor Forwarding, Verify Redirect, Verify Redirect Website |
 | **Social** | 10 | Complete Link, Delete Voice Note, Get Channels, Get Connect Quote, Get Contact Activity, Get Profile, Get Status, Start Link, Unlink, Upload Voice Note |
-| **Social Account** | 7 | Get, Get Many, Pause, Remove, Resume, Resync, Update |
+| **Social Account** | 9 | Get, Get Capacity, Get Many, Pause, Remove, Resume, Resume Invites, Resync, Update |
 | **Social Connection** | 7 | Answer Checkpoint, Cancel, Choose Verification Method, Get, Resend Code, Sign In, Start |
 | **Social Conversation** | 5 | Get, Get Many, Get Messages, Mark as Read, Send Message |
 | **Social Lead Search** | 7 | Build Query With AI, Get Catalog, Get Filter Suggestions, Get Import, Import Leads, Parse URL, Search |
@@ -204,7 +204,7 @@ calls never reach your logic.
 | **Suppression** | 3 | Add, Get Many, Remove |
 | **Team** | 7 | Add Member, Create, Delete, Get, Get Many, Remove Member, Update |
 | **Tool Migration** | 8 | Cancel, Create, Dismiss, Get, Get Many, Get Providers, Link Senders, Start |
-| **Unibox** | 27 | Approve Agent Draft, Cancel Scheduled Send, Compose, Delete Draft, Discard Agent Draft, Draft Compose, Draft Reply, Get Agent Drafts, Get Compose Candidates, Get Drafts, Get Many, Get Message, Get Overview, Get Scheduled Sends, Get Snoozes, Get Thread, Get Thread Labels, Get Unseen Count, Get Waiting on Me, Mark Seen, Move Folder, Reply, Save Draft, Set Thread Labels, Snooze, Unsnooze, Upsert Thread Draft |
+| **Unibox** | 28 | Approve Agent Draft, Cancel Scheduled Send, Compose, Delete Draft, Discard Agent Draft, Draft Compose, Draft Reply, Get Agent Drafts, Get Compose Candidates, Get Drafts, Get Many, Get Message, Get Overview, Get Reply History, Get Scheduled Sends, Get Snoozes, Get Thread, Get Thread Labels, Get Unseen Count, Get Waiting on Me, Mark Seen, Move Folder, Reply, Save Draft, Set Thread Labels, Snooze, Unsnooze, Upsert Thread Draft |
 | **Warmup Routing Rule** | 4 | Create, Delete, Get Many, Update |
 | **Webhook** | 11 | Create, Delete, Get All Deliveries, Get Deliveries, Get Event Types, Get Many, Get Throttle Drops, Redeliver, Rotate Secret, Update, Verify Endpoint |
 | **Workspace** | 4 | Get GraphKit Connection, Get Identity, Get Plans, Get Timezones |

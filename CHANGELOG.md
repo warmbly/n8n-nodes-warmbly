@@ -5,7 +5,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [0.3.0] - 2026-12-06
 
-Catches the node up with the Warmbly API: 335 new operations (305 → 640) and
+Catches the node up with the Warmbly API: 343 new operations (305 → 648) and
 four new trigger events.
 
 ### Breaking
@@ -19,9 +19,36 @@ four new trigger events.
   own instead of an option under Filters, because the API requires it. Leave
   it empty to clear every label. Workflows that set it under Filters should set
   it again.
+- Contact **Bulk Delete** takes its contacts from **Contacts** under Additional
+  Fields, and Contact **Research Many** takes **Contact IDs** there too, because
+  both can now select by filter instead. Workflows that set Contact IDs as a
+  field of its own should set it again.
+- Contact Category, Folder and Mailbox Tag: **Title** on Create and **Position**
+  on Move are now required fields of their own. Workflows that set them under
+  Additional Fields or Update Fields should set them again.
 
 ### Added
 
+- **8 more operations (640 → 648)**: Campaign **Get Sender Capacity**; Campaign
+  Lead **Record External Reply**, **Bulk Record External Reply**, **Undo
+  External Reply** and **Bulk Get Holds**; Social Account **Get Capacity** and
+  **Resume Invites**; Unibox **Get Reply History**.
+- Campaign Create and Update: **Priority**, **Allocation Mode**, **Allocation
+  Weight** and **Reserved Slots** for campaigns that share a sender, **ESP
+  Rules** per recipient provider, **Exclude Contacted** and **Max Per Company**.
+  Estimate takes the four allocation fields too.
+- Checks that refuse a write when something changed since you read it: **Only If
+  Not Held** and **Expected Hold** on campaign lead Pause and Resume, **Expected
+  Holds** on their bulk variants, **Expected Updated At** on contact import Start
+  and Save Draft and on automation Test, **Expected Attachment IDs** on campaign
+  Send Test Email, **Expected Subject** on Unibox Approve Agent Draft and
+  **Initial Segment IDs** on campaign Replace Segments.
+- More new fields: **Quote Message ID** and **Quote History IDs** on Unibox
+  Reply, **Mark Seen** on Unibox Get Message, **Effective** on campaign lead Get
+  Hold, **Saved Copy** on campaign Preview Template, **Warmup Days** on mailbox
+  Connect via SMTP/IMAP, **Auto-Add Mailboxes** on mailbox import Complete
+  GraphKit Link, and **All**, **Filters** and **Exclude** on contact Research
+  Many.
 - **63 more operations (577 → 640) across 5 new resources**: Sending Domain
   (list, bulk set up, tracking host directly or through the inbox vendor,
   root redirect with DNS and website checks, vendor forwarding), Mailbox Admin
@@ -122,6 +149,11 @@ four new trigger events.
 
 ### Fixed
 
+- Spec generation reads optional bodies decoded with a plain JSON decoder,
+  bodies bound into a field of a local struct, embedded types in inline request
+  structs, numeric query fields bound to a struct, and OpenAPI bodies built with
+  `allOf`. Contact Research Many gained its missing selection fields this way.
+- **Sender Name** on mailbox Connect via SMTP/IMAP is required, as in the API.
 - Spec generation reads bodies decoded with the API's strict JSON decoder
   (Unibox Set Thread Labels and Outreach Settings Update had lost their fields)
   and query parameters read in a loop over a table of names (Unibox Get Many's
