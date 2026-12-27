@@ -3838,5 +3838,53 @@
 		"operation": "getWaitingOnMe",
 		"route": "GET /unibox/waiting-on-me",
 		"handler": "GetUniboxWaitingOnMe"
+	},
+	"GET /campaigns/sender-capacity": {
+		"resource": "campaign",
+		"operation": "getSenderCapacity",
+		"route": "GET /campaigns/sender-capacity",
+		"handler": "SenderCapacity"
+	},
+	"POST /campaigns/{}/leads/bulk/holds": {
+		"resource": "campaignLead",
+		"operation": "bulkGetHolds",
+		"route": "POST /campaigns/{}/leads/bulk/holds",
+		"handler": "BulkGetCampaignLeadHolds"
+	},
+	"POST /campaigns/{}/leads/bulk/external-reply": {
+		"resource": "campaignLead",
+		"operation": "bulkRecordExternalReply",
+		"route": "POST /campaigns/{}/leads/bulk/external-reply",
+		"handler": "BulkMarkExternalReplies"
+	},
+	"POST /campaigns/{}/leads/{}/external-reply": {
+		"resource": "campaignLead",
+		"operation": "recordExternalReply",
+		"route": "POST /campaigns/{}/leads/{}/external-reply",
+		"handler": "MarkExternalReply"
+	},
+	"DELETE /campaigns/{}/leads/{}/external-reply/{}": {
+		"resource": "campaignLead",
+		"operation": "undoExternalReply",
+		"route": "DELETE /campaigns/{}/leads/{}/external-reply/{}",
+		"handler": "UndoExternalReply"
+	},
+	"GET /social/accounts/{}/capacity": {
+		"resource": "socialAccount",
+		"operation": "getCapacity",
+		"route": "GET /social/accounts/{}/capacity",
+		"handler": "GetSocialCapacity"
+	},
+	"POST /social/accounts/{}/resume-invites": {
+		"resource": "socialAccount",
+		"operation": "resumeInvites",
+		"route": "POST /social/accounts/{}/resume-invites",
+		"handler": "SocialAccountAction"
+	},
+	"GET /unibox/{}/reply-history": {
+		"resource": "unibox",
+		"operation": "getReplyHistory",
+		"route": "GET /unibox/{}/reply-history",
+		"handler": "GetUniboxReplyHistory"
 	}
 }

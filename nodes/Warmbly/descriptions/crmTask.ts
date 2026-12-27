@@ -229,7 +229,7 @@ export const crmTaskFields: INodeProperties[] = [
 				name: 'tasks',
 				type: 'string',
 				default: '',
-				description: 'Comma-separated list.',
+				description: 'Task ids (1 to 1000). Required unless all is set. Comma-separated list.',
 			},
 		],
 	},

@@ -428,6 +428,13 @@ export const contactImportFields: INodeProperties[] = [
 				description: 'Comma-separated list.',
 			},
 			{
+				displayName: 'Expected Updated At',
+				name: 'expected_updated_at',
+				type: 'string',
+				default: '',
+				description: 'The import\'s updated_at exactly as last read. The draft is saved only if it has not changed since.',
+			},
+			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
 				type: 'string',
@@ -571,6 +578,13 @@ export const contactImportFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'Comma-separated list.',
+			},
+			{
+				displayName: 'Expected Updated At',
+				name: 'expected_updated_at',
+				type: 'string',
+				default: '',
+				description: 'The import\'s updated_at exactly as last read. The import starts only if it has not changed since.',
 			},
 			{
 				displayName: 'Idempotency Key',

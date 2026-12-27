@@ -1232,11 +1232,32 @@ export const contactFields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'All',
+				name: 'all',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to research every contact matching Filters instead of Contact IDs',
+			},
+			{
 				displayName: 'Contact IDs',
 				name: 'contact_ids',
 				type: 'string',
 				default: '',
 				description: 'Comma-separated list.',
+			},
+			{
+				displayName: 'Exclude',
+				name: 'exclude',
+				type: 'string',
+				default: '',
+				description: 'Contact IDs to leave out when All is on, comma-separated',
+			},
+			{
+				displayName: 'Filters',
+				name: 'filters',
+				type: 'json',
+				default: '',
+				description: 'Which contacts to research when All is on, as JSON in the shape contact Search takes',
 			},
 			{
 				displayName: 'Idempotency Key',

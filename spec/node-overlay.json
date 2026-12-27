@@ -729,7 +729,8 @@
 		"campaign.create.additionalFields.prioritize_new_leads": {
 			"default": false,
 			"displayName": "Prioritize New Leads",
-			"type": "boolean"
+			"type": "boolean",
+			"description": "Whether to put new leads first. Accepted for compatibility only: due follow-ups always go first."
 		},
 		"campaign.create.additionalFields.ramp_ceiling": {
 			"default": 0,
@@ -848,7 +849,7 @@
 		},
 		"campaign.create.additionalFields.variants": {
 			"default": "",
-			"description": "A/B variants for the first step.",
+			"description": "Campaign-wide A/B variants, kept for older workflows. To split one email, put variants inside that step in Steps.",
 			"displayName": "Variants",
 			"type": "json"
 		},
@@ -1289,7 +1290,8 @@
 		"campaign.update.updateFields.prioritize_new_leads": {
 			"default": false,
 			"displayName": "Prioritize New Leads",
-			"type": "boolean"
+			"type": "boolean",
+			"description": "Whether to put new leads first. Accepted for compatibility only: due follow-ups always go first."
 		},
 		"campaign.update.updateFields.ramp_ceiling": {
 			"default": 0,
@@ -4114,12 +4116,6 @@
 			"description": "Up to 50 sign-ins as a JSON array, each {\"provider\": \"gmail\", \"refresh_token\": \"...\"} or {\"provider\": \"outlook\", \"code\": \"...\", \"redirect_uri\": \"...\"}, with an optional \"email\" and \"code_verifier\".",
 			"required": true
 		},
-		"mailbox.connectSmtp.additionalFields.name": {
-			"displayName": "Sender Name",
-			"type": "string",
-			"default": "",
-			"description": "The name mail from this mailbox is sent under"
-		},
 		"mailbox.connectSmtp.additionalFields.warmup": {
 			"displayName": "Warmup",
 			"type": "json",
@@ -4158,7 +4154,7 @@
 			"displayName": "Mailboxes",
 			"type": "json",
 			"default": "",
-			"description": "Up to 50 mailboxes as a JSON array, each {\"email\": \"...\", \"name\": \"...\", \"smtp\": {...}, \"imap\": {...}} with the same server settings as a single connect",
+			"description": "Up to 50 mailboxes as a JSON array, each {\"email\": \"...\", \"name\": \"...\", \"smtp\": {...}, \"imap\": {...}} with the same server settings as a single connect, and optionally \"warmup_days\"",
 			"required": true
 		},
 		"mailbox.delete.additionalFields": {
@@ -9036,6 +9032,664 @@
 			"displayName": "Category IDs",
 			"type": "string",
 			"required": true
+		},
+		"campaign.create.additionalFields.priority": {
+			"displayName": "Priority",
+			"type": "options",
+			"default": "normal",
+			"description": "Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight.",
+			"options": [
+				{
+					"name": "High",
+					"value": "high"
+				},
+				{
+					"name": "Low",
+					"value": "low"
+				},
+				{
+					"name": "Normal",
+					"value": "normal"
+				}
+			]
+		},
+		"campaign.create.additionalFields.allocation_mode": {
+			"displayName": "Allocation Mode",
+			"type": "options",
+			"default": "smart",
+			"description": "How campaigns that share a sender split its daily capacity.",
+			"options": [
+				{
+					"name": "Reserved",
+					"value": "reserved"
+				},
+				{
+					"name": "Smart",
+					"value": "smart"
+				},
+				{
+					"name": "Weighted",
+					"value": "weighted"
+				}
+			]
+		},
+		"campaign.create.additionalFields.allocation_weight": {
+			"displayName": "Allocation Weight",
+			"type": "number",
+			"default": 0,
+			"description": "Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 100
+			}
+		},
+		"campaign.create.additionalFields.reserved_slots": {
+			"displayName": "Reserved Slots",
+			"type": "number",
+			"default": 0,
+			"description": "Sends a day to reserve on each sender for reserved allocation, 0 to 1,000.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 1000
+			}
+		},
+		"campaign.update.updateFields.priority": {
+			"displayName": "Priority",
+			"type": "options",
+			"default": "normal",
+			"description": "Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight.",
+			"options": [
+				{
+					"name": "High",
+					"value": "high"
+				},
+				{
+					"name": "Low",
+					"value": "low"
+				},
+				{
+					"name": "Normal",
+					"value": "normal"
+				}
+			]
+		},
+		"campaign.update.updateFields.allocation_mode": {
+			"displayName": "Allocation Mode",
+			"type": "options",
+			"default": "smart",
+			"description": "How campaigns that share a sender split its daily capacity.",
+			"options": [
+				{
+					"name": "Reserved",
+					"value": "reserved"
+				},
+				{
+					"name": "Smart",
+					"value": "smart"
+				},
+				{
+					"name": "Weighted",
+					"value": "weighted"
+				}
+			]
+		},
+		"campaign.update.updateFields.allocation_weight": {
+			"displayName": "Allocation Weight",
+			"type": "number",
+			"default": 0,
+			"description": "Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 100
+			}
+		},
+		"campaign.update.updateFields.reserved_slots": {
+			"displayName": "Reserved Slots",
+			"type": "number",
+			"default": 0,
+			"description": "Sends a day to reserve on each sender for reserved allocation, 0 to 1,000.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 1000
+			}
+		},
+		"campaign.estimate.additionalFields.priority": {
+			"displayName": "Priority",
+			"type": "options",
+			"default": "normal",
+			"description": "Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight. Leave unset to use the saved campaign's value.",
+			"options": [
+				{
+					"name": "High",
+					"value": "high"
+				},
+				{
+					"name": "Low",
+					"value": "low"
+				},
+				{
+					"name": "Normal",
+					"value": "normal"
+				}
+			]
+		},
+		"campaign.estimate.additionalFields.allocation_mode": {
+			"displayName": "Allocation Mode",
+			"type": "options",
+			"default": "smart",
+			"description": "How campaigns that share a sender split its daily capacity. Leave unset to use the saved campaign's value.",
+			"options": [
+				{
+					"name": "Reserved",
+					"value": "reserved"
+				},
+				{
+					"name": "Smart",
+					"value": "smart"
+				},
+				{
+					"name": "Weighted",
+					"value": "weighted"
+				}
+			]
+		},
+		"campaign.estimate.additionalFields.allocation_weight": {
+			"displayName": "Allocation Weight",
+			"type": "number",
+			"default": 0,
+			"description": "Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority. Leave unset to use the saved campaign's value.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 100
+			}
+		},
+		"campaign.estimate.additionalFields.reserved_slots": {
+			"displayName": "Reserved Slots",
+			"type": "number",
+			"default": 0,
+			"description": "Sends a day to reserve on each sender for reserved allocation, 0 to 1,000. Leave unset to use the saved campaign's value.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 1000
+			}
+		},
+		"campaign.getSenderCapacity.filters.priority": {
+			"displayName": "Priority",
+			"type": "options",
+			"default": "normal",
+			"description": "Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight. Previews the change without saving it.",
+			"options": [
+				{
+					"name": "High",
+					"value": "high"
+				},
+				{
+					"name": "Low",
+					"value": "low"
+				},
+				{
+					"name": "Normal",
+					"value": "normal"
+				}
+			]
+		},
+		"campaign.getSenderCapacity.filters.allocation_mode": {
+			"displayName": "Allocation Mode",
+			"type": "options",
+			"default": "smart",
+			"description": "How campaigns that share a sender split its daily capacity. Previews the change without saving it.",
+			"options": [
+				{
+					"name": "Reserved",
+					"value": "reserved"
+				},
+				{
+					"name": "Smart",
+					"value": "smart"
+				},
+				{
+					"name": "Weighted",
+					"value": "weighted"
+				}
+			]
+		},
+		"campaign.getSenderCapacity.filters.allocation_weight": {
+			"displayName": "Allocation Weight",
+			"type": "number",
+			"default": 0,
+			"description": "Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority. Previews the change without saving it.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 100
+			}
+		},
+		"campaign.getSenderCapacity.filters.reserved_slots": {
+			"displayName": "Reserved Slots",
+			"type": "number",
+			"default": 0,
+			"description": "Sends a day to reserve on each sender for reserved allocation, 0 to 1,000. Previews the change without saving it.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 1000
+			}
+		},
+		"campaign.getSenderCapacity.filters.account_id": {
+			"displayName": "Mailbox ID",
+			"type": "string",
+			"default": "",
+			"description": "One mailbox to read. Set this, a campaign ID or both."
+		},
+		"campaign.getSenderCapacity.filters.campaign_id": {
+			"displayName": "Campaign ID",
+			"type": "string",
+			"default": "",
+			"description": "Read this campaign's mailboxes, as if the campaign were active. Set this, a mailbox ID or both."
+		},
+		"campaign.create.additionalFields.exclude_contacted": {
+			"displayName": "Exclude Contacted",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to skip contacts already reached or reserved by another campaign in the workspace"
+		},
+		"campaign.create.additionalFields.max_per_company": {
+			"displayName": "Max Per Company",
+			"type": "number",
+			"default": 0,
+			"description": "Most people to reach per company across the workspace's campaigns, up to 10,000. 0 is no limit.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 10000
+			}
+		},
+		"campaign.create.additionalFields.esp_rules": {
+			"displayName": "ESP Rules",
+			"type": "json",
+			"default": "",
+			"description": "Rules per recipient provider, as JSON keyed by google, microsoft, other or a mail host such as yahoo: {\"microsoft\": {\"action\": \"only\", \"senders\": [\"microsoft\"], \"daily_limit\": 50}, \"yahoo\": {\"action\": \"skip\"}}. Actions: default, any, prefer, only, never, skip."
+		},
+		"campaign.update.updateFields.exclude_contacted": {
+			"displayName": "Exclude Contacted",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to skip contacts already reached or reserved by another campaign in the workspace"
+		},
+		"campaign.update.updateFields.max_per_company": {
+			"displayName": "Max Per Company",
+			"type": "number",
+			"default": 0,
+			"description": "Most people to reach per company across the workspace's campaigns, up to 10,000. 0 is no limit.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 10000
+			}
+		},
+		"campaign.update.updateFields.esp_rules": {
+			"displayName": "ESP Rules",
+			"type": "json",
+			"default": "",
+			"description": "Rules per recipient provider, as JSON keyed by google, microsoft, other or a mail host such as yahoo: {\"microsoft\": {\"action\": \"only\", \"senders\": [\"microsoft\"], \"daily_limit\": 50}, \"yahoo\": {\"action\": \"skip\"}}. Actions: default, any, prefer, only, never, skip. Replaces every stored rule; {} removes them all."
+		},
+		"campaign.previewTemplate.additionalFields.saved_copy": {
+			"displayName": "Saved Copy",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to preview the saved email step with the contact's own copy or A/B variant. Needs Campaign ID, Step ID and Contact ID, and no Contact override."
+		},
+		"campaign.sendTestEmail.additionalFields.expected_attachment_ids": {
+			"displayName": "Expected Attachment IDs",
+			"type": "string",
+			"default": "",
+			"description": "Attachment IDs you reviewed for the step, comma-separated. The test is refused unless the step sends exactly these files."
+		},
+		"campaign.replaceSegments.updateFields.segment_ids": {
+			"displayName": "Segment IDs",
+			"type": "string",
+			"default": "",
+			"description": "The full new set of linked segments, comma-separated, up to 20. Set this or Initial Segment IDs, not both."
+		},
+		"campaign.replaceSegments.updateFields.initial_segment_ids": {
+			"displayName": "Initial Segment IDs",
+			"type": "string",
+			"default": "",
+			"description": "Segments to link, comma-separated, only while the campaign is a draft with no linked segments. Refused otherwise. Set this or Segment IDs, not both."
+		},
+		"campaignLead.recordExternalReply.top.id": {
+			"displayName": "Campaign ID",
+			"type": "string",
+			"default": "",
+			"description": "The campaign",
+			"required": true
+		},
+		"campaignLead.recordExternalReply.top.source": {
+			"displayName": "Source",
+			"type": "options",
+			"default": "email",
+			"description": "Where the lead replied",
+			"required": true,
+			"options": [
+				{
+					"name": "Email",
+					"value": "email"
+				},
+				{
+					"name": "In Person",
+					"value": "in_person"
+				},
+				{
+					"name": "LinkedIn",
+					"value": "linkedin"
+				},
+				{
+					"name": "Other",
+					"value": "other"
+				},
+				{
+					"name": "Phone",
+					"value": "phone"
+				},
+				{
+					"name": "SMS",
+					"value": "sms"
+				},
+				{
+					"name": "WhatsApp",
+					"value": "whatsapp"
+				}
+			]
+		},
+		"campaignLead.recordExternalReply.additionalFields.note": {
+			"displayName": "Note",
+			"type": "string",
+			"default": "",
+			"description": "Optional note, up to 500 characters, shown on the contact's timeline"
+		},
+		"campaignLead.recordExternalReply.additionalFields.stop_scope": {
+			"displayName": "Stop Follow-Ups In",
+			"type": "options",
+			"default": "campaign",
+			"description": "Where to pause the lead's follow-ups. All Active Campaigns needs access to the whole workspace. None changes no scheduling.",
+			"options": [
+				{
+					"name": "All Active Campaigns",
+					"value": "all_active"
+				},
+				{
+					"name": "None",
+					"value": "none"
+				},
+				{
+					"name": "This Campaign",
+					"value": "campaign"
+				}
+			]
+		},
+		"campaignLead.bulkRecordExternalReply.top.id": {
+			"displayName": "Campaign ID",
+			"type": "string",
+			"default": "",
+			"description": "The campaign",
+			"required": true
+		},
+		"campaignLead.bulkRecordExternalReply.top.source": {
+			"displayName": "Source",
+			"type": "options",
+			"default": "email",
+			"description": "Where the lead replied",
+			"required": true,
+			"options": [
+				{
+					"name": "Email",
+					"value": "email"
+				},
+				{
+					"name": "In Person",
+					"value": "in_person"
+				},
+				{
+					"name": "LinkedIn",
+					"value": "linkedin"
+				},
+				{
+					"name": "Other",
+					"value": "other"
+				},
+				{
+					"name": "Phone",
+					"value": "phone"
+				},
+				{
+					"name": "SMS",
+					"value": "sms"
+				},
+				{
+					"name": "WhatsApp",
+					"value": "whatsapp"
+				}
+			]
+		},
+		"campaignLead.bulkRecordExternalReply.additionalFields.note": {
+			"displayName": "Note",
+			"type": "string",
+			"default": "",
+			"description": "Optional note, up to 500 characters, shown on the contact's timeline"
+		},
+		"campaignLead.bulkRecordExternalReply.additionalFields.stop_scope": {
+			"displayName": "Stop Follow-Ups In",
+			"type": "options",
+			"default": "campaign",
+			"description": "Where to pause the lead's follow-ups. All Active Campaigns needs access to the whole workspace. None changes no scheduling.",
+			"options": [
+				{
+					"name": "All Active Campaigns",
+					"value": "all_active"
+				},
+				{
+					"name": "None",
+					"value": "none"
+				},
+				{
+					"name": "This Campaign",
+					"value": "campaign"
+				}
+			]
+		},
+		"campaignLead.recordExternalReply.top.contactId": {
+			"displayName": "Contact ID",
+			"type": "string",
+			"default": "",
+			"description": "The lead, by contact ID",
+			"required": true
+		},
+		"campaignLead.bulkRecordExternalReply.top.contact_ids": {
+			"displayName": "Contact IDs",
+			"type": "string",
+			"default": "",
+			"description": "The leads that replied, as contact IDs, comma-separated, up to 500. One that is not a lead of the campaign fails the whole request.",
+			"required": true
+		},
+		"campaignLead.undoExternalReply.top.id": {
+			"displayName": "Campaign ID",
+			"type": "string",
+			"default": "",
+			"description": "The campaign",
+			"required": true
+		},
+		"campaignLead.undoExternalReply.top.contactId": {
+			"displayName": "Contact ID",
+			"type": "string",
+			"default": "",
+			"description": "The lead, by contact ID",
+			"required": true
+		},
+		"campaignLead.undoExternalReply.top.replyId": {
+			"displayName": "External Reply ID",
+			"type": "string",
+			"default": "",
+			"description": "The recorded reply, from external_reply.id on the contact's campaign state",
+			"required": true
+		},
+		"campaignLead.bulkGetHolds.top.id": {
+			"displayName": "Campaign ID",
+			"type": "string",
+			"default": "",
+			"description": "The campaign",
+			"required": true
+		},
+		"campaignLead.bulkGetHolds.top.contact_ids": {
+			"displayName": "Contact IDs",
+			"type": "string",
+			"default": "",
+			"description": "The leads to read, as contact IDs, comma-separated, up to 500",
+			"required": true
+		},
+		"campaignLead.getHold.filters.effective": {
+			"displayName": "Effective",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to return the hold sending actually follows: a send awaiting confirmation first, then review, then the ordinary hold"
+		},
+		"campaignLead.pause.additionalFields.only_if_unheld": {
+			"displayName": "Only If Not Held",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to refuse the pause when the lead is already held instead of replacing that hold"
+		},
+		"campaignLead.resume.additionalFields.expected_hold": {
+			"displayName": "Expected Hold",
+			"type": "json",
+			"default": "",
+			"description": "The hold you reviewed, as JSON from Get Hold: {\"since\": \"...\", \"until\": \"...\", \"reason\": \"...\", \"source\": \"manual\"}. Only that exact hold is lifted; a different one is refused."
+		},
+		"campaignLead.bulkPause.additionalFields.expected_holds": {
+			"displayName": "Expected Holds",
+			"type": "json",
+			"default": "",
+			"description": "The holds you reviewed with Bulk Get Holds, as JSON: [{\"contact_id\": \"...\", \"hold\": null}]. Name exactly the leads in Contact IDs, with null for no hold. A lead whose hold has changed is not paused."
+		},
+		"campaignLead.bulkResume.additionalFields.expected_holds": {
+			"displayName": "Expected Holds",
+			"type": "json",
+			"default": "",
+			"description": "The holds you reviewed with Bulk Get Holds, as JSON: [{\"contact_id\": \"...\", \"hold\": null}]. Name exactly the leads in Contact IDs, with null for no hold. A lead whose hold has changed is not resumed."
+		},
+		"contactImport.start.additionalFields.expected_updated_at": {
+			"displayName": "Expected Updated At",
+			"type": "string",
+			"default": "",
+			"description": "The import's updated_at exactly as last read. The import starts only if it has not changed since."
+		},
+		"contactImport.saveDraft.updateFields.expected_updated_at": {
+			"displayName": "Expected Updated At",
+			"type": "string",
+			"default": "",
+			"description": "The import's updated_at exactly as last read. The draft is saved only if it has not changed since."
+		},
+		"automation.test.additionalFields.expected_updated_at": {
+			"displayName": "Expected Updated At",
+			"type": "string",
+			"default": "",
+			"description": "The automation's updated_at exactly as last read. The test runs only if the automation has not changed since."
+		},
+		"mailbox.connectSmtp.additionalFields.warmup_days": {
+			"displayName": "Warmup Days",
+			"type": "number",
+			"default": 0,
+			"description": "Warmup days for a new mailbox, as a bitmask with Monday as 1: 31 is weekdays, 127 is every day and 0 follows the sending plan. Does not turn warmup on.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 127
+			}
+		},
+		"mailboxImport.completeGraphKitLink.additionalFields.auto_add": {
+			"displayName": "Auto-Add Mailboxes",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to import new non-admin mailboxes automatically. Applies only when this creates the connection."
+		},
+		"socialAccount.getCapacity.top.id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The social account",
+			"required": true
+		},
+		"socialAccount.getCapacity.filters.campaign_id": {
+			"displayName": "Campaign ID",
+			"type": "string",
+			"default": "",
+			"description": "A saved campaign that uses this account, to preview its launch against the current plan"
+		},
+		"socialAccount.resumeInvites.top.id": {
+			"displayName": "Account ID",
+			"type": "string",
+			"default": "",
+			"description": "The LinkedIn account",
+			"required": true
+		},
+		"unibox.getReplyHistory.top.id": {
+			"displayName": "Message ID",
+			"type": "string",
+			"default": "",
+			"description": "The stored message being answered",
+			"required": true
+		},
+		"unibox.get.filters.mark_seen": {
+			"displayName": "Mark Seen",
+			"type": "boolean",
+			"default": true,
+			"description": "Whether to mark the message read. Reading a message marks it read unless this is off."
+		},
+		"unibox.reply.additionalFields.quote_message_id": {
+			"displayName": "Quote Message ID",
+			"type": "string",
+			"default": "",
+			"description": "A stored message to quote under the reply, usually the one being answered. Ignored on a forward."
+		},
+		"unibox.reply.additionalFields.quote_history_ids": {
+			"displayName": "Quote History IDs",
+			"type": "string",
+			"default": "",
+			"description": "Earlier messages to quote too, comma-separated in the order Get Reply History returns them. Needs Quote Message ID and Thread ID."
+		},
+		"unibox.approveAgentDraft.additionalFields.expected_subject": {
+			"displayName": "Expected Subject",
+			"type": "string",
+			"default": "",
+			"description": "The subject you reviewed. The draft is sent only if it still has that subject. Needs Body."
+		},
+		"mailbox.connectSmtp.top.name": {
+			"displayName": "Sender Name",
+			"type": "string",
+			"default": "",
+			"description": "The name mail from this mailbox is sent under",
+			"required": true
+		},
+		"contact.researchMany.additionalFields.all": {
+			"displayName": "All",
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to research every contact matching Filters instead of Contact IDs"
+		},
+		"contact.researchMany.additionalFields.filters": {
+			"displayName": "Filters",
+			"type": "json",
+			"default": "",
+			"description": "Which contacts to research when All is on, as JSON in the shape contact Search takes"
+		},
+		"contact.researchMany.additionalFields.exclude": {
+			"displayName": "Exclude",
+			"type": "string",
+			"default": "",
+			"description": "Contact IDs to leave out when All is on, comma-separated"
+		},
+		"unibox.approveAgentDraft.additionalFields.body": {
+			"displayName": "Body",
+			"type": "string",
+			"default": "",
+			"typeOptions": {
+				"rows": 4
+			},
+			"description": "The reviewed text to send. Leave empty to send the draft as written."
 		}
 	},
 	"operations": {
@@ -9567,7 +10221,10 @@
 		"contact.researchMany": {
 			"action": "Research many contacts",
 			"description": "Research many contacts",
-			"name": "Research Many"
+			"name": "Research Many",
+			"hiddenFields": [
+				"contacts"
+			]
 		},
 		"contact.search": {
 			"action": "Search contacts",
@@ -11025,7 +11682,10 @@
 		"mailboxGrant.startGoogle": {
 			"action": "Start a Google Workspace admin grant for a domain",
 			"description": "Start a Google Workspace admin grant for a domain",
-			"name": "Start Google Grant"
+			"name": "Start Google Grant",
+			"hiddenFields": [
+				"return"
+			]
 		},
 		"mailboxGrant.finishGoogle": {
 			"action": "Finish a Google Workspace admin grant",
@@ -11161,6 +11821,51 @@
 			"action": "Get many threads waiting on a reply from you",
 			"description": "Get many threads waiting on a reply from you",
 			"name": "Get Waiting on Me"
+		},
+		"campaign.getSenderCapacity": {
+			"action": "Get the daily capacity of the mailboxes campaigns share",
+			"description": "Get each mailbox's cap, usage and queue for today, or preview a campaign launch or allocation change",
+			"name": "Get Sender Capacity"
+		},
+		"campaignLead.bulkGetHolds": {
+			"action": "Get the holds on many leads of a campaign",
+			"description": "Get the holds on many leads of a campaign",
+			"name": "Bulk Get Holds"
+		},
+		"campaignLead.bulkRecordExternalReply": {
+			"action": "Record a reply many leads gave outside Warmbly",
+			"description": "Record a reply many leads gave outside Warmbly",
+			"name": "Bulk Record External Reply"
+		},
+		"campaignLead.recordExternalReply": {
+			"action": "Record a reply a lead gave outside Warmbly",
+			"description": "Record a reply a lead gave outside Warmbly",
+			"name": "Record External Reply"
+		},
+		"campaignLead.undoExternalReply": {
+			"action": "Undo a recorded external reply",
+			"description": "Undo a recorded external reply",
+			"name": "Undo External Reply"
+		},
+		"socialAccount.getCapacity": {
+			"action": "Get a social account's daily capacity",
+			"description": "Get a social account's limits, usage and queue for today, or preview a campaign launch",
+			"name": "Get Capacity"
+		},
+		"socialAccount.resumeInvites": {
+			"action": "Resume a LinkedIn account's paused invites",
+			"description": "Resume a LinkedIn account's paused invites",
+			"name": "Resume Invites"
+		},
+		"unibox.getReplyHistory": {
+			"action": "Get the earlier messages a reply can quote",
+			"description": "Get the earlier messages a reply can quote, without marking anything read",
+			"name": "Get Reply History"
+		},
+		"aiSkill.getAll": {
+			"hiddenFields": [
+				"include_builtins"
+			]
 		}
 	},
 	"resources": {

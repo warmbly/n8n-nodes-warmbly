@@ -227,6 +227,13 @@ export const mailboxImportFields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Auto-Add Mailboxes',
+				name: 'auto_add',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to import new non-admin mailboxes automatically. Applies only when this creates the connection.',
+			},
+			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
 				type: 'string',

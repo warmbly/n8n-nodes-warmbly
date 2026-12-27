@@ -94,6 +94,12 @@ export const uniboxOperations: INodeProperties[] = [
 				description: 'Get inbox overview',
 			},
 			{
+				name: 'Get Reply History',
+				value: 'getReplyHistory',
+				action: 'Get the earlier messages a reply can quote',
+				description: 'Get the earlier messages a reply can quote, without marking anything read',
+			},
+			{
 				name: 'Get Scheduled Sends',
 				value: 'getScheduled',
 				action: 'List scheduled sends',
@@ -220,7 +226,18 @@ export const uniboxFields: INodeProperties[] = [
 				displayName: 'Body',
 				name: 'body',
 				type: 'string',
+				typeOptions: {
+					rows: 4,
+				},
 				default: '',
+				description: 'The reviewed text to send. Leave empty to send the draft as written.',
+			},
+			{
+				displayName: 'Expected Subject',
+				name: 'expected_subject',
+				type: 'string',
+				default: '',
+				description: 'The subject you reviewed. The draft is sent only if it still has that subject. Needs Body.',
 			},
 			{
 				displayName: 'Idempotency Key',
@@ -712,7 +729,7 @@ export const uniboxFields: INodeProperties[] = [
 				name: 'campaign_id',
 				type: 'string',
 				default: '',
-				description: 'Only conversations tied to one of this campaign\'s sends: the sent copy, a reply naming it, and anything threaded with either. A malformed id returns `400` (`invalid_filter`); a campaign outside the workspace returns `404`.',
+				description: 'Conversations tied to this campaign include sent copies, direct replies and messages threaded with either. A malformed id returns `400` (`invalid_filter`). A campaign outside the workspace or the caller\'s grants returns `404`.',
 			},
 			{
 				displayName: 'Category IDs',
@@ -914,6 +931,50 @@ export const uniboxFields: INodeProperties[] = [
 				],
 				operation: [
 					'get',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
+					'get',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Mark Seen',
+				name: 'mark_seen',
+				type: 'boolean',
+				default: true,
+				description: 'Whether to mark the message read. Reading a message marks it read unless this is off.',
+			},
+		],
+	},
+	{
+		displayName: 'Message ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The stored message being answered',
+		displayOptions: {
+			show: {
+				resource: [
+					'unibox',
+				],
+				operation: [
+					'getReplyHistory',
 				],
 			},
 		},
@@ -1682,6 +1743,20 @@ export const uniboxFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'Message-ID(s) this reply threads under. Comma-separated list.',
+			},
+			{
+				displayName: 'Quote History IDs',
+				name: 'quote_history_ids',
+				type: 'string',
+				default: '',
+				description: 'Earlier messages to quote too, comma-separated in the order Get Reply History returns them. Needs Quote Message ID and Thread ID.',
+			},
+			{
+				displayName: 'Quote Message ID',
+				name: 'quote_message_id',
+				type: 'string',
+				default: '',
+				description: 'A stored message to quote under the reply, usually the one being answered. Ignored on a forward.',
 			},
 			{
 				displayName: 'Scheduled At',

@@ -679,7 +679,7 @@ export const mailboxFields: INodeProperties[] = [
 		type: 'json',
 		default: '',
 		required: true,
-		description: 'Up to 50 mailboxes as a JSON array, each {"email": "...", "name": "...", "smtp": {...}, "imap": {...}} with the same server settings as a single connect',
+		description: 'Up to 50 mailboxes as a JSON array, each {"email": "...", "name": "...", "smtp": {...}, "imap": {...}} with the same server settings as a single connect, and optionally "warmup_days"',
 		displayOptions: {
 			show: {
 				resource: [
@@ -850,6 +850,24 @@ export const mailboxFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Sender Name',
+		name: 'name',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The name mail from this mailbox is sent under',
+		displayOptions: {
+			show: {
+				resource: [
+					'mailbox',
+				],
+				operation: [
+					'connectSmtp',
+				],
+			},
+		},
+	},
+	{
 		displayName: 'SMTP Settings',
 		name: 'smtp',
 		type: 'json',
@@ -910,18 +928,22 @@ export const mailboxFields: INodeProperties[] = [
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
 			},
 			{
-				displayName: 'Sender Name',
-				name: 'name',
-				type: 'string',
-				default: '',
-				description: 'The name mail from this mailbox is sent under',
-			},
-			{
 				displayName: 'Warmup',
 				name: 'warmup',
 				type: 'json',
 				default: '',
 				description: 'Warmup to start as the mailbox connects, as JSON: {"enabled": true, "start": 2, "max": 40, "increase": 2, "reply_rate": 30}. Unset numbers keep the mailbox defaults.',
+			},
+			{
+				displayName: 'Warmup Days',
+				name: 'warmup_days',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 127,
+				},
+				default: 0,
+				description: 'Warmup days for a new mailbox, as a bitmask with Monday as 1: 31 is weekdays, 127 is every day and 0 follows the sending plan. Does not turn warmup on.',
 			},
 		],
 	},

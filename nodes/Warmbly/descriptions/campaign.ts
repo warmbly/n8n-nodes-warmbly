@@ -152,6 +152,12 @@ export const campaignOperations: INodeProperties[] = [
 				description: 'Get Send Plan campaign',
 			},
 			{
+				name: 'Get Sender Capacity',
+				value: 'getSenderCapacity',
+				action: 'Get the daily capacity of the mailboxes campaigns share',
+				description: 'Get each mailbox\'s cap, usage and queue for today, or preview a campaign launch or allocation change',
+			},
+			{
 				name: 'Get Senders',
 				value: 'getSenders',
 				action: 'List campaign senders',
@@ -514,6 +520,38 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Advanced outreach overrides for a campaign.',
 			},
 			{
+				displayName: 'Allocation Mode',
+				name: 'allocation_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Reserved',
+						value: 'reserved',
+					},
+					{
+						name: 'Smart',
+						value: 'smart',
+					},
+					{
+						name: 'Weighted',
+						value: 'weighted',
+					},
+				],
+				default: 'smart',
+				description: 'How campaigns that share a sender split its daily capacity.',
+			},
+			{
+				displayName: 'Allocation Weight',
+				name: 'allocation_weight',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 100,
+				},
+				default: 0,
+				description: 'Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority.',
+			},
+			{
 				displayName: 'BCC',
 				name: 'bcc',
 				type: 'string',
@@ -599,6 +637,20 @@ export const campaignFields: INodeProperties[] = [
 				default: 'off',
 			},
 			{
+				displayName: 'ESP Rules',
+				name: 'esp_rules',
+				type: 'json',
+				default: '',
+				description: 'Rules per recipient provider, as JSON keyed by google, microsoft, other or a mail host such as yahoo: {"microsoft": {"action": "only", "senders": ["microsoft"], "daily_limit": 50}, "yahoo": {"action": "skip"}}. Actions: default, any, prefer, only, never, skip.',
+			},
+			{
+				displayName: 'Exclude Contacted',
+				name: 'exclude_contacted',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to skip contacts already reached or reserved by another campaign in the workspace',
+			},
+			{
 				displayName: 'Folder IDs',
 				name: 'folder_ids',
 				type: 'string',
@@ -647,6 +699,17 @@ export const campaignFields: INodeProperties[] = [
 				description: '0 = unlimited.',
 			},
 			{
+				displayName: 'Max Per Company',
+				name: 'max_per_company',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 10000,
+				},
+				default: 0,
+				description: 'Most people to reach per company across the workspace\'s campaigns, up to 10,000. 0 is no limit.',
+			},
+			{
 				displayName: 'Open Tracking',
 				name: 'open_tracking',
 				type: 'boolean',
@@ -657,6 +720,28 @@ export const campaignFields: INodeProperties[] = [
 				name: 'prioritize_new_leads',
 				type: 'boolean',
 				default: false,
+				description: 'Whether to put new leads first. Accepted for compatibility only: due follow-ups always go first.',
+			},
+			{
+				displayName: 'Priority',
+				name: 'priority',
+				type: 'options',
+				options: [
+					{
+						name: 'High',
+						value: 'high',
+					},
+					{
+						name: 'Low',
+						value: 'low',
+					},
+					{
+						name: 'Normal',
+						value: 'normal',
+					},
+				],
+				default: 'normal',
+				description: 'Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight.',
 			},
 			{
 				displayName: 'Ramp Ceiling',
@@ -681,6 +766,17 @@ export const campaignFields: INodeProperties[] = [
 				name: 'ramp_start',
 				type: 'number',
 				default: 0,
+			},
+			{
+				displayName: 'Reserved Slots',
+				name: 'reserved_slots',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 1000,
+				},
+				default: 0,
+				description: 'Sends a day to reserve on each sender for reserved allocation, 0 to 1,000.',
 			},
 			{
 				displayName: 'Risky Emails',
@@ -840,7 +936,7 @@ export const campaignFields: INodeProperties[] = [
 				name: 'variants',
 				type: 'json',
 				default: '',
-				description: 'A/B variants for the first step.',
+				description: 'Campaign-wide A/B variants, kept for older workflows. To split one email, put variants inside that step in Steps.',
 			},
 			{
 				displayName: 'Warmup Graduation',
@@ -1022,6 +1118,38 @@ export const campaignFields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Allocation Mode',
+				name: 'allocation_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Reserved',
+						value: 'reserved',
+					},
+					{
+						name: 'Smart',
+						value: 'smart',
+					},
+					{
+						name: 'Weighted',
+						value: 'weighted',
+					},
+				],
+				default: 'smart',
+				description: 'How campaigns that share a sender split its daily capacity. Leave unset to use the saved campaign\'s value.',
+			},
+			{
+				displayName: 'Allocation Weight',
+				name: 'allocation_weight',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 100,
+				},
+				default: 0,
+				description: 'Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority. Leave unset to use the saved campaign\'s value.',
+			},
+			{
 				displayName: 'Campaign ID',
 				name: 'campaign_id',
 				type: 'string',
@@ -1062,6 +1190,27 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
 			},
 			{
+				displayName: 'Priority',
+				name: 'priority',
+				type: 'options',
+				options: [
+					{
+						name: 'High',
+						value: 'high',
+					},
+					{
+						name: 'Low',
+						value: 'low',
+					},
+					{
+						name: 'Normal',
+						value: 'normal',
+					},
+				],
+				default: 'normal',
+				description: 'Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight. Leave unset to use the saved campaign\'s value.',
+			},
+			{
 				displayName: 'Ramp Ceiling',
 				name: 'ramp_ceiling',
 				type: 'number',
@@ -1088,6 +1237,17 @@ export const campaignFields: INodeProperties[] = [
 				type: 'number',
 				default: 0,
 				description: 'Sends per day on the first day of the ramp',
+			},
+			{
+				displayName: 'Reserved Slots',
+				name: 'reserved_slots',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 1000,
+				},
+				default: 0,
+				description: 'Sends a day to reserve on each sender for reserved allocation, 0 to 1,000. Leave unset to use the saved campaign\'s value.',
 			},
 			{
 				displayName: 'Segment IDs',
@@ -1580,6 +1740,103 @@ export const campaignFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaign',
+				],
+				operation: [
+					'getSenderCapacity',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Allocation Mode',
+				name: 'allocation_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Reserved',
+						value: 'reserved',
+					},
+					{
+						name: 'Smart',
+						value: 'smart',
+					},
+					{
+						name: 'Weighted',
+						value: 'weighted',
+					},
+				],
+				default: 'smart',
+				description: 'How campaigns that share a sender split its daily capacity. Previews the change without saving it.',
+			},
+			{
+				displayName: 'Allocation Weight',
+				name: 'allocation_weight',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 100,
+				},
+				default: 0,
+				description: 'Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority. Previews the change without saving it.',
+			},
+			{
+				displayName: 'Campaign ID',
+				name: 'campaign_id',
+				type: 'string',
+				default: '',
+				description: 'Read this campaign\'s mailboxes, as if the campaign were active. Set this, a mailbox ID or both.',
+			},
+			{
+				displayName: 'Mailbox ID',
+				name: 'account_id',
+				type: 'string',
+				default: '',
+				description: 'One mailbox to read. Set this, a campaign ID or both.',
+			},
+			{
+				displayName: 'Priority',
+				name: 'priority',
+				type: 'options',
+				options: [
+					{
+						name: 'High',
+						value: 'high',
+					},
+					{
+						name: 'Low',
+						value: 'low',
+					},
+					{
+						name: 'Normal',
+						value: 'normal',
+					},
+				],
+				default: 'normal',
+				description: 'Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight. Previews the change without saving it.',
+			},
+			{
+				displayName: 'Reserved Slots',
+				name: 'reserved_slots',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 1000,
+				},
+				default: 0,
+				description: 'Sends a day to reserve on each sender for reserved allocation, 0 to 1,000. Previews the change without saving it.',
+			},
+		],
+	},
+	{
 		displayName: 'Campaign ID',
 		name: 'id',
 		type: 'string',
@@ -1695,6 +1952,13 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
 			},
 			{
+				displayName: 'Saved Copy',
+				name: 'saved_copy',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to preview the saved email step with the contact\'s own copy or A/B variant. Needs Campaign ID, Step ID and Contact ID, and no Contact override.',
+			},
+			{
 				displayName: 'Step ID',
 				name: 'step_id',
 				type: 'string',
@@ -1752,11 +2016,18 @@ export const campaignFields: INodeProperties[] = [
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
 			},
 			{
+				displayName: 'Initial Segment IDs',
+				name: 'initial_segment_ids',
+				type: 'string',
+				default: '',
+				description: 'Segments to link, comma-separated, only while the campaign is a draft with no linked segments. Refused otherwise. Set this or Segment IDs, not both.',
+			},
+			{
 				displayName: 'Segment IDs',
 				name: 'segment_ids',
 				type: 'string',
 				default: '',
-				description: 'Comma-separated list.',
+				description: 'The full new set of linked segments, comma-separated, up to 20. Set this or Initial Segment IDs, not both.',
 			},
 		],
 	},
@@ -2003,6 +2274,13 @@ export const campaignFields: INodeProperties[] = [
 				description: 'ContactID renders the copy for a real contact of the organization instead of the placeholder one.',
 			},
 			{
+				displayName: 'Expected Attachment IDs',
+				name: 'expected_attachment_ids',
+				type: 'string',
+				default: '',
+				description: 'Attachment IDs you reviewed for the step, comma-separated. The test is refused unless the step sends exactly these files.',
+			},
+			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
 				type: 'string',
@@ -2146,6 +2424,38 @@ export const campaignFields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Allocation Mode',
+				name: 'allocation_mode',
+				type: 'options',
+				options: [
+					{
+						name: 'Reserved',
+						value: 'reserved',
+					},
+					{
+						name: 'Smart',
+						value: 'smart',
+					},
+					{
+						name: 'Weighted',
+						value: 'weighted',
+					},
+				],
+				default: 'smart',
+				description: 'How campaigns that share a sender split its daily capacity.',
+			},
+			{
+				displayName: 'Allocation Weight',
+				name: 'allocation_weight',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 100,
+				},
+				default: 0,
+				description: 'Share for weighted allocation, 1 to 100. 0 picks 20, 10 or 5 from a high, normal or low priority.',
+			},
+			{
 				displayName: 'BCC',
 				name: 'bcc',
 				type: 'string',
@@ -2257,6 +2567,20 @@ export const campaignFields: INodeProperties[] = [
 				default: 'off',
 			},
 			{
+				displayName: 'ESP Rules',
+				name: 'esp_rules',
+				type: 'json',
+				default: '',
+				description: 'Rules per recipient provider, as JSON keyed by google, microsoft, other or a mail host such as yahoo: {"microsoft": {"action": "only", "senders": ["microsoft"], "daily_limit": 50}, "yahoo": {"action": "skip"}}. Actions: default, any, prefer, only, never, skip. Replaces every stored rule; {} removes them all.',
+			},
+			{
+				displayName: 'Exclude Contacted',
+				name: 'exclude_contacted',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to skip contacts already reached or reserved by another campaign in the workspace',
+			},
+			{
 				displayName: 'Folders',
 				name: 'folders',
 				type: 'string',
@@ -2341,6 +2665,17 @@ export const campaignFields: INodeProperties[] = [
 				default: 0,
 			},
 			{
+				displayName: 'Max Per Company',
+				name: 'max_per_company',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 10000,
+				},
+				default: 0,
+				description: 'Most people to reach per company across the workspace\'s campaigns, up to 10,000. 0 is no limit.',
+			},
+			{
 				displayName: 'Name',
 				name: 'name',
 				type: 'string',
@@ -2357,6 +2692,28 @@ export const campaignFields: INodeProperties[] = [
 				name: 'prioritize_new_leads',
 				type: 'boolean',
 				default: false,
+				description: 'Whether to put new leads first. Accepted for compatibility only: due follow-ups always go first.',
+			},
+			{
+				displayName: 'Priority',
+				name: 'priority',
+				type: 'options',
+				options: [
+					{
+						name: 'High',
+						value: 'high',
+					},
+					{
+						name: 'Low',
+						value: 'low',
+					},
+					{
+						name: 'Normal',
+						value: 'normal',
+					},
+				],
+				default: 'normal',
+				description: 'Which campaign goes first when campaigns share a sender. It breaks ties and sets the automatic weight.',
 			},
 			{
 				displayName: 'Ramp Ceiling',
@@ -2381,6 +2738,17 @@ export const campaignFields: INodeProperties[] = [
 				name: 'ramp_start',
 				type: 'number',
 				default: 0,
+			},
+			{
+				displayName: 'Reserved Slots',
+				name: 'reserved_slots',
+				type: 'number',
+				typeOptions: {
+					minValue: 0,
+					maxValue: 1000,
+				},
+				default: 0,
+				description: 'Sends a day to reserve on each sender for reserved allocation, 0 to 1,000.',
 			},
 			{
 				displayName: 'Risky Emails',

@@ -16,10 +16,22 @@ export const campaignLeadOperations: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Bulk Get Holds',
+				value: 'bulkGetHolds',
+				action: 'Get the holds on many leads of a campaign',
+				description: 'Get the holds on many leads of a campaign',
+			},
+			{
 				name: 'Bulk Pause',
 				value: 'bulkPause',
 				action: 'Pause many leads of a campaign',
 				description: 'Pause many leads of a campaign',
+			},
+			{
+				name: 'Bulk Record External Reply',
+				value: 'bulkRecordExternalReply',
+				action: 'Record a reply many leads gave outside Warmbly',
+				description: 'Record a reply many leads gave outside Warmbly',
 			},
 			{
 				name: 'Bulk Resume',
@@ -58,6 +70,12 @@ export const campaignLeadOperations: INodeProperties[] = [
 				description: 'Pause campaign lead',
 			},
 			{
+				name: 'Record External Reply',
+				value: 'recordExternalReply',
+				action: 'Record a reply a lead gave outside Warmbly',
+				description: 'Record a reply a lead gave outside Warmbly',
+			},
+			{
 				name: 'Resume',
 				value: 'resume',
 				action: 'Resume campaign lead',
@@ -82,6 +100,12 @@ export const campaignLeadOperations: INodeProperties[] = [
 				description: 'Suggest CC campaign lead',
 			},
 			{
+				name: 'Undo External Reply',
+				value: 'undoExternalReply',
+				action: 'Undo a recorded external reply',
+				description: 'Undo a recorded external reply',
+			},
+			{
 				name: 'Write Email With AI',
 				value: 'writeEmail',
 				action: 'Write a campaign lead\'s email step with AI',
@@ -93,6 +117,68 @@ export const campaignLeadOperations: INodeProperties[] = [
 ];
 
 export const campaignLeadFields: INodeProperties[] = [
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkGetHolds',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Contact IDs',
+		name: 'contact_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The leads to read, as contact IDs, comma-separated, up to 500',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkGetHolds',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkGetHolds',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
 	{
 		displayName: 'Campaign ID',
 		name: 'id',
@@ -147,6 +233,13 @@ export const campaignLeadFields: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Expected Holds',
+				name: 'expected_holds',
+				type: 'json',
+				default: '',
+				description: 'The holds you reviewed with Bulk Get Holds, as JSON: [{"contact_id": "...", "hold": null}]. Name exactly the leads in Contact IDs, with null for no hold. A lead whose hold has changed is not paused.',
+			},
+			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
 				type: 'string',
@@ -166,6 +259,144 @@ export const campaignLeadFields: INodeProperties[] = [
 				type: 'dateTime',
 				default: '',
 				description: 'When the hold lifts. Must be in the future and within a year. Leave empty for a hold with no end.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkRecordExternalReply',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Source',
+		name: 'source',
+		type: 'options',
+		options: [
+			{
+				name: 'Email',
+				value: 'email',
+			},
+			{
+				name: 'In Person',
+				value: 'in_person',
+			},
+			{
+				name: 'LinkedIn',
+				value: 'linkedin',
+			},
+			{
+				name: 'Other',
+				value: 'other',
+			},
+			{
+				name: 'Phone',
+				value: 'phone',
+			},
+			{
+				name: 'SMS',
+				value: 'sms',
+			},
+			{
+				name: 'WhatsApp',
+				value: 'whatsapp',
+			},
+		],
+		default: 'email',
+		required: true,
+		description: 'Where the lead replied',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkRecordExternalReply',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Contact IDs',
+		name: 'contact_ids',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The leads that replied, as contact IDs, comma-separated, up to 500. One that is not a lead of the campaign fails the whole request.',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkRecordExternalReply',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'bulkRecordExternalReply',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+			{
+				displayName: 'Note',
+				name: 'note',
+				type: 'string',
+				default: '',
+				description: 'Optional note, up to 500 characters, shown on the contact\'s timeline',
+			},
+			{
+				displayName: 'Stop Follow-Ups In',
+				name: 'stop_scope',
+				type: 'options',
+				options: [
+					{
+						name: 'All Active Campaigns',
+						value: 'all_active',
+					},
+					{
+						name: 'None',
+						value: 'none',
+					},
+					{
+						name: 'This Campaign',
+						value: 'campaign',
+					},
+				],
+				default: 'campaign',
+				description: 'Where to pause the lead\'s follow-ups. All Active Campaigns needs access to the whole workspace. None changes no scheduling.',
 			},
 		],
 	},
@@ -222,6 +453,13 @@ export const campaignLeadFields: INodeProperties[] = [
 			},
 		},
 		options: [
+			{
+				displayName: 'Expected Holds',
+				name: 'expected_holds',
+				type: 'json',
+				default: '',
+				description: 'The holds you reviewed with Bulk Get Holds, as JSON: [{"contact_id": "...", "hold": null}]. Name exactly the leads in Contact IDs, with null for no hold. A lead whose hold has changed is not resumed.',
+			},
 			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
@@ -432,6 +670,32 @@ export const campaignLeadFields: INodeProperties[] = [
 		},
 	},
 	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'getHold',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Effective',
+				name: 'effective',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to return the hold sending actually follows: a send awaiting confirmation first, then review, then the ordinary hold',
+			},
+		],
+	},
+	{
 		displayName: 'ID',
 		name: 'id',
 		type: 'string',
@@ -491,6 +755,13 @@ export const campaignLeadFields: INodeProperties[] = [
 				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
 			},
 			{
+				displayName: 'Only If Not Held',
+				name: 'only_if_unheld',
+				type: 'boolean',
+				default: false,
+				description: 'Whether to refuse the pause when the lead is already held instead of replacing that hold',
+			},
+			{
 				displayName: 'Reason',
 				name: 'reason',
 				type: 'string',
@@ -503,6 +774,144 @@ export const campaignLeadFields: INodeProperties[] = [
 				type: 'dateTime',
 				default: '',
 				description: 'When the hold lifts. Must be in the future and within a year. Omit or null for a hold with no end.',
+			},
+		],
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'recordExternalReply',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Contact ID',
+		name: 'contactId',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The lead, by contact ID',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'recordExternalReply',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Source',
+		name: 'source',
+		type: 'options',
+		options: [
+			{
+				name: 'Email',
+				value: 'email',
+			},
+			{
+				name: 'In Person',
+				value: 'in_person',
+			},
+			{
+				name: 'LinkedIn',
+				value: 'linkedin',
+			},
+			{
+				name: 'Other',
+				value: 'other',
+			},
+			{
+				name: 'Phone',
+				value: 'phone',
+			},
+			{
+				name: 'SMS',
+				value: 'sms',
+			},
+			{
+				name: 'WhatsApp',
+				value: 'whatsapp',
+			},
+		],
+		default: 'email',
+		required: true,
+		description: 'Where the lead replied',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'recordExternalReply',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'recordExternalReply',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+			{
+				displayName: 'Note',
+				name: 'note',
+				type: 'string',
+				default: '',
+				description: 'Optional note, up to 500 characters, shown on the contact\'s timeline',
+			},
+			{
+				displayName: 'Stop Follow-Ups In',
+				name: 'stop_scope',
+				type: 'options',
+				options: [
+					{
+						name: 'All Active Campaigns',
+						value: 'all_active',
+					},
+					{
+						name: 'None',
+						value: 'none',
+					},
+					{
+						name: 'This Campaign',
+						value: 'campaign',
+					},
+				],
+				default: 'campaign',
+				description: 'Where to pause the lead\'s follow-ups. All Active Campaigns needs access to the whole workspace. None changes no scheduling.',
 			},
 		],
 	},
@@ -558,6 +967,13 @@ export const campaignLeadFields: INodeProperties[] = [
 			},
 		},
 		options: [
+			{
+				displayName: 'Expected Hold',
+				name: 'expected_hold',
+				type: 'json',
+				default: '',
+				description: 'The hold you reviewed, as JSON from Get Hold: {"since": "...", "until": "...", "reason": "...", "source": "manual"}. Only that exact hold is lifted; a different one is refused.',
+			},
 			{
 				displayName: 'Idempotency Key',
 				name: 'idempotencyKey',
@@ -781,6 +1197,86 @@ export const campaignLeadFields: INodeProperties[] = [
 				],
 			},
 		},
+	},
+	{
+		displayName: 'Campaign ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The campaign',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'undoExternalReply',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Contact ID',
+		name: 'contactId',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The lead, by contact ID',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'undoExternalReply',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'External Reply ID',
+		name: 'replyId',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The recorded reply, from external_reply.id on the contact\'s campaign state',
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'undoExternalReply',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'campaignLead',
+				],
+				operation: [
+					'undoExternalReply',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
 	},
 	{
 		displayName: 'Campaign ID',

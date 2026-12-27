@@ -22,6 +22,12 @@ export const socialAccountOperations: INodeProperties[] = [
 				description: 'Get a social account',
 			},
 			{
+				name: 'Get Capacity',
+				value: 'getCapacity',
+				action: 'Get a social account\'s daily capacity',
+				description: 'Get a social account\'s limits, usage and queue for today, or preview a campaign launch',
+			},
+			{
 				name: 'Get Many',
 				value: 'getAll',
 				action: 'Get many social accounts',
@@ -44,6 +50,12 @@ export const socialAccountOperations: INodeProperties[] = [
 				value: 'resume',
 				action: 'Resume a paused social account',
 				description: 'Resume a paused social account',
+			},
+			{
+				name: 'Resume Invites',
+				value: 'resumeInvites',
+				action: 'Resume a LinkedIn account\'s paused invites',
+				description: 'Resume a LinkedIn account\'s paused invites',
 			},
 			{
 				name: 'Resync',
@@ -80,6 +92,50 @@ export const socialAccountFields: INodeProperties[] = [
 				],
 			},
 		},
+	},
+	{
+		displayName: 'Account ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The social account',
+		displayOptions: {
+			show: {
+				resource: [
+					'socialAccount',
+				],
+				operation: [
+					'getCapacity',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Filters',
+		name: 'filters',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'socialAccount',
+				],
+				operation: [
+					'getCapacity',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Campaign ID',
+				name: 'campaign_id',
+				type: 'string',
+				default: '',
+				description: 'A saved campaign that uses this account, to preview its launch against the current plan',
+			},
+		],
 	},
 	{
 		displayName: 'Return All',
@@ -240,6 +296,50 @@ export const socialAccountFields: INodeProperties[] = [
 				],
 				operation: [
 					'resume',
+				],
+			},
+		},
+		options: [
+			{
+				displayName: 'Idempotency Key',
+				name: 'idempotencyKey',
+				type: 'string',
+				default: '',
+				description: 'Optional client-generated key (1 to 255 chars). Retrying with the same key returns the original result instead of acting twice.',
+			},
+		],
+	},
+	{
+		displayName: 'Account ID',
+		name: 'id',
+		type: 'string',
+		default: '',
+		required: true,
+		description: 'The LinkedIn account',
+		displayOptions: {
+			show: {
+				resource: [
+					'socialAccount',
+				],
+				operation: [
+					'resumeInvites',
+				],
+			},
+		},
+	},
+	{
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: [
+					'socialAccount',
+				],
+				operation: [
+					'resumeInvites',
 				],
 			},
 		},

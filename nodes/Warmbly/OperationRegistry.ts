@@ -1592,6 +1592,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					type: 'stringArray',
 				},
 				{
+					name: 'expected_updated_at',
+					apiName: 'expected_updated_at',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'dateTime',
+				},
+				{
 					name: 'idempotencyKey',
 					apiName: 'Idempotency-Key',
 					loc: 'additionalFields',
@@ -1804,6 +1811,34 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 			path: '/campaigns',
 			fields: [
 				{
+					name: 'priority',
+					apiName: 'priority',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'allocation_mode',
+					apiName: 'allocation_mode',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'allocation_weight',
+					apiName: 'allocation_weight',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'number',
+				},
+				{
+					name: 'reserved_slots',
+					apiName: 'reserved_slots',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'number',
+				},
+				{
 					name: 'name',
 					apiName: 'name',
 					loc: 'top',
@@ -1837,6 +1872,20 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'additionalFields',
 					in: 'body',
 					type: 'boolean',
+				},
+				{
+					name: 'exclude_contacted',
+					apiName: 'exclude_contacted',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'boolean',
+				},
+				{
+					name: 'max_per_company',
+					apiName: 'max_per_company',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'number',
 				},
 				{
 					name: 'open_tracking',
@@ -2042,6 +2091,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					type: 'options',
 				},
 				{
+					name: 'esp_rules',
+					apiName: 'esp_rules',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'json',
+				},
+				{
 					name: 'max_new_leads_per_day',
 					apiName: 'max_new_leads_per_day',
 					loc: 'additionalFields',
@@ -2212,6 +2268,34 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 			method: 'POST',
 			path: '/campaigns-estimate',
 			fields: [
+				{
+					name: 'priority',
+					apiName: 'priority',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'allocation_mode',
+					apiName: 'allocation_mode',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'allocation_weight',
+					apiName: 'allocation_weight',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'number',
+				},
+				{
+					name: 'reserved_slots',
+					apiName: 'reserved_slots',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'number',
+				},
 				{
 					name: 'segment_ids',
 					apiName: 'segment_ids',
@@ -2612,6 +2696,54 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 				},
 			],
 		},
+		getSenderCapacity: {
+			method: 'GET',
+			path: '/campaigns/sender-capacity',
+			fields: [
+				{
+					name: 'account_id',
+					apiName: 'account_id',
+					loc: 'filters',
+					in: 'query',
+					type: 'string',
+				},
+				{
+					name: 'campaign_id',
+					apiName: 'campaign_id',
+					loc: 'filters',
+					in: 'query',
+					type: 'string',
+				},
+				{
+					name: 'priority',
+					apiName: 'priority',
+					loc: 'filters',
+					in: 'query',
+					type: 'string',
+				},
+				{
+					name: 'allocation_mode',
+					apiName: 'allocation_mode',
+					loc: 'filters',
+					in: 'query',
+					type: 'string',
+				},
+				{
+					name: 'allocation_weight',
+					apiName: 'allocation_weight',
+					loc: 'filters',
+					in: 'query',
+					type: 'number',
+				},
+				{
+					name: 'reserved_slots',
+					apiName: 'reserved_slots',
+					loc: 'filters',
+					in: 'query',
+					type: 'number',
+				},
+			],
+		},
 		getSenders: {
 			method: 'GET',
 			path: '/campaigns/{id}/senders',
@@ -2714,6 +2846,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					type: 'string',
 				},
 				{
+					name: 'saved_copy',
+					apiName: 'saved_copy',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'boolean',
+				},
+				{
 					name: 'idempotencyKey',
 					apiName: 'Idempotency-Key',
 					loc: 'additionalFields',
@@ -2736,6 +2875,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 				{
 					name: 'segment_ids',
 					apiName: 'segment_ids',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'stringArray',
+				},
+				{
+					name: 'initial_segment_ids',
+					apiName: 'initial_segment_ids',
 					loc: 'updateFields',
 					in: 'body',
 					type: 'stringArray',
@@ -2865,6 +3011,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					type: 'string',
 				},
 				{
+					name: 'expected_attachment_ids',
+					apiName: 'expected_attachment_ids',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'stringArray',
+				},
+				{
 					name: 'idempotencyKey',
 					apiName: 'Idempotency-Key',
 					loc: 'additionalFields',
@@ -2932,6 +3085,34 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					type: 'string',
 				},
 				{
+					name: 'priority',
+					apiName: 'priority',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'allocation_mode',
+					apiName: 'allocation_mode',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'allocation_weight',
+					apiName: 'allocation_weight',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'number',
+				},
+				{
+					name: 'reserved_slots',
+					apiName: 'reserved_slots',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'number',
+				},
+				{
 					name: 'name',
 					apiName: 'name',
 					loc: 'updateFields',
@@ -2972,6 +3153,20 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'updateFields',
 					in: 'body',
 					type: 'boolean',
+				},
+				{
+					name: 'exclude_contacted',
+					apiName: 'exclude_contacted',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'boolean',
+				},
+				{
+					name: 'max_per_company',
+					apiName: 'max_per_company',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'number',
 				},
 				{
 					name: 'open_tracking',
@@ -3189,6 +3384,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'updateFields',
 					in: 'body',
 					type: 'options',
+				},
+				{
+					name: 'esp_rules',
+					apiName: 'esp_rules',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'json',
 				},
 				{
 					name: 'max_new_leads_per_day',
@@ -3742,6 +3944,33 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 		},
 	},
 	campaignLead: {
+		bulkGetHolds: {
+			method: 'POST',
+			path: '/campaigns/{id}/leads/bulk/holds',
+			fields: [
+				{
+					name: 'id',
+					apiName: 'id',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'contact_ids',
+					apiName: 'contact_ids',
+					loc: 'top',
+					in: 'body',
+					type: 'stringArray',
+				},
+				{
+					name: 'idempotencyKey',
+					apiName: 'Idempotency-Key',
+					loc: 'additionalFields',
+					in: 'header',
+					type: 'string',
+				},
+			],
+		},
 		bulkPause: {
 			method: 'POST',
 			path: '/campaigns/{id}/leads/bulk/pause',
@@ -3773,6 +4002,61 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'additionalFields',
 					in: 'body',
 					type: 'string',
+				},
+				{
+					name: 'expected_holds',
+					apiName: 'expected_holds',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'json',
+				},
+				{
+					name: 'idempotencyKey',
+					apiName: 'Idempotency-Key',
+					loc: 'additionalFields',
+					in: 'header',
+					type: 'string',
+				},
+			],
+		},
+		bulkRecordExternalReply: {
+			method: 'POST',
+			path: '/campaigns/{id}/leads/bulk/external-reply',
+			fields: [
+				{
+					name: 'id',
+					apiName: 'id',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'source',
+					apiName: 'source',
+					loc: 'top',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'note',
+					apiName: 'note',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'stop_scope',
+					apiName: 'stop_scope',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'contact_ids',
+					apiName: 'contact_ids',
+					loc: 'top',
+					in: 'body',
+					type: 'stringArray',
 				},
 				{
 					name: 'idempotencyKey',
@@ -3814,6 +4098,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'additionalFields',
 					in: 'body',
 					type: 'string',
+				},
+				{
+					name: 'expected_holds',
+					apiName: 'expected_holds',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'json',
 				},
 				{
 					name: 'idempotencyKey',
@@ -3916,6 +4207,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					in: 'path',
 					type: 'string',
 				},
+				{
+					name: 'effective',
+					apiName: 'effective',
+					loc: 'filters',
+					in: 'query',
+					type: 'boolean',
+				},
 			],
 		},
 		pause: {
@@ -3951,6 +4249,61 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					type: 'string',
 				},
 				{
+					name: 'only_if_unheld',
+					apiName: 'only_if_unheld',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'boolean',
+				},
+				{
+					name: 'idempotencyKey',
+					apiName: 'Idempotency-Key',
+					loc: 'additionalFields',
+					in: 'header',
+					type: 'string',
+				},
+			],
+		},
+		recordExternalReply: {
+			method: 'POST',
+			path: '/campaigns/{id}/leads/{contactId}/external-reply',
+			fields: [
+				{
+					name: 'id',
+					apiName: 'id',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'contactId',
+					apiName: 'contactId',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'source',
+					apiName: 'source',
+					loc: 'top',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'note',
+					apiName: 'note',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'stop_scope',
+					apiName: 'stop_scope',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
 					name: 'idempotencyKey',
 					apiName: 'Idempotency-Key',
 					loc: 'additionalFields',
@@ -3976,6 +4329,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'top',
 					in: 'path',
 					type: 'string',
+				},
+				{
+					name: 'expected_hold',
+					apiName: 'expected_hold',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'json',
 				},
 				{
 					name: 'idempotencyKey',
@@ -4095,6 +4455,40 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 				},
 			],
 			returnsList: true,
+		},
+		undoExternalReply: {
+			method: 'DELETE',
+			path: '/campaigns/{id}/leads/{contactId}/external-reply/{replyId}',
+			fields: [
+				{
+					name: 'id',
+					apiName: 'id',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'contactId',
+					apiName: 'contactId',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'replyId',
+					apiName: 'replyId',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'idempotencyKey',
+					apiName: 'Idempotency-Key',
+					loc: 'additionalFields',
+					in: 'header',
+					type: 'string',
+				},
+			],
 		},
 		writeEmail: {
 			method: 'POST',
@@ -5763,6 +6157,27 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 			path: '/contacts/research/batch',
 			fields: [
 				{
+					name: 'all',
+					apiName: 'all',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'boolean',
+				},
+				{
+					name: 'filters',
+					apiName: 'filters',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'json',
+				},
+				{
+					name: 'exclude',
+					apiName: 'exclude',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'stringArray',
+				},
+				{
 					name: 'contact_ids',
 					apiName: 'contact_ids',
 					loc: 'additionalFields',
@@ -6394,6 +6809,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					type: 'boolean',
 				},
 				{
+					name: 'expected_updated_at',
+					apiName: 'expected_updated_at',
+					loc: 'updateFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
 					name: 'idempotencyKey',
 					apiName: 'Idempotency-Key',
 					loc: 'updateFields',
@@ -6468,6 +6890,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'additionalFields',
 					in: 'body',
 					type: 'boolean',
+				},
+				{
+					name: 'expected_updated_at',
+					apiName: 'expected_updated_at',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
 				},
 				{
 					name: 'idempotencyKey',
@@ -10555,6 +10984,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 			path: '/emails/connect/smtp-imap',
 			fields: [
 				{
+					name: 'warmup_days',
+					apiName: 'warmup_days',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'number',
+				},
+				{
 					name: 'email',
 					apiName: 'email',
 					loc: 'top',
@@ -10564,7 +11000,7 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 				{
 					name: 'name',
 					apiName: 'name',
-					loc: 'additionalFields',
+					loc: 'top',
 					in: 'body',
 					type: 'string',
 				},
@@ -11918,6 +12354,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'additionalFields',
 					in: 'body',
 					type: 'string',
+				},
+				{
+					name: 'auto_add',
+					apiName: 'auto_add',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'boolean',
 				},
 				{
 					name: 'idempotencyKey',
@@ -15842,6 +16285,26 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 				},
 			],
 		},
+		getCapacity: {
+			method: 'GET',
+			path: '/social/accounts/{id}/capacity',
+			fields: [
+				{
+					name: 'id',
+					apiName: 'id',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'campaign_id',
+					apiName: 'campaign_id',
+					loc: 'filters',
+					in: 'query',
+					type: 'string',
+				},
+			],
+		},
 		getAll: {
 			method: 'GET',
 			path: '/social/accounts',
@@ -15892,6 +16355,26 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 		resume: {
 			method: 'POST',
 			path: '/social/accounts/{id}/resume',
+			fields: [
+				{
+					name: 'id',
+					apiName: 'id',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+				{
+					name: 'idempotencyKey',
+					apiName: 'Idempotency-Key',
+					loc: 'additionalFields',
+					in: 'header',
+					type: 'string',
+				},
+			],
+		},
+		resumeInvites: {
+			method: 'POST',
+			path: '/social/accounts/{id}/resume-invites',
 			fields: [
 				{
 					name: 'id',
@@ -17920,6 +18403,13 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					type: 'string',
 				},
 				{
+					name: 'expected_subject',
+					apiName: 'expected_subject',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
 					name: 'idempotencyKey',
 					apiName: 'Idempotency-Key',
 					loc: 'additionalFields',
@@ -18345,12 +18835,32 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					in: 'path',
 					type: 'string',
 				},
+				{
+					name: 'mark_seen',
+					apiName: 'mark_seen',
+					loc: 'filters',
+					in: 'query',
+					type: 'boolean',
+				},
 			],
 		},
 		getOverview: {
 			method: 'GET',
 			path: '/unibox/overview',
 			fields: [],
+		},
+		getReplyHistory: {
+			method: 'GET',
+			path: '/unibox/{id}/reply-history',
+			fields: [
+				{
+					name: 'id',
+					apiName: 'id',
+					loc: 'top',
+					in: 'path',
+					type: 'string',
+				},
+			],
 		},
 		getScheduled: {
 			method: 'GET',
@@ -18766,6 +19276,20 @@ export const RESOURCE_OPERATIONS: Record<string, Record<string, WarmblyOperation
 					loc: 'additionalFields',
 					in: 'body',
 					type: 'string',
+				},
+				{
+					name: 'quote_message_id',
+					apiName: 'quote_message_id',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'string',
+				},
+				{
+					name: 'quote_history_ids',
+					apiName: 'quote_history_ids',
+					loc: 'additionalFields',
+					in: 'body',
+					type: 'stringArray',
 				},
 				{
 					name: 'idempotencyKey',
