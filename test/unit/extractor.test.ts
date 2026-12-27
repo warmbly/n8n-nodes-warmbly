@@ -310,4 +310,52 @@ describe('go-source extractor', () => {
 		`);
 		expect(result).toEqual(['ShouldBindJSON(&in)', 'c.Query("account_id")']);
 	});
+
+	it('finds a body read with a plain decoder or bound into a struct field', () => {
+		const root = goTree({
+			'models/reply.go':
+				'package models\n\ntype Change struct {\n\tOrgID, CampaignID uuid.UUID\n\tContactIDs        []uuid.UUID\n\tInput             ReplyInput\n\tUndoID            *uuid.UUID\n}\n',
+		});
+		const result = run(`
+			import { bodyBindCall, indexStructs } from ${JSON.stringify(LIB)};
+			const bound = (line) => bodyBindCall(line)?.[1] ?? null;
+			const members = indexStructs([${JSON.stringify(root)}]).get('Change').members;
+			console.log(JSON.stringify([
+				bound('if err := json.NewDecoder(c.Request.Body).Decode(&req); err != nil && !errors.Is(err, io.EOF) {'),
+				bound('if err := c.ShouldBindJSON(&change.Input); err != nil {'),
+				bound('_ = json.NewDecoder(res.Body).Decode(&out)'),
+				members.get('Input'),
+				members.get('CampaignID'),
+			]));
+		`);
+		expect(result).toEqual(['req', 'change.Input', null, 'ReplyInput', 'uuid.UUID']);
+	});
+
+	it('keeps an embedded type in an inline request struct', () => {
+		const result = run(`
+			import { anonymousFields } from ${JSON.stringify(LIB)};
+			const block = [
+				'',
+				'\\t\\tmodels.ExternalReplyInput',
+				'\\t\\t// The leads.',
+				'\\t\\tContactIDs []string \`json:"contact_ids" binding:"required"\`',
+			].join('\\n');
+			console.log(JSON.stringify(anonymousFields(block).map((f) => f.embed ?? [f.name, f.required])));
+		`);
+		expect(result).toEqual(['models.ExternalReplyInput', ['contact_ids', true]]);
+	});
+
+	it('merges allOf parts of an OpenAPI body schema', () => {
+		const result = run(`
+			import { schemaShape } from ${JSON.stringify(LIB)};
+			const schemas = { Options: { properties: { mapping: { type: 'array' } }, required: ['mapping'] } };
+			const deref = (s) => (s.$ref ? schemas[s.$ref] : s);
+			const shape = schemaShape(
+				{ allOf: [{ $ref: 'Options' }, { properties: { expected_updated_at: { type: 'string' } } }] },
+				deref,
+			);
+			console.log(JSON.stringify([Object.keys(shape.properties), shape.required]));
+		`);
+		expect(result).toEqual([['mapping', 'expected_updated_at'], ['mapping']]);
+	});
 });

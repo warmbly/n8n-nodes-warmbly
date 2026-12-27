@@ -174,7 +174,7 @@ export function indexStructs(dirs) {
 				}
 				// A later package can redeclare a name; first definition wins and
 				// the collision is visible to the caller.
-				const decl = { name, file, fields, pkg: pkgOf(file) };
+				const decl = { name, file, fields, members: memberTypes(lines, i), pkg: pkgOf(file) };
 				if (!structs.has(name)) structs.set(name, decl);
 				// Two packages can each declare `Settings`; `pkg.Name` tells them apart.
 				const qualified = `${decl.pkg}.${name}`;
@@ -191,6 +191,20 @@ export function indexStructs(dirs) {
 		if (!structs.has(`${pkg}.${name}`)) structs.set(`${pkg}.${name}`, decl);
 	}
 	return structs;
+}
+
+/**
+ * Go field name -> type for every field of the struct opened at `start`,
+ * tagged or not, including `A, B uuid.UUID` lists. An internal struct with no
+ * json tags still tells what a bind into one of its fields decodes.
+ */
+function memberTypes(lines, start) {
+	const members = new Map();
+	for (let i = start + 1; i < lines.length && !/^\}/.test(lines[i]); i++) {
+		const m = /^\t(\w+(?:, \w+)*)\s+([^\s`/][^\s`]*)/.exec(lines[i]);
+		if (m) for (const name of m[1].split(', ')) members.set(name, m[2]);
+	}
+	return members;
 }
 
 function pkgOf(file) {
@@ -469,15 +483,69 @@ export function groupsUsing(middleware, name) {
  * Covers the one-argument binders (`c.ShouldBindJSON(&in)`) and the ones that
  * take a binding too (`c.ShouldBindBodyWith(&req, binding.JSON)`, used when the
  * body is read twice), and the strict decoder that rejects unknown fields
- * (`errx.DecodeStrictJSON(c.Request.Body, &req, "hint")`).
+ * (`errx.DecodeStrictJSON(c.Request.Body, &req, "hint")`), and the plain
+ * decoder an optional body is read with
+ * (`json.NewDecoder(c.Request.Body).Decode(&req)`). The variable may be a field
+ * of a local struct (`c.ShouldBindJSON(&change.Input)`), returned as written.
  */
 export function bodyBindCall(body) {
-	const m = /(?:ShouldBindJSON|BindJSON|ShouldBindBodyWith|ShouldBindWith|ShouldBind)\(&(\w+)\s*(?:\)|,[^)]*\))/.exec(body);
+	const m = /(?:ShouldBindJSON|BindJSON|ShouldBindBodyWith|ShouldBindWith|ShouldBind)\(&(\w+(?:\.\w+)?)\s*(?:\)|,[^)]*\))/.exec(body);
 	if (m) return [m[0], m[1]];
 	// A strict decoder that rejects unknown fields still binds a typed body:
 	// `errx.DecodeStrictJSON(c.Request.Body, &req, "hint")`.
 	const strict = /DecodeStrictJSON\(\s*c\.Request\.Body\s*,\s*&(\w+)\s*,/.exec(body);
-	return strict ? [strict[0], strict[1]] : null;
+	if (strict) return [strict[0], strict[1]];
+	const plain = /json\.NewDecoder\(\s*c\.Request\.Body\s*\)\.Decode\(&(\w+(?:\.\w+)?)\)/.exec(body);
+	return plain ? [plain[0], plain[1]] : null;
+}
+
+/**
+ * The fields of an inline request struct (`var req struct { … }`), read from
+ * the text between its braces. An embedded type is returned as `{ embed }`.
+ */
+export function anonymousFields(block) {
+	const fields = [];
+	for (const line of block.split('\n')) {
+		const embed = /^\s*\*?((?:[a-z]\w*\.)?[A-Z]\w*)\s*$/.exec(line);
+		if (embed) {
+			fields.push({ embed: embed[1] });
+			continue;
+		}
+		const m = /^\s*(\w+)\s+([\w\.\*\[\]]+)\s+`([^`]*)`(?:\s*\/\/\s?(.*))?/.exec(line);
+		if (!m) continue;
+		const [, goName, goType, tag, trailing] = m;
+		const json = /json:"([^"]*)"/.exec(tag);
+		if (!json) continue;
+		const [name, ...opts] = json[1].split(',');
+		if (!name || name === '-') continue;
+		const binding = /binding:"([^"]*)"/.exec(tag);
+		fields.push({
+			goName,
+			goType,
+			name,
+			omitempty: opts.includes('omitempty'),
+			required: !!binding && binding[1].split(',').includes('required'),
+			binding: binding ? binding[1] : '',
+			description: (trailing || '').trim(),
+		});
+	}
+	return fields;
+}
+
+/**
+ * An OpenAPI object schema's properties and required names, with `allOf` parts
+ * merged in: a body that extends another schema declares neither on its own.
+ * `deref` follows a `$ref`.
+ */
+export function schemaShape(schema, deref) {
+	const cur = deref(schema);
+	const properties = {};
+	const required = new Set();
+	for (const part of [...(cur.allOf ?? []).map((p) => schemaShape(p, deref)), cur]) {
+		Object.assign(properties, part.properties ?? {});
+		for (const name of part.required ?? []) required.add(name);
+	}
+	return { properties, required: [...required] };
 }
 
 /**

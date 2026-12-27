@@ -162,7 +162,12 @@ function buildMeta(op, resource, operation) {
 		meta.bodyFieldType = type;
 	}
 
+	// Fields the API reads that an API key gains nothing from: a session-only
+	// flag, a native app's return address.
+	const hidden = overlay.operations[`${resource}.${operation}`]?.hiddenFields ?? [];
+
 	for (const param of op.params) {
+		if (hidden.includes(param.name)) continue;
 		// Pagination is driven by the node's own Return All / Limit pair.
 		if (paginated && param.in === 'query' && ['limit', 'cursor'].includes(param.name)) {
 			continue;

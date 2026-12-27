@@ -20,6 +20,7 @@ import { homedir } from 'os';
 import { join, resolve } from 'path';
 
 import {
+	anonymousFields,
 	bodyBindCall,
 	docAbove,
 	flattenStruct,
@@ -37,6 +38,7 @@ import {
 	middlewareLocal,
 	parenDepth,
 	rawBodyTarget,
+	schemaShape,
 	stripPkg,
 	typedQueryReads,
 } from './lib/go-source.mjs';
@@ -296,6 +298,15 @@ function boundBody(body, depth = 0) {
 	}
 	const variable = bind[1];
 
+	// `c.ShouldBindJSON(&change.Input)` decodes into one field of a local struct.
+	if (variable.includes('.')) {
+		const [owner, member] = variable.split('.');
+		const ownerType = variableType(body, owner);
+		const decl = ownerType && (structs.get(ownerType) ?? structs.get(stripPkg(ownerType)));
+		const type = decl?.members.get(member);
+		return type ? { kind: 'named', type: type.replace(/^\*/, '') } : { kind: 'unknown' };
+	}
+
 	const typed = new RegExp(`var ${variable} ((?:\\w+\\.)?\\w+)\\s*$`, 'm').exec(body);
 	if (typed && typed[1] === 'json.RawMessage' && depth < 2) {
 		// The handler reads the bytes, then decodes them into the real type
@@ -318,36 +329,17 @@ function boundBody(body, depth = 0) {
 	if (literal) return { kind: 'named', type: literal[1] };
 
 	const anon = new RegExp(`var ${variable} struct \\{([\\s\\S]*?)\\n\\t\\}`, 'm').exec(body);
-	if (anon) return { kind: 'anonymous', fields: parseAnonFields(anon[1]) };
+	if (anon) {
+		const fields = anonymousFields(anon[1]).flatMap((field) =>
+			field.embed ? flattenStruct(structs, field.embed) : [field],
+		);
+		return { kind: 'anonymous', fields };
+	}
 
 	const sliceOf = new RegExp(`var ${variable} \\[\\]((?:\\w+\\.)?\\w+)`, 'm').exec(body);
 	if (sliceOf) return { kind: 'array', type: sliceOf[1] };
 
 	return { kind: 'unknown' };
-}
-
-function parseAnonFields(block) {
-	const fields = [];
-	for (const line of block.split('\n')) {
-		const m = /^\s*(\w+)\s+([\w\.\*\[\]]+)\s+`([^`]*)`(?:\s*\/\/\s?(.*))?/.exec(line);
-		if (!m) continue;
-		const [, goName, goType, tag, trailing] = m;
-		const json = /json:"([^"]*)"/.exec(tag);
-		if (!json) continue;
-		const [name, ...opts] = json[1].split(',');
-		if (!name || name === '-') continue;
-		const binding = /binding:"([^"]*)"/.exec(tag);
-		fields.push({
-			goName,
-			goType,
-			name,
-			omitempty: opts.includes('omitempty'),
-			required: !!binding && binding[1].split(',').includes('required'),
-			binding: binding ? binding[1] : '',
-			description: (trailing || '').trim(),
-		});
-	}
-	return fields;
 }
 
 /** Map a Go type onto the wire type the node's registry understands. */
@@ -550,20 +542,21 @@ function openApiHints(method, path) {
 			default: schema.default,
 		});
 	}
-	const bodySchema = deref(op.requestBody?.content?.['application/json']?.schema ?? {});
-	if (bodySchema.properties) {
-		for (const [name, raw] of Object.entries(bodySchema.properties)) {
-			const prop = deref(raw);
-			hints.params.set(name, {
-				in: 'body',
-				description: prop.description ?? '',
-				required: (bodySchema.required ?? []).includes(name),
-				enum: prop.enum,
-				format: prop.format,
-				type: prop.type,
-				default: prop.default,
-			});
-		}
+	const bodySchema = schemaShape(
+		op.requestBody?.content?.['application/json']?.schema ?? {},
+		deref,
+	);
+	for (const [name, raw] of Object.entries(bodySchema.properties)) {
+		const prop = deref(raw);
+		hints.params.set(name, {
+			in: 'body',
+			description: prop.description ?? '',
+			required: bodySchema.required.includes(name),
+			enum: prop.enum,
+			format: prop.format,
+			type: prop.type,
+			default: prop.default,
+		});
 	}
 	return hints;
 }
@@ -663,19 +656,25 @@ for (const route of reachable) {
 	const queryStruct = boundQuery(body);
 	if (queryStruct) {
 		for (const field of flattenStruct(structs, queryStruct)) {
-			fromQueryStruct.push({ name: field.name, array: field.goType.startsWith('[]') });
+			fromQueryStruct.push({
+				name: field.name,
+				array: field.goType.startsWith('[]'),
+				goType: field.goType,
+			});
 		}
 	}
 	const seenQuery = new Set();
 	// `models.ClientReportRange(c.Query("range"))` names the enum the value is.
 	const typedQuery = typedQueryReads(body);
-	for (const { name, array } of [...queryParams(body), ...fromQueryStruct]) {
+	for (const { name, array, goType } of [...queryParams(body), ...fromQueryStruct]) {
 		if (seenQuery.has(name)) continue;
 		seenQuery.add(name);
 		const hint = hints?.params.get(name);
 		const goEnum = typedQuery.has(name) ? goEnums.get(typedQuery.get(name)) : undefined;
 		const values = goEnum ?? hint?.enum;
-		let type = array ? 'stringArray' : openApiType(hint) ?? 'string';
+		// A bound struct field still says what it is where the document is silent.
+		const goWire = goType && /^\*?(u?int\d*|float\d+|bool)$/.test(goType) ? wireType(goType) : null;
+		let type = array ? 'stringArray' : openApiType(hint) ?? goWire ?? 'string';
 		if (values && type === 'string') type = 'options';
 		params.push({
 			in: 'query',
